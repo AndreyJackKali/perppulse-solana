@@ -8,6 +8,7 @@
     "test": "node --experimental-strip-types --test tests/perppulse.test.mjs",
     "snapshot": "node --experimental-strip-types src/cli/snapshot.ts",
     "devnet:bootstrap": "node scripts/devnet-bootstrap.cjs",
+    "devnet:arb": "node scripts/devnet-arb-keeper.cjs --dry-run",
     "verify:ui": "node scripts/record_demo.mjs --verify-only --out-dir ./demo_assets/verify",
     "record:demo": "node scripts/record_demo.mjs --render-video --out ./demo.mp4 --out-dir ./demo_assets"
   },

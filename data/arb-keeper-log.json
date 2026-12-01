@@ -1,0 +1,44 @@
+{
+  "runs": [
+    {
+      "runAtUtc": "2026-12-01T13:38:57.492Z",
+      "wallet": "4VQCi9MJYgCpKM94AG83G2aVmh59dTG1gJ5BgrnwTdpV",
+      "tradesExecuted": 3,
+      "executed": [
+        {
+          "executedAtUtc": "2026-12-01T13:38:52.382Z",
+          "action": "arb_usdcToNo_15mUSDC",
+          "marketId": "sol-24h-breakout",
+          "marketPda": "7nmrDNz46UWbhqj9EnBos9YUWGGy66cwKPzGP26H67oZ",
+          "poolYesBefore": 0.466,
+          "fairYes": 0.24,
+          "edgeBps": -2260,
+          "signature": "trmyzpYkzyycoGh8D9V6idoncwquKvmQpe9644XmZLfR21B2JNKoZrdHquB1huhPXnQwTptCTzfyLtpyQZmiYbM",
+          "explorerTxUrl": "https://explorer.solana.com/tx/trmyzpYkzyycoGh8D9V6idoncwquKvmQpe9644XmZLfR21B2JNKoZrdHquB1huhPXnQwTptCTzfyLtpyQZmiYbM?cluster=devnet"
+        },
+        {
+          "executedAtUtc": "2026-12-01T13:38:55.034Z",
+          "action": "arb_usdcToYes_15mUSDC",
+          "marketId": "sol-liq-shield-vault",
+          "marketPda": "2zeVJPBKvHWKM588KzzNvAoWwPxSdmjDii99UKCuGa4W",
+          "poolYesBefore": 0.7203,
+          "fairYes": 0.8539,
+          "edgeBps": 1336,
+          "signature": "21YDMxk7fA8EzrFmxv5Qm5hDMjx9rFTCP7rZoUAq4XMNiAND7NVjd58h91BsZhA3WkwpeWr3YM3qAxQ8bRayFsHC",
+          "explorerTxUrl": "https://explorer.solana.com/tx/21YDMxk7fA8EzrFmxv5Qm5hDMjx9rFTCP7rZoUAq4XMNiAND7NVjd58h91BsZhA3WkwpeWr3YM3qAxQ8bRayFsHC?cluster=devnet"
+        },
+        {
+          "executedAtUtc": "2026-12-01T13:38:57.488Z",
+          "action": "arb_usdcToNo_14mUSDC",
+          "marketId": "btc-72h-digital",
+          "marketPda": "4mFJ7LTKeedQL29NWM5yEnaFbMdYaZnNdvkm1BvdNT9Q",
+          "poolYesBefore": 0.4099,
+          "fairYes": 0.2986,
+          "edgeBps": -1114,
+          "signature": "32qTrKQ45HhJN4ny4dZnAMCJRyNfJhyczRF9dtfAwD6jQxgExuHmAB3iX7JE3XPotem2kot3qW9fMuNR2ksEaPoB",
+          "explorerTxUrl": "https://explorer.solana.com/tx/32qTrKQ45HhJN4ny4dZnAMCJRyNfJhyczRF9dtfAwD6jQxgExuHmAB3iX7JE3XPotem2kot3qW9fMuNR2ksEaPoB?cluster=devnet"
+        }
+      ]
+    }
+  ]
+}

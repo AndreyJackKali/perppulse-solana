@@ -1,5 +1,5 @@
 {
-  "generatedAtUtc": "2026-12-01T13:31:42.033Z",
+  "generatedAtUtc": "2026-12-01T13:39:36.907Z",
   "hackathon": {
     "name": "Solana: Perps and Prediction Markets",
     "url": "https://hackathons.solana.com/hackathons/perps-and-prediction-markets",
@@ -20,10 +20,10 @@
   },
   "devnetHealth": {
     "rpcUrl": "https://api.devnet.solana.com",
-    "slot": 528321167,
+    "slot": 528323143,
     "programId": "GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y",
     "programExecutable": true,
-    "v2MarketAccountCount": 2086
+    "v2MarketAccountCount": 2123
   },
   "devnetDeployments": {
     "schema": "perppulse.devnet-deployments.v1",
@@ -96,6 +96,27 @@
         "marketPda": "7nmrDNz46UWbhqj9EnBos9YUWGGy66cwKPzGP26H67oZ",
         "signature": "5dx8zn723oZF474irZmmq2VKQbqD4LUZCwUQ8YXeEuE1BdvkbXH3zHSrTwHTrbJPLSdRe3bknwpvZxfSF5TFciMg",
         "explorerTxUrl": "https://explorer.solana.com/tx/5dx8zn723oZF474irZmmq2VKQbqD4LUZCwUQ8YXeEuE1BdvkbXH3zHSrTwHTrbJPLSdRe3bknwpvZxfSF5TFciMg?cluster=devnet"
+      },
+      {
+        "action": "arb_usdcToNo_15mUSDC",
+        "marketId": "sol-24h-breakout",
+        "marketPda": "7nmrDNz46UWbhqj9EnBos9YUWGGy66cwKPzGP26H67oZ",
+        "signature": "trmyzpYkzyycoGh8D9V6idoncwquKvmQpe9644XmZLfR21B2JNKoZrdHquB1huhPXnQwTptCTzfyLtpyQZmiYbM",
+        "explorerTxUrl": "https://explorer.solana.com/tx/trmyzpYkzyycoGh8D9V6idoncwquKvmQpe9644XmZLfR21B2JNKoZrdHquB1huhPXnQwTptCTzfyLtpyQZmiYbM?cluster=devnet"
+      },
+      {
+        "action": "arb_usdcToYes_15mUSDC",
+        "marketId": "sol-liq-shield-vault",
+        "marketPda": "2zeVJPBKvHWKM588KzzNvAoWwPxSdmjDii99UKCuGa4W",
+        "signature": "21YDMxk7fA8EzrFmxv5Qm5hDMjx9rFTCP7rZoUAq4XMNiAND7NVjd58h91BsZhA3WkwpeWr3YM3qAxQ8bRayFsHC",
+        "explorerTxUrl": "https://explorer.solana.com/tx/21YDMxk7fA8EzrFmxv5Qm5hDMjx9rFTCP7rZoUAq4XMNiAND7NVjd58h91BsZhA3WkwpeWr3YM3qAxQ8bRayFsHC?cluster=devnet"
+      },
+      {
+        "action": "arb_usdcToNo_14mUSDC",
+        "marketId": "btc-72h-digital",
+        "marketPda": "4mFJ7LTKeedQL29NWM5yEnaFbMdYaZnNdvkm1BvdNT9Q",
+        "signature": "32qTrKQ45HhJN4ny4dZnAMCJRyNfJhyczRF9dtfAwD6jQxgExuHmAB3iX7JE3XPotem2kot3qW9fMuNR2ksEaPoB",
+        "explorerTxUrl": "https://explorer.solana.com/tx/32qTrKQ45HhJN4ny4dZnAMCJRyNfJhyczRF9dtfAwD6jQxgExuHmAB3iX7JE3XPotem2kot3qW9fMuNR2ksEaPoB?cluster=devnet"
       }
     ]
   },
@@ -104,11 +125,11 @@
       "symbol": "SOL_USD",
       "account": "7UVimffxr9ow1uXYxsr4LHAcV58mLzhmwaeKvJ1pjLiE",
       "feedIdHex": "0xef0d8b6fda2ceba41da15d4095d1da392a0d2f8ed0c6c7bc0f4cfac8c280b56d",
-      "price": 73.352276,
-      "confidence": 0.02264,
+      "price": 73.267141,
+      "confidence": 0.021024,
       "exponent": -8,
-      "publishTime": 1796131875,
-      "emaPrice": 73.669166,
+      "publishTime": 1796132360,
+      "emaPrice": 73.621877,
       "verificationLevel": "Full"
     },
     {
@@ -136,474 +157,474 @@
   ],
   "consensusSummary": {
     "SOL": {
-      "spot": 73.352276,
-      "meanFunding8hBps": 0.9521
+      "spot": 73.267141,
+      "meanFunding8hBps": 0.948
     },
     "BTC": {
       "spot": 60894.253549,
-      "meanFunding8hBps": 0.9676
+      "meanFunding8hBps": 0.9713
     },
     "ETH": {
       "spot": 1652.820634,
-      "meanFunding8hBps": 0.9441
+      "meanFunding8hBps": 0.9456
     }
   },
   "perpFeeds": [
     {
       "venue": "Hyperliquid",
       "symbol": "SOL",
-      "markPrice": 73.437,
-      "indexPrice": 73.458,
-      "basisBps": -2.86,
+      "markPrice": 73.323,
+      "indexPrice": 73.3475,
+      "basisBps": -3.34,
       "fundingRate8hBps": 1,
       "fundingAprPct": 10.95,
-      "openInterestUsd": 287069877
+      "openInterestUsd": 286693621
     },
     {
       "venue": "Hyperliquid",
       "symbol": "BTC",
-      "markPrice": 60888,
-      "indexPrice": 60912,
-      "basisBps": -3.94,
+      "markPrice": 60646,
+      "indexPrice": 60674,
+      "basisBps": -4.61,
       "fundingRate8hBps": 1,
       "fundingAprPct": 10.95,
-      "openInterestUsd": 2366768071
+      "openInterestUsd": 2356776712
     },
     {
       "venue": "Hyperliquid",
       "symbol": "ETH",
-      "markPrice": 1707.9,
-      "indexPrice": 1708.39,
-      "basisBps": -2.87,
-      "fundingRate8hBps": 1,
-      "fundingAprPct": 10.95,
-      "openInterestUsd": 1087412209
-    },
-    {
-      "venue": "Hyperliquid",
-      "symbol": "SUI",
-      "markPrice": 0.67888,
-      "indexPrice": 0.67925,
-      "basisBps": -5.45,
-      "fundingRate8hBps": 0.9038,
-      "fundingAprPct": 9.9,
-      "openInterestUsd": 16419934
-    },
-    {
-      "venue": "Hyperliquid",
-      "symbol": "XRP",
-      "markPrice": 0.95105,
-      "indexPrice": 0.95155,
-      "basisBps": -5.25,
-      "fundingRate8hBps": 0.14,
-      "fundingAprPct": 1.53,
-      "openInterestUsd": 58466801
-    },
-    {
-      "venue": "Hyperliquid",
-      "symbol": "DOGE",
-      "markPrice": 0.059141,
-      "indexPrice": 0.05918,
-      "basisBps": -6.59,
-      "fundingRate8hBps": -0.5355,
-      "fundingAprPct": -5.86,
-      "openInterestUsd": 24146105
-    },
-    {
-      "venue": "Hyperliquid",
-      "symbol": "AVAX",
-      "markPrice": 6.6034,
-      "indexPrice": 6.604,
-      "basisBps": -0.91,
-      "fundingRate8hBps": 1,
-      "fundingAprPct": 10.95,
-      "openInterestUsd": 11870238
-    },
-    {
-      "venue": "Hyperliquid",
-      "symbol": "LINK",
-      "markPrice": 9.2133,
-      "indexPrice": 9.2165,
+      "markPrice": 1702,
+      "indexPrice": 1702.59,
       "basisBps": -3.47,
       "fundingRate8hBps": 1,
       "fundingAprPct": 10.95,
-      "openInterestUsd": 32474951
+      "openInterestUsd": 1084158278
+    },
+    {
+      "venue": "Hyperliquid",
+      "symbol": "SUI",
+      "markPrice": 0.67785,
+      "indexPrice": 0.67815,
+      "basisBps": -4.42,
+      "fundingRate8hBps": 1,
+      "fundingAprPct": 10.95,
+      "openInterestUsd": 16415429
+    },
+    {
+      "venue": "Hyperliquid",
+      "symbol": "XRP",
+      "markPrice": 0.949972,
+      "indexPrice": 0.95045,
+      "basisBps": -5.03,
+      "fundingRate8hBps": 0.1908,
+      "fundingAprPct": 2.09,
+      "openInterestUsd": 58225705
+    },
+    {
+      "venue": "Hyperliquid",
+      "symbol": "DOGE",
+      "markPrice": 0.059124,
+      "indexPrice": 0.059165,
+      "basisBps": -6.93,
+      "fundingRate8hBps": -0.5944,
+      "fundingAprPct": -6.51,
+      "openInterestUsd": 24143281
+    },
+    {
+      "venue": "Hyperliquid",
+      "symbol": "AVAX",
+      "markPrice": 6.5924,
+      "indexPrice": 6.5935,
+      "basisBps": -1.67,
+      "fundingRate8hBps": 1,
+      "fundingAprPct": 10.95,
+      "openInterestUsd": 11818335
+    },
+    {
+      "venue": "Hyperliquid",
+      "symbol": "LINK",
+      "markPrice": 9.1875,
+      "indexPrice": 9.1905,
+      "basisBps": -3.26,
+      "fundingRate8hBps": 1,
+      "fundingAprPct": 10.95,
+      "openInterestUsd": 32382858
     },
     {
       "venue": "Hyperliquid",
       "symbol": "ARB",
-      "markPrice": 0.11668,
-      "indexPrice": 0.11672,
-      "basisBps": -3.43,
+      "markPrice": 0.117,
+      "indexPrice": 0.11704,
+      "basisBps": -3.42,
       "fundingRate8hBps": 1,
       "fundingAprPct": 10.95,
-      "openInterestUsd": 6993251
+      "openInterestUsd": 7010574
     },
     {
       "venue": "Hyperliquid",
       "symbol": "OP",
-      "markPrice": 0.07287,
-      "indexPrice": 0.07291,
+      "markPrice": 0.07281,
+      "indexPrice": 0.07285,
       "basisBps": -5.49,
       "fundingRate8hBps": 1,
       "fundingAprPct": 10.95,
-      "openInterestUsd": 1653388
+      "openInterestUsd": 1609190
     },
     {
       "venue": "Hyperliquid",
       "symbol": "AAVE",
-      "markPrice": 97.559,
-      "indexPrice": 97.6203,
-      "basisBps": -6.28,
+      "markPrice": 97.475,
+      "indexPrice": 97.53,
+      "basisBps": -5.64,
       "fundingRate8hBps": 1,
       "fundingAprPct": 10.95,
-      "openInterestUsd": 36681195
+      "openInterestUsd": 36645600
     },
     {
       "venue": "Hyperliquid",
       "symbol": "HYPE",
-      "markPrice": 69.571,
-      "indexPrice": 69.5455,
-      "basisBps": 3.67,
+      "markPrice": 69.483,
+      "indexPrice": 69.4545,
+      "basisBps": 4.1,
       "fundingRate8hBps": 1,
       "fundingAprPct": 10.95,
-      "openInterestUsd": 1342913023
+      "openInterestUsd": 1338918444
     },
     {
       "venue": "Binance",
-      "symbol": "SOL",
-      "markPrice": 73.45,
-      "indexPrice": 73.45954427,
-      "basisBps": -1.3,
+      "symbol": "BTC",
+      "markPrice": 60654.5,
+      "indexPrice": 60685.56673913,
+      "basisBps": -5.12,
+      "fundingRate8hBps": 1,
+      "fundingAprPct": 10.95
+    },
+    {
+      "venue": "Binance",
+      "symbol": "ETH",
+      "markPrice": 1701.94325581,
+      "indexPrice": 1702.40837209,
+      "basisBps": -2.73,
       "fundingRate8hBps": 1,
       "fundingAprPct": 10.95
     },
     {
       "venue": "Binance",
       "symbol": "SUI",
-      "markPrice": 0.679,
-      "indexPrice": 0.6790368,
-      "basisBps": -0.54,
-      "fundingRate8hBps": 0.591,
-      "fundingAprPct": 6.47
-    },
-    {
-      "venue": "Binance",
-      "symbol": "ETH",
-      "markPrice": 1708.13,
-      "indexPrice": 1708.57302326,
-      "basisBps": -2.59,
-      "fundingRate8hBps": 1,
-      "fundingAprPct": 10.95
+      "markPrice": 0.6778,
+      "indexPrice": 0.67822995,
+      "basisBps": -6.34,
+      "fundingRate8hBps": 0.6956,
+      "fundingAprPct": 7.62
     },
     {
       "venue": "Binance",
       "symbol": "DOGE",
-      "markPrice": 0.05916,
-      "indexPrice": 0.05917854,
-      "basisBps": -3.13,
-      "fundingRate8hBps": -0.8087,
-      "fundingAprPct": -8.86
-    },
-    {
-      "venue": "Binance",
-      "symbol": "LINK",
-      "markPrice": 9.214,
-      "indexPrice": 9.21663716,
-      "basisBps": -2.86,
-      "fundingRate8hBps": -0.1236,
-      "fundingAprPct": -1.35
+      "markPrice": 0.05912435,
+      "indexPrice": 0.05916878,
+      "basisBps": -7.51,
+      "fundingRate8hBps": -0.7928,
+      "fundingAprPct": -8.68
     },
     {
       "venue": "Binance",
       "symbol": "XRP",
-      "markPrice": 0.9513,
-      "indexPrice": 0.95150216,
-      "basisBps": -2.12,
-      "fundingRate8hBps": 1,
-      "fundingAprPct": 10.95
-    },
-    {
-      "venue": "Binance",
-      "symbol": "HYPE",
-      "markPrice": 69.602,
-      "indexPrice": 69.60320833,
-      "basisBps": -0.17,
-      "fundingRate8hBps": 0.1186,
-      "fundingAprPct": 1.3
-    },
-    {
-      "venue": "Binance",
-      "symbol": "BTC",
-      "markPrice": 60898.5,
-      "indexPrice": 60914.33934783,
-      "basisBps": -2.6,
-      "fundingRate8hBps": 1,
-      "fundingAprPct": 10.95
-    },
-    {
-      "venue": "Binance",
-      "symbol": "OP",
-      "markPrice": 0.07287,
-      "indexPrice": 0.07292447,
-      "basisBps": -7.47,
-      "fundingRate8hBps": 0.1572,
-      "fundingAprPct": 1.72
-    },
-    {
-      "venue": "Binance",
-      "symbol": "AAVE",
-      "markPrice": 97.58,
-      "indexPrice": 97.61070478,
-      "basisBps": -3.15,
-      "fundingRate8hBps": 0.1245,
-      "fundingAprPct": 1.36
-    },
-    {
-      "venue": "Binance",
-      "symbol": "ARB",
-      "markPrice": 0.11666922,
-      "indexPrice": 0.11666779,
-      "basisBps": 0.12,
+      "markPrice": 0.94995283,
+      "indexPrice": 0.95036969,
+      "basisBps": -4.39,
       "fundingRate8hBps": 1,
       "fundingAprPct": 10.95
     },
     {
       "venue": "Binance",
       "symbol": "AVAX",
-      "markPrice": 6.6,
-      "indexPrice": 6.60351416,
-      "basisBps": -5.32,
-      "fundingRate8hBps": -0.043,
-      "fundingAprPct": -0.47
+      "markPrice": 6.5900555,
+      "indexPrice": 6.59468747,
+      "basisBps": -7.02,
+      "fundingRate8hBps": -0.0286,
+      "fundingAprPct": -0.31
     },
     {
-      "venue": "Bybit",
-      "symbol": "BTC",
-      "markPrice": 60899.9,
-      "indexPrice": 60915.83,
-      "basisBps": -2.62,
-      "fundingRate8hBps": 1,
-      "fundingAprPct": 10.95,
-      "openInterestUsd": 4331472867
-    },
-    {
-      "venue": "Bybit",
+      "venue": "Binance",
       "symbol": "SOL",
-      "markPrice": 73.443,
-      "indexPrice": 73.471,
-      "basisBps": -3.81,
+      "markPrice": 73.33,
+      "indexPrice": 73.34692141,
+      "basisBps": -2.31,
       "fundingRate8hBps": 1,
-      "fundingAprPct": 10.95,
-      "openInterestUsd": 394566899
+      "fundingAprPct": 10.95
     },
     {
-      "venue": "Bybit",
-      "symbol": "ETH",
-      "markPrice": 1708.08,
-      "indexPrice": 1708.64,
-      "basisBps": -3.28,
-      "fundingRate8hBps": 1,
-      "fundingAprPct": 10.95,
-      "openInterestUsd": 1264377815
+      "venue": "Binance",
+      "symbol": "AAVE",
+      "markPrice": 97.49146062,
+      "indexPrice": 97.53695466,
+      "basisBps": -4.66,
+      "fundingRate8hBps": 0.1963,
+      "fundingAprPct": 2.15
     },
     {
-      "venue": "Bybit",
+      "venue": "Binance",
       "symbol": "OP",
-      "markPrice": 0.07283,
-      "indexPrice": 0.07291,
-      "basisBps": -10.97,
-      "fundingRate8hBps": -0.2356,
-      "fundingAprPct": -2.58,
-      "openInterestUsd": 7095036
+      "markPrice": 0.07284164,
+      "indexPrice": 0.07288263,
+      "basisBps": -5.62,
+      "fundingRate8hBps": 0.0884,
+      "fundingAprPct": 0.97
     },
     {
-      "venue": "Bybit",
-      "symbol": "XRP",
-      "markPrice": 0.9512,
-      "indexPrice": 0.9515,
-      "basisBps": -3.15,
+      "venue": "Binance",
+      "symbol": "ARB",
+      "markPrice": 0.117,
+      "indexPrice": 0.11695227,
+      "basisBps": 4.08,
       "fundingRate8hBps": 1,
-      "fundingAprPct": 10.95,
-      "openInterestUsd": 177087232
+      "fundingAprPct": 10.95
+    },
+    {
+      "venue": "Binance",
+      "symbol": "LINK",
+      "markPrice": 9.185,
+      "indexPrice": 9.18972585,
+      "basisBps": -5.14,
+      "fundingRate8hBps": -0.0515,
+      "fundingAprPct": -0.56
+    },
+    {
+      "venue": "Binance",
+      "symbol": "HYPE",
+      "markPrice": 69.4824125,
+      "indexPrice": 69.51875,
+      "basisBps": -5.23,
+      "fundingRate8hBps": 0.1945,
+      "fundingAprPct": 2.13
     },
     {
       "venue": "Bybit",
       "symbol": "SUI",
-      "markPrice": 0.679,
-      "indexPrice": 0.67925,
-      "basisBps": -3.68,
+      "markPrice": 0.67795,
+      "indexPrice": 0.67823,
+      "basisBps": -4.13,
       "fundingRate8hBps": 1,
       "fundingAprPct": 10.95,
-      "openInterestUsd": 48455287
+      "openInterestUsd": 48412830
+    },
+    {
+      "venue": "Bybit",
+      "symbol": "AVAX",
+      "markPrice": 6.591,
+      "indexPrice": 6.595,
+      "basisBps": -6.07,
+      "fundingRate8hBps": 0.5201,
+      "fundingAprPct": 5.7,
+      "openInterestUsd": 36331236
+    },
+    {
+      "venue": "Bybit",
+      "symbol": "LINK",
+      "markPrice": 9.185,
+      "indexPrice": 9.19,
+      "basisBps": -5.44,
+      "fundingRate8hBps": 0.9247,
+      "fundingAprPct": 10.13,
+      "openInterestUsd": 42334468
+    },
+    {
+      "venue": "Bybit",
+      "symbol": "ARB",
+      "markPrice": 0.11694,
+      "indexPrice": 0.11702,
+      "basisBps": -6.84,
+      "fundingRate8hBps": 1,
+      "fundingAprPct": 10.95,
+      "openInterestUsd": 15340169
     },
     {
       "venue": "Bybit",
       "symbol": "DOGE",
-      "markPrice": 0.05913,
-      "indexPrice": 0.05918,
+      "markPrice": 0.05911,
+      "indexPrice": 0.05916,
       "basisBps": -8.45,
-      "fundingRate8hBps": -0.5756,
-      "fundingAprPct": -6.3,
-      "openInterestUsd": 77249956
+      "fundingRate8hBps": -0.5896,
+      "fundingAprPct": -6.46,
+      "openInterestUsd": 77480231
     },
     {
       "venue": "Bybit",
       "symbol": "HYPE",
-      "markPrice": 69.607,
-      "indexPrice": 69.629,
-      "basisBps": -3.16,
-      "fundingRate8hBps": 0.4278,
-      "fundingAprPct": 4.68,
-      "openInterestUsd": 206845298
+      "markPrice": 69.497,
+      "indexPrice": 69.531,
+      "basisBps": -4.89,
+      "fundingRate8hBps": 0.4617,
+      "fundingAprPct": 5.06,
+      "openInterestUsd": 206363773
     },
     {
       "venue": "Bybit",
-      "symbol": "ARB",
-      "markPrice": 0.11661,
-      "indexPrice": 0.1167,
-      "basisBps": -7.71,
-      "fundingRate8hBps": 1,
-      "fundingAprPct": 10.95,
-      "openInterestUsd": 15285367
+      "symbol": "OP",
+      "markPrice": 0.07282,
+      "indexPrice": 0.07286,
+      "basisBps": -5.49,
+      "fundingRate8hBps": -0.1187,
+      "fundingAprPct": -1.3,
+      "openInterestUsd": 7109097
     },
     {
       "venue": "Bybit",
-      "symbol": "AAVE",
-      "markPrice": 97.56,
-      "indexPrice": 97.63,
-      "basisBps": -7.17,
-      "fundingRate8hBps": 1,
-      "fundingAprPct": 10.95,
-      "openInterestUsd": 34136643
-    },
-    {
-      "venue": "Bybit",
-      "symbol": "LINK",
-      "markPrice": 9.214,
-      "indexPrice": 9.218,
-      "basisBps": -4.34,
-      "fundingRate8hBps": 0.8497,
-      "fundingAprPct": 9.3,
-      "openInterestUsd": 42470671
-    },
-    {
-      "venue": "Bybit",
-      "symbol": "AVAX",
-      "markPrice": 6.601,
-      "indexPrice": 6.605,
-      "basisBps": -6.06,
-      "fundingRate8hBps": 0.4715,
-      "fundingAprPct": 5.16,
-      "openInterestUsd": 36371008
-    },
-    {
-      "venue": "OKX",
       "symbol": "XRP",
-      "markPrice": 0.95105,
-      "indexPrice": 0.95155,
-      "basisBps": 0,
+      "markPrice": 0.95,
+      "indexPrice": 0.9503,
+      "basisBps": -3.16,
       "fundingRate8hBps": 1,
-      "fundingAprPct": 10.95
+      "fundingAprPct": 10.95,
+      "openInterestUsd": 177191305
     },
     {
-      "venue": "OKX",
-      "symbol": "ETH",
-      "markPrice": 1707.9,
-      "indexPrice": 1708.39,
-      "basisBps": 0,
-      "fundingRate8hBps": 0.7763,
-      "fundingAprPct": 8.5
-    },
-    {
-      "venue": "OKX",
+      "venue": "Bybit",
       "symbol": "SOL",
-      "markPrice": 73.437,
-      "indexPrice": 73.458,
-      "basisBps": 0,
-      "fundingRate8hBps": 0.8082,
-      "fundingAprPct": 8.85
-    },
-    {
-      "venue": "OKX",
-      "symbol": "DOGE",
-      "markPrice": 0.059141,
-      "indexPrice": 0.05918,
-      "basisBps": 0,
-      "fundingRate8hBps": -0.3083,
-      "fundingAprPct": -3.38
-    },
-    {
-      "venue": "OKX",
-      "symbol": "AVAX",
-      "markPrice": 6.6034,
-      "indexPrice": 6.604,
-      "basisBps": 0,
+      "markPrice": 73.34,
+      "indexPrice": 73.347,
+      "basisBps": -0.95,
       "fundingRate8hBps": 1,
-      "fundingAprPct": 10.95
+      "fundingAprPct": 10.95,
+      "openInterestUsd": 394309635
     },
     {
-      "venue": "OKX",
-      "symbol": "ARB",
-      "markPrice": 0.11668,
-      "indexPrice": 0.11672,
-      "basisBps": 0,
-      "fundingRate8hBps": 0.3828,
-      "fundingAprPct": 4.19
+      "venue": "Bybit",
+      "symbol": "ETH",
+      "markPrice": 1702.01,
+      "indexPrice": 1702.48,
+      "basisBps": -2.76,
+      "fundingRate8hBps": 1,
+      "fundingAprPct": 10.95,
+      "openInterestUsd": 1262022016
     },
     {
-      "venue": "OKX",
-      "symbol": "SUI",
-      "markPrice": 0.67888,
-      "indexPrice": 0.67925,
-      "basisBps": 0,
-      "fundingRate8hBps": 0.2425,
-      "fundingAprPct": 2.66
+      "venue": "Bybit",
+      "symbol": "BTC",
+      "markPrice": 60659.9,
+      "indexPrice": 60676.15,
+      "basisBps": -2.68,
+      "fundingRate8hBps": 1,
+      "fundingAprPct": 10.95,
+      "openInterestUsd": 4319676403
     },
     {
-      "venue": "OKX",
-      "symbol": "LINK",
-      "markPrice": 9.2133,
-      "indexPrice": 9.2165,
-      "basisBps": 0,
-      "fundingRate8hBps": 0.3622,
-      "fundingAprPct": 3.97
-    },
-    {
-      "venue": "OKX",
+      "venue": "Bybit",
       "symbol": "AAVE",
-      "markPrice": 97.559,
-      "indexPrice": 97.6203,
-      "basisBps": 0,
-      "fundingRate8hBps": 0.2005,
-      "fundingAprPct": 2.2
+      "markPrice": 97.48,
+      "indexPrice": 97.54,
+      "basisBps": -6.15,
+      "fundingRate8hBps": 1,
+      "fundingAprPct": 10.95,
+      "openInterestUsd": 34086781
     },
     {
       "venue": "OKX",
       "symbol": "BTC",
-      "markPrice": 60888,
-      "indexPrice": 60912,
+      "markPrice": 60646,
+      "indexPrice": 60674,
       "basisBps": 0,
-      "fundingRate8hBps": 0.8705,
-      "fundingAprPct": 9.53
+      "fundingRate8hBps": 0.8852,
+      "fundingAprPct": 9.69
+    },
+    {
+      "venue": "OKX",
+      "symbol": "ETH",
+      "markPrice": 1702,
+      "indexPrice": 1702.59,
+      "basisBps": 0,
+      "fundingRate8hBps": 0.7823,
+      "fundingAprPct": 8.57
+    },
+    {
+      "venue": "OKX",
+      "symbol": "SOL",
+      "markPrice": 73.323,
+      "indexPrice": 73.3475,
+      "basisBps": 0,
+      "fundingRate8hBps": 0.7919,
+      "fundingAprPct": 8.67
+    },
+    {
+      "venue": "OKX",
+      "symbol": "XRP",
+      "markPrice": 0.949972,
+      "indexPrice": 0.95045,
+      "basisBps": 0,
+      "fundingRate8hBps": 1,
+      "fundingAprPct": 10.95
+    },
+    {
+      "venue": "OKX",
+      "symbol": "SUI",
+      "markPrice": 0.67785,
+      "indexPrice": 0.67815,
+      "basisBps": 0,
+      "fundingRate8hBps": 0.2464,
+      "fundingAprPct": 2.7
     },
     {
       "venue": "OKX",
       "symbol": "HYPE",
-      "markPrice": 69.571,
-      "indexPrice": 69.5455,
+      "markPrice": 69.483,
+      "indexPrice": 69.4545,
       "basisBps": 0,
-      "fundingRate8hBps": 0.5613,
-      "fundingAprPct": 6.15
+      "fundingRate8hBps": 0.6036,
+      "fundingAprPct": 6.61
+    },
+    {
+      "venue": "OKX",
+      "symbol": "AVAX",
+      "markPrice": 6.5924,
+      "indexPrice": 6.5935,
+      "basisBps": 0,
+      "fundingRate8hBps": 1,
+      "fundingAprPct": 10.95
+    },
+    {
+      "venue": "OKX",
+      "symbol": "ARB",
+      "markPrice": 0.117,
+      "indexPrice": 0.11704,
+      "basisBps": 0,
+      "fundingRate8hBps": 0.4578,
+      "fundingAprPct": 5.01
+    },
+    {
+      "venue": "OKX",
+      "symbol": "LINK",
+      "markPrice": 9.1875,
+      "indexPrice": 9.1905,
+      "basisBps": 0,
+      "fundingRate8hBps": 0.4503,
+      "fundingAprPct": 4.93
+    },
+    {
+      "venue": "OKX",
+      "symbol": "DOGE",
+      "markPrice": 0.059124,
+      "indexPrice": 0.059165,
+      "basisBps": 0,
+      "fundingRate8hBps": -0.3247,
+      "fundingAprPct": -3.56
+    },
+    {
+      "venue": "OKX",
+      "symbol": "AAVE",
+      "markPrice": 97.475,
+      "indexPrice": 97.53,
+      "basisBps": 0,
+      "fundingRate8hBps": 0.2982,
+      "fundingAprPct": 3.27
     },
     {
       "venue": "OKX",
       "symbol": "OP",
-      "markPrice": 0.07287,
-      "indexPrice": 0.07291,
+      "markPrice": 0.07281,
+      "indexPrice": 0.07285,
       "basisBps": 0,
-      "fundingRate8hBps": -1.0228,
-      "fundingAprPct": -11.2
+      "fundingRate8hBps": -1.1861,
+      "fundingAprPct": -12.99
     }
   ],
   "markets": [
@@ -620,19 +641,19 @@
       "pythOracleAccount": "7UVimffxr9ow1uXYxsr4LHAcV58mLzhmwaeKvJ1pjLiE",
       "resolutionRule": "Resolves YES iff Solana Pyth SOL/USD PriceUpdateV2 >= $75.50 at T_expiry.",
       "poolProbYes": 0.38,
-      "fairProbYes": 0.2357,
-      "fairLeverageYes": 4.24,
+      "fairProbYes": 0.227,
+      "fairLeverageYes": 4.41,
       "lEff": 345.73,
-      "modelNote": "Digital BS d2=-0.720 (vol=78%, drift=10.4%)",
+      "modelNote": "Digital BS d2=-0.749 (vol=78%, drift=10.4%)",
       "arb": {
         "recommendedSide": "NO",
-        "fairProbYes": 0.23567625059738562,
+        "fairProbYes": 0.22700249513075488,
         "poolProbYes": 0.38,
-        "grossEdgeBps": 1443.2374940261438,
-        "netEdgeBps": 1316.7068817812456,
-        "halfKellyFraction": 0.17921843668689177,
-        "suggestedUsdcSize": 22.76,
-        "expectedValueUsdc": 3.92
+        "grossEdgeBps": 1529.9750486924513,
+        "netEdgeBps": 1403.4444364475528,
+        "halfKellyFraction": 0.19102438162758362,
+        "suggestedUsdcSize": 24.26,
+        "expectedValueUsdc": 4.45
       },
       "sampleSwap": {
         "programId": "GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y",
@@ -667,37 +688,37 @@
       "pythOracleAccount": "7UVimffxr9ow1uXYxsr4LHAcV58mLzhmwaeKvJ1pjLiE",
       "resolutionRule": "Resolves YES iff equal-weighted Hyperliquid/Binance/Bybit/OKX 8h SOL funding > 0.00 bps at settlement.",
       "poolProbYes": 0.58,
-      "fairProbYes": 0.845,
+      "fairProbYes": 0.844,
       "fairLeverageYes": 1.18,
       "lEff": 276.59,
-      "modelNote": "OU funding model (mean=0.952 bps/8h, z=1.02)",
+      "modelNote": "OU funding model (mean=0.948 bps/8h, z=1.01)",
       "arb": {
         "recommendedSide": "YES",
-        "fairProbYes": 0.844966347000456,
+        "fairProbYes": 0.8440419983908238,
         "poolProbYes": 0.58,
-        "grossEdgeBps": 2649.6634700045606,
-        "netEdgeBps": 2531.2961230657847,
+        "grossEdgeBps": 2640.419983908239,
+        "netEdgeBps": 2522.052636969463,
         "halfKellyFraction": 0.25,
-        "suggestedUsdcSize": 35.01,
-        "expectedValueUsdc": 11.86
+        "suggestedUsdcSize": 34.88,
+        "expectedValueUsdc": 11.77
       },
       "sampleSwap": {
         "programId": "GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y",
         "collateralMint": "3WQ8hCqTNwjrh8WzE2XyoZoUrd1miPcwWfMkmFPUMEWZ",
         "marketPda": "DEVNET_PRELAUNCH_SOL-FUNDING-FLIP",
         "direction": "usdcToYes",
-        "amountInMicro": "35010000",
-        "minOutputMicro": "55052558",
+        "amountInMicro": "34880000",
+        "minOutputMicro": "54859863",
         "quote": {
           "direction": "usdcToYes",
-          "amountIn": 35.01,
-          "feeUsdc": 0.7001999999999999,
-          "amountOut": 55.46857180034856,
-          "minOutWithSlippage": 55.052557511845954,
+          "amountIn": 34.88,
+          "feeUsdc": 0.6976000000000001,
+          "amountOut": 55.27442103557003,
+          "minOutWithSlippage": 54.85986287780326,
           "priceBefore": 0.58,
-          "priceAfter": 0.6563200506277306,
-          "effectiveAvgPrice": 0.6311682248826171,
-          "priceImpactBps": 763.2005062773062
+          "priceAfter": 0.6560617583431912,
+          "effectiveAvgPrice": 0.6310332943614937,
+          "priceImpactBps": 760.6175834319129
         }
       }
     },
@@ -720,11 +741,11 @@
       "modelNote": "Digital BS d2=-0.538 (vol=54%, drift=10.6%)",
       "arb": {
         "recommendedSide": "NO",
-        "fairProbYes": 0.2951699838956752,
+        "fairProbYes": 0.29519345981976924,
         "poolProbYes": 0.41,
-        "grossEdgeBps": 1148.3001610432475,
-        "netEdgeBps": 1027.891997777941,
-        "halfKellyFraction": 0.1291454048490234,
+        "grossEdgeBps": 1148.0654018023074,
+        "netEdgeBps": 1027.657238537001,
+        "halfKellyFraction": 0.12911590945721296,
         "suggestedUsdcSize": 23.69,
         "expectedValueUsdc": 3.31
       },
@@ -761,37 +782,37 @@
       "pythOracleAccount": "7UVimffxr9ow1uXYxsr4LHAcV58mLzhmwaeKvJ1pjLiE",
       "resolutionRule": "Commitment Vault launches at 250 mUSDC; NO tokens act as 1-tap liquidation insurance if SOL < $69.00.",
       "poolProbYes": 0.72,
-      "fairProbYes": 0.8509,
+      "fairProbYes": 0.8462,
       "fairLeverageYes": 1.18,
       "lEff": 576.22,
-      "modelNote": "Digital BS d2=1.040 (vol=78%, drift=10.4%)",
+      "modelNote": "Digital BS d2=1.020 (vol=78%, drift=10.4%)",
       "arb": {
         "recommendedSide": "YES",
-        "fairProbYes": 0.8509254425523856,
+        "fairProbYes": 0.8461961963484845,
         "poolProbYes": 0.72,
-        "grossEdgeBps": 1309.2544255238558,
-        "netEdgeBps": 1162.315650013651,
-        "halfKellyFraction": 0.2190517955794958,
-        "suggestedUsdcSize": 33.49,
-        "expectedValueUsdc": 4.62
+        "grossEdgeBps": 1261.9619634848457,
+        "netEdgeBps": 1115.023187974641,
+        "halfKellyFraction": 0.21013898542599002,
+        "suggestedUsdcSize": 32.13,
+        "expectedValueUsdc": 4.25
       },
       "sampleSwap": {
         "programId": "GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y",
         "collateralMint": "3WQ8hCqTNwjrh8WzE2XyoZoUrd1miPcwWfMkmFPUMEWZ",
         "marketPda": "DEVNET_PRELAUNCH_SOL-LIQ-SHIELD-VAULT",
         "direction": "usdcToYes",
-        "amountInMicro": "33490000",
-        "minOutputMicro": "44446677",
+        "amountInMicro": "32130000",
+        "minOutputMicro": "42671231",
         "quote": {
           "direction": "usdcToYes",
-          "amountIn": 33.49,
-          "feeUsdc": 0.6698000000000001,
-          "amountOut": 44.78254602029189,
-          "minOutWithSlippage": 44.446676925139705,
+          "amountIn": 32.13,
+          "feeUsdc": 0.6426000000000001,
+          "amountOut": 42.99368330078564,
+          "minOutWithSlippage": 42.67123067602975,
           "priceBefore": 0.72,
-          "priceAfter": 0.7455524697603452,
-          "effectiveAvgPrice": 0.7478359980878487,
-          "priceImpactBps": 255.52469760345198
+          "priceAfter": 0.7445557044866356,
+          "effectiveAvgPrice": 0.7473190834852914,
+          "priceImpactBps": 245.55704486635577
         }
       }
     }
