@@ -1,0 +1,23 @@
+{
+  "name": "perppulse-solana",
+  "version": "1.0.0",
+  "private": false,
+  "type": "module",
+  "description": "Liquidation-Free Perp Options & Funding-Flip Prediction Markets on Solana (Paradigm Dynamic pm-AMM + On-Chain Pyth PriceUpdateV2).",
+  "scripts": {
+    "test": "node --experimental-strip-types --test tests/perppulse.test.mjs",
+    "snapshot": "node --experimental-strip-types src/cli/snapshot.ts",
+    "devnet:bootstrap": "node scripts/devnet-bootstrap.cjs",
+    "verify:ui": "node scripts/record_demo.mjs --verify-only --out-dir ./demo_assets/verify",
+    "record:demo": "node scripts/record_demo.mjs --render-video --out ./demo.mp4 --out-dir ./demo_assets"
+  },
+  "engines": {
+    "node": ">=22.14.0"
+  },
+  "dependencies": {
+    "@anchor-lang/core": "^1.2.2",
+    "@pm-amm/sdk": "^0.2.0",
+    "@solana/spl-token": "^0.4.15",
+    "@solana/web3.js": "^1.99.0"
+  }
+}

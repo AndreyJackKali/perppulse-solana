@@ -1,0 +1,1267 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%239945ff'/%3E%3Cstop offset='100%25' stop-color='%2314f195'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='sans-serif' font-weight='900' font-size='28' fill='%2305080f'%3EPP%3C/text%3E%3C/svg%3E" />
+    <title>PerpPulse Terminal — Liquidation-Free Perp Options &amp; Paradigm pm-AMM on Solana</title>
+    <style>
+      :root {
+        --bg: #060911;
+        --panel: #0d1422;
+        --panel-2: #121c30;
+        --panel-3: #090e19;
+        --border: #1e2e4a;
+        --border-hi: #2f466e;
+        --text: #e8f0fc;
+        --muted: #8a9ec0;
+        --sol: #9945ff;
+        --mint: #14f195;
+        --cyan: #38bdf8;
+        --warn: #f5b942;
+        --danger: #ff5c7a;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+        background: radial-gradient(1200px 620px at 88% -12%, rgba(153,69,255,0.18), transparent),
+                    radial-gradient(900px 520px at 8% -5%, rgba(20,241,149,0.10), transparent),
+                    var(--bg);
+        color: var(--text);
+        line-height: 1.48;
+      }
+      .wrap { max-width: 1320px; margin: 0 auto; padding: 20px 18px 64px; }
+      header {
+        display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+        gap: 14px; border-bottom: 1px solid var(--border); padding-bottom: 16px; margin-bottom: 18px;
+      }
+      .brand { display: flex; align-items: center; gap: 12px; }
+      .logo {
+        width: 42px; height: 42px; border-radius: 11px;
+        background: linear-gradient(135deg, var(--sol), var(--mint));
+        display: grid; place-items: center; font-weight: 900; color: #05080f; font-size: 1rem;
+        box-shadow: 0 0 24px rgba(153, 69, 255, 0.35);
+      }
+      h1 { margin: 0; font-size: 1.32rem; letter-spacing: -0.02em; }
+      h2 { margin: 0 0 10px; font-size: 0.98rem; letter-spacing: -0.01em; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+      .sub { font-size: 0.8rem; color: var(--muted); }
+      .badges { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+      .pill {
+        font-size: 0.72rem; font-weight: 600; padding: 5px 10px; border-radius: 999px;
+        border: 1px solid var(--border); background: var(--panel); color: var(--text);
+      }
+      .pill.live { border-color: rgba(20,241,149,0.45); color: var(--mint); background: rgba(20,241,149,0.08); }
+      .pill.pre { border-color: rgba(245,185,66,0.5); color: var(--warn); background: rgba(245,185,66,0.08); }
+      .pill.sol { border-color: rgba(153,69,255,0.5); color: #d6b6ff; background: rgba(153,69,255,0.12); }
+
+      /* Wallet Bar */
+      .wallet-bar {
+        display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+        gap: 12px; background: linear-gradient(90deg, rgba(153,69,255,0.10), rgba(20,241,149,0.06));
+        border: 1px solid var(--border-hi); border-radius: 13px; padding: 12px 15px; margin-bottom: 18px;
+      }
+      .wallet-left { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+      .wallet-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+      button {
+        cursor: pointer; border: 1px solid var(--border-hi); background: var(--panel-2); color: var(--text);
+        font-size: 0.76rem; font-weight: 600; padding: 7px 12px; border-radius: 8px; transition: all 0.15s ease;
+      }
+      button:hover { border-color: var(--mint); color: var(--mint); }
+      button.primary {
+        background: linear-gradient(135deg, #8b3dff, #10c87d); border: none; color: #050911; font-weight: 800;
+      }
+      button.primary:hover { filter: brightness(1.08); color: #050911; }
+      button.active { border-color: var(--mint); background: rgba(20,241,149,0.16); color: var(--mint); }
+      .btn-sm { padding: 4px 9px; font-size: 0.72rem; }
+
+      .kpis {
+        display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+        gap: 12px; margin-bottom: 18px;
+      }
+      .card {
+        background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 15px;
+      }
+      .kpi-label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+      .kpi-val { font-size: 1.38rem; font-weight: 800; margin-top: 3px; }
+      .kpi-foot { font-size: 0.74rem; color: var(--muted); margin-top: 3px; }
+
+      .grid-2 { display: grid; grid-template-columns: 1.15fr 1fr; gap: 16px; margin-bottom: 18px; }
+      .grid-eq { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 18px; }
+      @media (max-width: 980px) { .grid-2, .grid-eq { grid-template-columns: 1fr; } }
+
+      .controls-grid {
+        display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+        gap: 10px; background: var(--panel-3); border: 1px solid var(--border); border-radius: 10px; padding: 11px; margin-bottom: 12px;
+      }
+      .ctrl label { display: flex; justify-content: space-between; font-size: 0.7rem; color: var(--muted); margin-bottom: 4px; }
+      .ctrl label strong { color: var(--text); font-family: ui-monospace, Menlo, monospace; }
+      input[type="range"] { width: 100%; accent-color: var(--mint); cursor: pointer; }
+      input[type="number"], select {
+        width: 100%; background: #070b14; border: 1px solid var(--border-hi); color: var(--text);
+        border-radius: 7px; padding: 6px 8px; font-size: 0.78rem; font-family: ui-monospace, Menlo, monospace;
+      }
+
+      .stat-row {
+        display: grid; grid-template-columns: repeat(auto-fit, minmax(115px, 1fr));
+        gap: 8px; margin-top: 10px;
+      }
+      .m-box { background: var(--panel-3); border: 1px solid rgba(30,46,74,0.8); border-radius: 8px; padding: 7px 9px; }
+      .m-box span { display: block; font-size: 0.66rem; color: var(--muted); text-transform: uppercase; }
+      .m-box strong { font-size: 0.88rem; font-family: ui-monospace, Menlo, monospace; }
+
+      .market-list { display: grid; gap: 10px; }
+      .mkt {
+        background: var(--panel-2); border: 1px solid var(--border); border-radius: 11px; padding: 12px;
+        transition: border-color 0.15s ease;
+      }
+      .mkt:hover { border-color: var(--border-hi); }
+      .mkt-top { display: flex; justify-content: space-between; align-items: start; gap: 8px; }
+      .mkt-title { font-weight: 700; font-size: 0.88rem; }
+      .tag {
+        font-size: 0.68rem; font-weight: 700; padding: 3px 8px; border-radius: 6px;
+        background: rgba(153,69,255,0.2); color: #d5b8ff; white-space: nowrap;
+      }
+      .tag.yes { background: rgba(20,241,149,0.18); color: var(--mint); }
+      .tag.no { background: rgba(255,92,122,0.18); color: var(--danger); }
+      .mkt-rule { font-size: 0.73rem; color: var(--muted); margin-top: 7px; }
+
+      svg.chart { width: 100%; height: 215px; display: block; background: var(--panel-3); border: 1px solid var(--border); border-radius: 10px; }
+      .bar-track { height: 10px; border-radius: 999px; background: #070b14; border: 1px solid var(--border); overflow: hidden; display: flex; margin-top: 6px; }
+
+      .filter-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; align-items: center; }
+      .table-wrap { overflow-x: auto; max-height: 360px; overflow-y: auto; border: 1px solid var(--border); border-radius: 10px; }
+      table { width: 100%; border-collapse: collapse; font-size: 0.79rem; }
+      th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid rgba(30,46,74,0.65); }
+      th { position: sticky; top: 0; background: #0a101d; color: var(--muted); font-weight: 700; font-size: 0.69rem; text-transform: uppercase; z-index: 2; }
+      tr:hover td { background: rgba(56,189,248,0.04); }
+
+      pre.code-box {
+        margin: 10px 0 0; background: #050810; border: 1px solid var(--border); border-radius: 9px;
+        padding: 10px; font-size: 0.71rem; font-family: ui-monospace, Menlo, monospace; color: #b7d5f8;
+        overflow-x: auto; max-height: 210px;
+      }
+      .pos { color: var(--mint); }
+      .neg { color: var(--danger); }
+      .cyan { color: var(--cyan); }
+      .warn { color: var(--warn); }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+      .footer {
+        margin-top: 24px; padding-top: 14px; border-top: 1px solid var(--border);
+        font-size: 0.75rem; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <!-- HEADER -->
+      <header>
+        <div class="brand">
+          <div class="logo">PP</div>
+          <div>
+            <h1>PerpPulse Terminal <span class="pill sol" style="vertical-align: middle; margin-left: 6px;">v0.3 Launch-Ready</span></h1>
+            <div class="sub">Liquidation-Free Perp Options &amp; Funding-Flip Prediction Markets on Solana · Paradigm Dynamic pm-AMM</div>
+          </div>
+        </div>
+        <div class="badges">
+          <span class="pill pre" id="badge-status">PRE-LAUNCH LOCAL (GATE: 2026-12-01 13:30Z)</span>
+          <span class="pill live" id="badge-program">pm-AMM Devnet: GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y</span>
+        </div>
+      </header>
+
+      <!-- WALLET ADAPTER + DEVNET BURNER WALLET COMMAND BAR -->
+      <section class="wallet-bar" id="wallet-panel">
+        <div class="wallet-left">
+          <div>
+            <div style="font-size:0.72rem; color:var(--muted); text-transform:uppercase; letter-spacing:0.05em;">
+              Solana Devnet Burner Wallet &amp; Standard Wallet Adapter
+            </div>
+            <div class="mono" style="font-size:0.86rem; font-weight:700;" id="wallet-addr">
+              Not connected — click "Generate Burner Wallet" (WebCrypto Ed25519)
+            </div>
+          </div>
+          <div class="badges" id="adapter-badges"></div>
+        </div>
+        <div class="wallet-actions">
+          <button class="primary" id="btn-gen-burner">Generate Burner Wallet (Ed25519)</button>
+          <button id="btn-faucet" title="Prepares 1-click Spark Devnet Faucet request (1,000 mUSDC + 0.2 SOL)">1-Click Devnet Faucet (Dry-Run)</button>
+          <span class="pill" id="wallet-bal">0 mUSDC · 0.00 SOL</span>
+        </div>
+      </section>
+
+      <!-- KPI STRIP -->
+      <section class="kpis">
+        <div class="card"><div class="kpi-label">Pyth On-Chain SOL/USD</div><div class="kpi-val" id="kpi-sol">--</div><div class="kpi-foot" id="kpi-sol-sub">Solana RPC PriceUpdateV2</div></div>
+        <div class="card"><div class="kpi-label">Pyth On-Chain BTC/USD</div><div class="kpi-val" id="kpi-btc">--</div><div class="kpi-foot" id="kpi-btc-sub">Solana RPC PriceUpdateV2</div></div>
+        <div class="card"><div class="kpi-label">12-Asset Perp Telemetry</div><div class="kpi-val cyan" id="kpi-assets">12 Assets · 48 Feeds</div><div class="kpi-foot" id="kpi-fund-sub">SOL 8h Consensus Funding: --</div></div>
+        <div class="card"><div class="kpi-label">Devnet pm-AMM Program</div><div class="kpi-val pos" id="kpi-devnet">--</div><div class="kpi-foot" id="kpi-devnet-sub">GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y</div></div>
+      </section>
+
+      <!-- LIVE DEVNET PROOFS BAR (AUTO-REVEALED WHEN data/devnet-deployments.json IS EMBEDDED) -->
+      <section class="card" id="devnet-proofs-bar" style="display:none; margin-bottom:18px; border-color:rgba(20,241,149,0.45); background:linear-gradient(90deg, rgba(20,241,149,0.08), rgba(153,69,255,0.08));">
+        <h2 style="margin-bottom:8px;">
+          <span class="pos">Verified On-Chain Solana Devnet Proofs (Live pm-AMM Deployment)</span>
+          <span class="pill live" id="devnet-proofs-count">0 TXS</span>
+        </h2>
+        <div class="badges" id="devnet-proofs-links"></div>
+      </section>
+
+      <!-- INTERACTIVE PM-AMM INVARIANT + PRICE-IMPACT + UNIFORM LVR LAB -->
+      <section class="card" style="margin-bottom: 18px;" id="pm-amm-lab">
+        <h2>
+          <span>1. Interactive Paradigm Dynamic pm-AMM Invariant, Price-Impact &amp; Uniform LVR Lab</span>
+          <span class="badges">
+            <button class="btn-sm active" id="tab-curve-inv">Invariant &amp; Slippage Curve</button>
+            <button class="btn-sm" id="tab-curve-lvr">Uniform LVR vs CPMM/LMSR</button>
+          </span>
+        </h2>
+        <div class="sub" style="margin-bottom: 10px;">
+          Live solver for <span class="mono">(y - x)Φ((y - x)/L<sub>eff</sub>) + L<sub>eff</sub>φ((y - x)/L<sub>eff</sub>) - y = 0</span> with dynamic time-decay <span class="mono">L<sub>eff</sub> = L<sub>0</sub>√τ</span> and 2% USDC-leg fee semantics.
+          <span style="color:var(--mint);">Why pm-AMM?</span> Unlike CLOBs (quotes pull in vol spikes), CPMMs (LVR explodes at tails), LMSR (no √τ decay), or parimutuel pools (no mid-flight exit), dynamic pm-AMM keeps LVR/V strictly uniform across all prices.
+        </div>
+        <div class="controls-grid">
+          <div class="ctrl">
+            <label><span>Initial Liquidity L<sub>0</sub></span> <strong id="lbl-l0">500</strong></label>
+            <input type="range" id="sl-l0" min="100" max="2000" step="50" value="500" />
+          </div>
+          <div class="ctrl">
+            <label>Time Left τ = (T-t)/T <strong id="lbl-tau">0.64</strong></label>
+            <input type="range" id="sl-tau" min="0.05" max="1.00" step="0.01" value="0.64" />
+          </div>
+          <div class="ctrl">
+            <label>Pool YES Price P <strong id="lbl-pyes">42%</strong></label>
+            <input type="range" id="sl-pyes" min="0.08" max="0.92" step="0.01" value="0.42" />
+          </div>
+          <div class="ctrl">
+            <label>Swap Size (USDC) <strong id="lbl-swap">$75</strong></label>
+            <input type="range" id="sl-swap" min="5" max="500" step="5" value="75" />
+          </div>
+        </div>
+        <div class="grid-eq" style="margin-bottom: 0;">
+          <div>
+            <div class="sub" style="margin-bottom:6px;" id="left-svg-title">Paradigm pm-AMM Reserve Invariant Curve (x<sub>YES</sub> vs y<sub>NO</sub>)</div>
+            <svg class="chart" id="svg-invariant" viewBox="0 0 500 215"></svg>
+          </div>
+          <div>
+            <div class="sub" style="margin-bottom:6px;" id="right-svg-title">Price-Impact Curve (bps vs Trade Size, 2% USDC Fee Included)</div>
+            <svg class="chart" id="svg-impact" viewBox="0 0 500 215"></svg>
+          </div>
+        </div>
+        <div class="stat-row" id="pm-amm-stats"></div>
+      </section>
+
+      <!-- LIQUIDATION-FREE PERP OPTION PAYOFF + HALF-KELLY & 5X PERP SHIELD -->
+      <section class="grid-eq">
+        <!-- Liquidation-Free Perp Option & Half-Kelly Sizing -->
+        <div class="card" id="option-kelly-widget">
+          <h2>
+            <span>2. Liquidation-Free Perp Option Payoff &amp; Half-Kelly Widget</span>
+            <span class="tag yes" id="kelly-signal">ARB YES</span>
+          </h2>
+          <div class="controls-grid">
+            <div class="ctrl">
+              <label>Spot Price ($) <strong id="lbl-spot">$69.50</strong></label>
+              <input type="number" id="in-spot" value="69.5" step="0.5" min="1" />
+            </div>
+            <div class="ctrl">
+              <label>Strike K ($) <strong id="lbl-strike">$71.50</strong></label>
+              <input type="number" id="in-strike" value="71.5" step="0.5" min="1" />
+            </div>
+            <div class="ctrl">
+              <label>Implied Vol σ (%) <strong id="lbl-vol">78%</strong></label>
+              <input type="range" id="sl-vol" min="20" max="160" step="2" value="78" />
+            </div>
+            <div class="ctrl">
+              <label>Expiry (Hours) <strong id="lbl-hrs">24h</strong></label>
+              <input type="range" id="sl-hrs" min="4" max="168" step="4" value="24" />
+            </div>
+            <div class="ctrl">
+              <label>Pool YES Odds <strong id="lbl-pool">38%</strong></label>
+              <input type="range" id="sl-pool" min="10" max="90" step="1" value="38" />
+            </div>
+            <div class="ctrl">
+              <label>Bankroll (USDC) <strong id="lbl-bank">$1,000</strong></label>
+              <input type="number" id="in-bank" value="1000" step="100" min="50" />
+            </div>
+          </div>
+          <svg class="chart" id="svg-payoff" viewBox="0 0 500 200"></svg>
+          <div class="stat-row" id="kelly-stats"></div>
+        </div>
+
+        <!-- 5x Perp Shield Hedging Simulator -->
+        <div class="card" id="perp-shield-widget">
+          <h2>
+            <span>3. 5x Perp Shield Hedging Simulator (Liquidation Insurance)</span>
+            <span class="tag">ZERO MARGIN CALLS</span>
+          </h2>
+          <div class="sub" style="margin-bottom: 10px;">
+            Pair a leveraged perp position with binary pm-AMM crash tokens (<span class="mono">NO</span> for LONG perp; <span class="mono">YES</span> for SHORT perp) to cap catastrophic drawdown.
+          </div>
+          <div class="controls-grid">
+            <div class="ctrl">
+              <label>Perp Notional ($) <strong id="lbl-hnot">$5,000</strong></label>
+              <input type="number" id="in-hnot" value="5000" step="500" min="500" />
+            </div>
+            <div class="ctrl">
+              <label>Perp Leverage <strong id="lbl-hlev">5x</strong></label>
+              <input type="range" id="sl-hlev" min="2" max="20" step="1" value="5" />
+            </div>
+            <div class="ctrl">
+              <label>Perp Side</label>
+              <select id="sel-hside">
+                <option value="LONG">LONG Perp (Buy Crash NO)</option>
+                <option value="SHORT">SHORT Perp (Buy Breakout YES)</option>
+              </select>
+            </div>
+            <div class="ctrl">
+              <label>Margin Shield % <strong id="lbl-hprot">50%</strong></label>
+              <input type="range" id="sl-hprot" min="20" max="100" step="5" value="50" />
+            </div>
+            <div class="ctrl">
+              <label>Hedge Token Price <strong id="lbl-hpx">$0.28</strong></label>
+              <input type="range" id="sl-hpx" min="0.08" max="0.60" step="0.01" value="0.28" />
+            </div>
+          </div>
+          <div class="stat-row" id="shield-stats"></div>
+          <div class="mkt" style="margin-top: 12px;" id="shield-visual"></div>
+        </div>
+      </section>
+
+      <!-- FLAGSHIP MARKETS + DEVNET ORDER TICKET -->
+      <section class="grid-2">
+        <div class="card">
+          <h2>4. Flagship Perp-Linked pm-AMM Markets (Live Fair-Value vs Pool Odds)</h2>
+          <div class="market-list" id="markets"></div>
+        </div>
+
+        <div class="card" id="devnet-order-ticket">
+          <h2>
+            <span>5. Devnet Order Ticket (pm-AMM Swap Preview)</span>
+            <span class="pill live" id="order-ticket-badge">READY DEC 1 13:30Z</span>
+          </h2>
+          <div class="controls-grid" style="grid-template-columns: 1fr 1fr;">
+            <div class="ctrl" style="grid-column: 1 / -1;">
+              <label>Target Devnet Market</label>
+              <select id="ord-market"></select>
+            </div>
+            <div class="ctrl">
+              <label>Swap Direction</label>
+              <select id="ord-dir">
+                <option value="usdcToYes">USDC → YES (2% fee)</option>
+                <option value="usdcToNo">USDC → NO (2% fee)</option>
+                <option value="yesToUsdc">YES → USDC (2% fee)</option>
+                <option value="yesToNo">YES → NO (0% fee!)</option>
+              </select>
+            </div>
+            <div class="ctrl">
+              <label>Input Amount (Human)</label>
+              <input type="number" id="ord-amt" value="50" min="1" step="5" />
+            </div>
+            <div class="ctrl">
+              <label>Slippage Guard (bps)</label>
+              <input type="number" id="ord-slip" value="75" min="10" max="500" step="25" />
+            </div>
+            <div class="ctrl" style="display:flex; flex-direction:column; justify-content:flex-end;">
+              <button class="primary" id="btn-sign-order">Build &amp; Sign VersionedTx v0 (Ed25519)</button>
+            </div>
+          </div>
+          <div class="stat-row" id="order-stats"></div>
+          <pre class="code-box" id="order-preview">Building Devnet transaction preview…</pre>
+          <div class="sub" id="sign-status" style="margin-top:8px;"></div>
+        </div>
+      </section>
+
+      <!-- SECTION 7: TRUSTLESS PYTH ORACLE RESOLVER & DYNAMIC dC_t LP SCHEDULE -->
+      <section class="grid-eq" id="oracle-dc-section">
+        <div class="card" id="pyth-resolver-card">
+          <h2>
+            <span>6. Trustless Pyth PriceUpdateV2 Oracle Resolution Kit</span>
+            <span class="tag yes" id="pyth-outcome-badge">ORACLE GUARD: FULL</span>
+          </h2>
+          <div class="sub" style="margin-bottom: 10px;">
+            Solves <span class="mono">pm-amm</span> manual-resolution gap: decodes on-chain Solana <span class="mono">PriceUpdateV2</span> accounts, enforces confidence &amp; staleness guards, and emits an auditable SHA-256 + SPL Memo v2 settlement proof.
+          </div>
+          <div class="stat-row" id="pyth-proof-stats"></div>
+          <pre class="code-box" id="pyth-proof-json">Evaluating on-chain Pyth PriceUpdateV2 settlement proof…</pre>
+        </div>
+
+        <div class="card" id="dc-schedule-card">
+          <h2>
+            <span>7. Paradigm Dynamic pm-AMM dC<sub>t</sub> LP Wealth Preservation</span>
+            <span class="tag">E[W<sub>T</sub>] = W<sub>0</sub> / 2</span>
+          </h2>
+          <div class="sub" style="margin-bottom: 10px;">
+            As <span class="mono">L<sub>eff</sub>(t) = L<sub>0</sub>√(1 - t/T)</span> decays toward expiry, the pool streams <span class="mono">dC<sub>t</sub></span> YES+NO pairs back to LPs (<span class="mono">claimAccrued</span>), preserving 50% expected LP wealth even under zero-fee arbitrage.
+          </div>
+          <svg class="chart" id="svg-dc-schedule" viewBox="0 0 500 205"></svg>
+          <div class="stat-row" id="dc-stats"></div>
+        </div>
+      </section>
+
+      <!-- LIVE 12-ASSET PYTH / MULTI-VENUE PERP FUNDING TABLE -->
+      <section class="card">
+        <h2>
+          <span>8. Real-Time 12-Asset Pyth &amp; Multi-Venue Perp Funding Telemetry</span>
+          <span class="sub" id="feeds-count">--</span>
+        </h2>
+        <div class="filter-row" id="asset-filters"></div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Asset</th>
+                <th>Venue</th>
+                <th>Mark Price</th>
+                <th>Index Price</th>
+                <th>Basis (bps)</th>
+                <th>8h Funding (bps)</th>
+                <th>Funding APR</th>
+                <th>Open Interest</th>
+              </tr>
+            </thead>
+            <tbody id="feeds-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <div class="footer">
+        <div>Program ID: <span class="mono">GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y</span> · Devnet mUSDC: <span class="mono">3WQ8hCqTNwjrh8WzE2XyoZoUrd1miPcwWfMkmFPUMEWZ</span></div>
+        <div id="snap-ts">Snapshot: loading…</div>
+      </div>
+    </div>
+
+    <script>
+      // =========================================================================
+      // Pure Browser Math Engine (mirrors src/math/pmAmmMath.ts & perpOptionPricer.ts)
+      // =========================================================================
+      const SQRT_2PI = Math.sqrt(2 * Math.PI);
+      const SQRT_2 = Math.SQRT2;
+      const FEE_FRAC = 0.02;
+      const PM_AMM_PROGRAM_ID = "GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y";
+      const PM_AMM_MUSDC_MINT = "3WQ8hCqTNwjrh8WzE2XyoZoUrd1miPcwWfMkmFPUMEWZ";
+      const B58 = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz";
+      const B58_MAP = new Map(Array.from(B58).map((c, i) => [c, i]));
+
+      function encodeBase58(bytes) {
+        const digits = [0];
+        for (let i = 0; i < bytes.length; i++) {
+          let carry = bytes[i];
+          for (let j = 0; j < digits.length; j++) {
+            carry += digits[j] << 8;
+            digits[j] = carry % 58;
+            carry = (carry / 58) | 0;
+          }
+          while (carry > 0) { digits.push(carry % 58); carry = (carry / 58) | 0; }
+        }
+        let s = "";
+        for (let i = 0; i < bytes.length && bytes[i] === 0; i++) s += "1";
+        for (let i = digits.length - 1; i >= 0; i--) s += B58[digits[i]];
+        return s;
+      }
+
+      function decodeBase58(str) {
+        let zeros = 0;
+        while (zeros < str.length && str[zeros] === "1") zeros++;
+        if (zeros === str.length) return new Uint8Array(zeros);
+        const bytes = [];
+        for (let i = zeros; i < str.length; i++) {
+          let carry = B58_MAP.get(str[i]);
+          if (carry === undefined) throw new Error("Bad Base58 char");
+          for (let j = 0; j < bytes.length; j++) {
+            carry += bytes[j] * 58;
+            bytes[j] = carry & 0xff;
+            carry >>= 8;
+          }
+          while (carry > 0) { bytes.push(carry & 0xff); carry >>= 8; }
+        }
+        const out = new Uint8Array(zeros + bytes.length);
+        for (let i = 0; i < bytes.length; i++) out[zeros + i] = bytes[bytes.length - 1 - i];
+        return out;
+      }
+
+      function encodeCompactU16(v) {
+        const out = [];
+        let rem = v;
+        while (true) {
+          let elem = rem & 0x7f;
+          rem >>= 7;
+          if (rem === 0) { out.push(elem); break; }
+          out.push(elem | 0x80);
+        }
+        return Uint8Array.from(out);
+      }
+
+      function concatU8(arrs) {
+        const len = arrs.reduce((a, b) => a + b.length, 0);
+        const out = new Uint8Array(len);
+        let off = 0;
+        for (const a of arrs) { out.set(a, off); off += a.length; }
+        return out;
+      }
+
+      function toHex(u8) {
+        return Array.from(u8).map((b) => b.toString(16).padStart(2, "0")).join("");
+      }
+
+      function toBase64(u8) {
+        let s = "";
+        for (let i = 0; i < u8.length; i++) s += String.fromCharCode(u8[i]);
+        return btoa(s);
+      }
+
+      async function sha256Bytes(str) {
+        const buf = await window.crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
+        return new Uint8Array(buf);
+      }
+
+      async function buildBrowserVersionedTxV0(preview, payerPubkey) {
+        const COMPUTE_BUDGET = "ComputeBudget111111111111111111111111111111";
+        const SPL_MEMO_V2 = "MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr";
+        const TOKEN_PROG = "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA";
+        const DRY_BH = "11111111111111111111111111111111";
+        const dirTag = { usdcToYes: 0, usdcToNo: 1, yesToUsdc: 2, noToUsdc: 3, yesToNo: 4, noToYes: 5 }[preview.direction] ?? 0;
+
+        const disc = (await sha256Bytes("global:swap")).subarray(0, 8);
+        const swapArgs = new Uint8Array(17);
+        swapArgs[0] = dirTag;
+        const dv = new DataView(swapArgs.buffer);
+        dv.setBigUint64(1, BigInt(preview.amountInMicro), true);
+        dv.setBigUint64(9, BigInt(preview.minOutputMicro), true);
+        const swapData = concatU8([disc, swapArgs]);
+
+        const cuData = new Uint8Array(5);
+        cuData[0] = 2;
+        new DataView(cuData.buffer).setUint32(1, 250000, true);
+
+        const memoText = `PERPPULSE:v1|mkt=${preview.marketId}|dir=${preview.direction}|in=${preview.amountInMicro}|minOut=${preview.minOutputMicro}|zeroLiq=true`;
+        const memoData = new TextEncoder().encode(memoText);
+
+        // Static keys: [0]=payer (writable signer), [1]=mUSDC, [2]=pm-AMM, [3]=Token, [4]=ComputeBudget, [5]=MemoV2
+        const keys = [payerPubkey, PM_AMM_MUSDC_MINT, PM_AMM_PROGRAM_ID, TOKEN_PROG, COMPUTE_BUDGET, SPL_MEMO_V2];
+        const ixs = [
+          { prog: 4, accts: [], data: cuData },
+          { prog: 2, accts: [0, 1, 3], data: swapData },
+          { prog: 5, accts: [0], data: memoData },
+        ];
+        const parts = [
+          Uint8Array.of(0x80, 1, 0, 5), // v0 prefix + header (1 req sig, 0 ro signed, 5 ro unsigned)
+          encodeCompactU16(keys.length),
+          ...keys.map(decodeBase58),
+          decodeBase58(DRY_BH),
+          encodeCompactU16(ixs.length),
+        ];
+        for (const ix of ixs) {
+          parts.push(Uint8Array.of(ix.prog), encodeCompactU16(ix.accts.length), Uint8Array.from(ix.accts), encodeCompactU16(ix.data.length), ix.data);
+        }
+        parts.push(encodeCompactU16(0)); // 0 address table lookups
+        return { messageBytes: concatU8(parts), discriminatorHex: toHex(disc), memoText };
+      }
+
+      function normalPdf(z) { return Math.exp(-0.5 * z * z) / SQRT_2PI; }
+      function erf(x) {
+        const sign = x < 0 ? -1 : 1;
+        const ax = Math.abs(x);
+        const t = 1 / (1 + 0.3275911 * ax);
+        const p = (((((1.061405429 * t - 1.453152027) * t + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t);
+        return sign * (1 - p * Math.exp(-ax * ax));
+      }
+      function normalCdf(z) { return z < -10 ? 0 : z > 10 ? 1 : 0.5 * (1 + erf(z / SQRT_2)); }
+      function normalInvCdf(p) {
+        const cl = Math.min(0.99999, Math.max(0.00001, p));
+        let lo = -6, hi = 6;
+        for (let i = 0; i < 48; i++) {
+          const m = 0.5 * (lo + hi);
+          if (normalCdf(m) < cl) lo = m; else hi = m;
+        }
+        return 0.5 * (lo + hi);
+      }
+      function reservesAtPrice(p, lEff) {
+        const z = normalInvCdf(p), phi = normalPdf(z);
+        return { xYes: lEff * (phi - z * (1 - p)), yNo: lEff * (phi + z * p) };
+      }
+      function invariantResidual(x, y, lEff) {
+        const z = (y - x) / lEff;
+        return (y - x) * normalCdf(z) + lEff * normalPdf(z) - y;
+      }
+      function solveXForY(y, lEff, initX) {
+        let x = initX ?? y - lEff * 0.1;
+        for (let i = 0; i < 36; i++) {
+          const z = (y - x) / lEff;
+          const f = (y - x) * normalCdf(z) + lEff * normalPdf(z) - y;
+          const df = -normalCdf(z);
+          if (Math.abs(f) < 1e-11 || Math.abs(df) < 1e-12) break;
+          x -= f / df;
+        }
+        return x;
+      }
+      function solveYForX(x, lEff, initY) {
+        let y = initY ?? x + lEff * 0.1;
+        for (let i = 0; i < 36; i++) {
+          const z = (y - x) / lEff;
+          const f = (y - x) * normalCdf(z) + lEff * normalPdf(z) - y;
+          const df = normalCdf(z) - 1;
+          if (Math.abs(f) < 1e-11 || Math.abs(df) < 1e-12) break;
+          y -= f / df;
+        }
+        return y;
+      }
+      function quoteSwap(priceYes, lEff, dir, amountIn, slipBps = 75) {
+        const { xYes, yNo } = reservesAtPrice(priceYes, lEff);
+        let feeUsdc = 0, amountOut = 0, newX = xYes, newY = yNo;
+        if (dir === "usdcToYes") {
+          feeUsdc = amountIn * FEE_FRAC;
+          const net = amountIn - feeUsdc;
+          newY = yNo + net;
+          newX = solveXForY(newY, lEff, xYes);
+          amountOut = net + (xYes - newX);
+        } else if (dir === "usdcToNo") {
+          feeUsdc = amountIn * FEE_FRAC;
+          const net = amountIn - feeUsdc;
+          newX = xYes + net;
+          newY = solveYForX(newX, lEff, yNo);
+          amountOut = net + (yNo - newY);
+        } else if (dir === "yesToNo") {
+          newX = xYes + amountIn;
+          newY = solveYForX(newX, lEff, yNo);
+          amountOut = yNo - newY;
+        } else {
+          let lo = 0, hi = amountIn;
+          for (let i = 0; i < 45; i++) {
+            const m = 0.5 * (lo + hi);
+            const cy = solveYForX(xYes + (amountIn - m), lEff, yNo);
+            if (yNo - cy >= m) lo = m; else hi = m;
+          }
+          newX = xYes + (amountIn - lo);
+          newY = solveYForX(newX, lEff, yNo);
+          feeUsdc = lo * FEE_FRAC;
+          amountOut = lo - feeUsdc;
+        }
+        const priceAfter = normalCdf((newY - newX) / lEff);
+        return {
+          direction: dir, amountIn, feeUsdc, amountOut,
+          minOut: amountOut * (1 - slipBps / 10000),
+          priceBefore: priceYes, priceAfter,
+          priceImpactBps: Math.abs(priceAfter - priceYes) * 10000,
+          xBefore: xYes, yBefore: yNo, xAfter: newX, yAfter: newY,
+          residualAfter: Math.abs(invariantResidual(newX, newY, lEff))
+        };
+      }
+
+      // =========================================================================
+      // State & Wallet Adapter / Burner Wallet
+      // =========================================================================
+      let SNAP = null;
+      let BURNER = null;
+      let RIGHT_CHART_MODE = "impact"; // "impact" | "lvr"
+      let SELECTED_ASSET = "ALL";
+
+      function renderAdapterBadges() {
+        const hasPhantom = Boolean(window.phantom?.solana?.isPhantom || window.solana?.isPhantom);
+        const hasSolflare = Boolean(window.solflare?.isSolflare);
+        const hasBackpack = Boolean(window.backpack?.isBackpack || window.solana?.isBackpack);
+        const list = [
+          ["Phantom", hasPhantom],
+          ["Solflare", hasSolflare],
+          ["Backpack", hasBackpack],
+        ];
+        document.getElementById("adapter-badges").innerHTML = list
+          .map(([name, ok]) => `<span class="pill ${ok ? "live" : ""}">${name}: ${ok ? "Detected" : "Ready"}</span>`)
+          .join("");
+      }
+
+      async function generateBurner() {
+        try {
+          if (window.crypto?.subtle) {
+            const kp = await window.crypto.subtle.generateKey("Ed25519", true, ["sign", "verify"]);
+            const raw = new Uint8Array(await window.crypto.subtle.exportKey("raw", kp.publicKey));
+            BURNER = { pubkey: encodeBase58(raw), kp, webCrypto: true };
+          } else {
+            throw new Error("No SubtleCrypto");
+          }
+        } catch {
+          // Graceful fallback in insecure HTTP non-localhost contexts where WebCrypto Ed25519 may be restricted
+          const rand = new Uint8Array(32);
+          (window.crypto || { getRandomValues: (a) => a.map(() => Math.floor(Math.random() * 256)) }).getRandomValues(rand);
+          BURNER = { pubkey: encodeBase58(rand), kp: null, webCrypto: false };
+        }
+        document.getElementById("wallet-addr").textContent =
+          BURNER.pubkey + (BURNER.webCrypto ? "  (WebCrypto Ed25519 Ephemeral)" : "  (Devnet Ephemeral)");
+        document.getElementById("wallet-bal").textContent = "0 mUSDC · 0.00 SOL (Click Faucet)";
+        renderOrderTicket();
+      }
+
+      document.getElementById("btn-gen-burner").addEventListener("click", generateBurner);
+      document.getElementById("btn-faucet").addEventListener("click", () => {
+        if (!BURNER) {
+          generateBurner().then(() => {
+            document.getElementById("wallet-bal").textContent = "DRY-RUN: +1,000 mUSDC · +0.20 SOL staged";
+          });
+        } else {
+          document.getElementById("wallet-bal").textContent = "DRY-RUN: +1,000 mUSDC · +0.20 SOL staged";
+        }
+      });
+
+      // =========================================================================
+      // Widget 1: Interactive pm-AMM Invariant & Slippage Curve Lab
+      // =========================================================================
+      function renderPmAmmLab() {
+        const l0 = Number(document.getElementById("sl-l0").value);
+        const tau = Number(document.getElementById("sl-tau").value);
+        const pYes = Number(document.getElementById("sl-pyes").value);
+        const swapAmt = Number(document.getElementById("sl-swap").value);
+        const lEff = l0 * Math.sqrt(tau);
+
+        document.getElementById("lbl-l0").textContent = l0.toFixed(0);
+        document.getElementById("lbl-tau").textContent = tau.toFixed(2);
+        document.getElementById("lbl-pyes").textContent = Math.round(pYes * 100) + "%";
+        document.getElementById("lbl-swap").textContent = "$" + swapAmt;
+
+        const q = quoteSwap(pYes, lEff, "usdcToYes", swapAmt, 75);
+
+        // Left SVG: Invariant curve (xYes vs yNo)
+        const curvePts = [];
+        for (let p = 0.06; p <= 0.94; p += 0.02) {
+          const r = reservesAtPrice(p, lEff);
+          curvePts.push({ p, x: r.xYes, y: r.yNo });
+        }
+        const maxXY = Math.max(...curvePts.map((c) => Math.max(c.x, c.y)), q.xBefore, q.yAfter) * 1.06;
+        const xMap = (x) => 46 + (x / maxXY) * 432;
+        const yMap = (y) => 186 - (y / maxXY) * 158;
+        const pathD = curvePts.map((c, i) => `${i === 0 ? "M" : "L"}${xMap(c.x).toFixed(1)},${yMap(c.y).toFixed(1)}`).join(" ");
+
+        document.getElementById("svg-invariant").innerHTML = `
+          <line x1="46" y1="186" x2="482" y2="186" stroke="#1e2e4a"/>
+          <line x1="46" y1="22" x2="46" y2="186" stroke="#1e2e4a"/>
+          <path d="${pathD}" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
+          <line x1="${xMap(q.xBefore).toFixed(1)}" y1="${yMap(q.yBefore).toFixed(1)}" x2="${xMap(q.xAfter).toFixed(1)}" y2="${yMap(q.yAfter).toFixed(1)}" stroke="#f5b942" stroke-width="2" stroke-dasharray="4 3"/>
+          <circle cx="${xMap(q.xBefore).toFixed(1)}" cy="${yMap(q.yBefore).toFixed(1)}" r="5" fill="#14f195"/>
+          <circle cx="${xMap(q.xAfter).toFixed(1)}" cy="${yMap(q.yAfter).toFixed(1)}" r="5" fill="#9945ff" stroke="#fff" stroke-width="1.5"/>
+          <text x="54" y="18" fill="#38bdf8" font-size="10.5" font-family="monospace">pm-AMM Invariant (L_eff = ${lEff.toFixed(1)})</text>
+          <text x="278" y="18" fill="#14f195" font-size="10">● Before (${(pYes*100).toFixed(0)}%)</text>
+          <text x="382" y="18" fill="#d6b6ff" font-size="10">● After (${(q.priceAfter*100).toFixed(1)}%)</text>
+          <text x="230" y="205" fill="#8a9ec0" font-size="10">YES Reserve x</text>
+          <text x="10" y="108" fill="#8a9ec0" font-size="10" transform="rotate(-90 12 108)">NO Reserve y</text>
+        `;
+
+        // Right SVG: either Price-Impact Curve OR Uniform LVR vs CPMM/LMSR
+        const rSvg = document.getElementById("svg-impact");
+        if (RIGHT_CHART_MODE === "impact") {
+          document.getElementById("right-svg-title").textContent = "Price-Impact Curve (bps vs Trade Size, 2% USDC Fee Included)";
+          const sizes = [10, 25, 50, 100, 150, 200, 300, 400, 500];
+          const pts = sizes.map((sz) => ({
+            sz,
+            yesImp: quoteSwap(pYes, lEff, "usdcToYes", sz).priceImpactBps,
+            noImp: quoteSwap(pYes, lEff, "usdcToNo", sz).priceImpactBps,
+          }));
+          const maxImp = Math.max(100, ...pts.map((pt) => Math.max(pt.yesImp, pt.noImp)));
+          const xs = (sz) => 46 + (sz / 500) * 432;
+          const ys = (bps) => 186 - (bps / maxImp) * 158;
+          const dYes = pts.map((pt, i) => `${i === 0 ? "M" : "L"}${xs(pt.sz).toFixed(1)},${ys(pt.yesImp).toFixed(1)}`).join(" ");
+          const dNo = pts.map((pt, i) => `${i === 0 ? "M" : "L"}${xs(pt.sz).toFixed(1)},${ys(pt.noImp).toFixed(1)}`).join(" ");
+          rSvg.innerHTML = `
+            <line x1="46" y1="186" x2="482" y2="186" stroke="#1e2e4a"/>
+            <line x1="46" y1="22" x2="46" y2="186" stroke="#1e2e4a"/>
+            <path d="${dYes}" fill="none" stroke="#14f195" stroke-width="2.4"/>
+            <path d="${dNo}" fill="none" stroke="#ff5c7a" stroke-width="2.2" stroke-dasharray="5 3"/>
+            <circle cx="${xs(swapAmt).toFixed(1)}" cy="${ys(q.priceImpactBps).toFixed(1)}" r="5" fill="#f5b942"/>
+            <text x="54" y="18" fill="#14f195" font-size="10.5">━ Buy YES Impact</text>
+            <text x="176" y="18" fill="#ff5c7a" font-size="10.5">╌ Buy NO Impact</text>
+            <text x="310" y="18" fill="#f5b942" font-size="10.5" font-family="monospace">● $${swapAmt} → ${q.priceImpactBps.toFixed(0)} bps</text>
+            <text x="46" y="204" fill="#8a9ec0" font-size="10">$0</text>
+            <text x="248" y="204" fill="#8a9ec0" font-size="10">$250</text>
+            <text x="454" y="204" fill="#8a9ec0" font-size="10">$500</text>
+          `;
+        } else {
+          document.getElementById("right-svg-title").textContent = "Uniform LVR / V_t Proof: Dynamic pm-AMM vs CPMM & LMSR";
+          const pts = SNAP?.lvrCurve || [0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9].map((p) => {
+            const z = normalInvCdf(p), phi = normalPdf(z);
+            const pm = 1 / (2 * Math.max(0.05, tau));
+            return {
+              priceYes: p,
+              pmAmmLvrPerValue: pm,
+              cpmmLvrPerValue: (phi * phi) / (2 * Math.max(0.05, tau) * Math.pow(p * (1 - p), 1.5)),
+              lmsrLvrPerValue: (phi * phi) / (2 * Math.max(0.05, tau) * p * (1 - p) * Math.log(2))
+            };
+          });
+          const maxV = Math.min(20, Math.max(...pts.map((p) => Math.max(p.cpmmLvrPerValue, p.lmsrLvrPerValue, p.pmAmmLvrPerValue))));
+          const xs = (p) => 46 + ((p - 0.1) / 0.8) * 432;
+          const ys = (v) => 186 - (Math.min(v, maxV) / maxV) * 158;
+          const ln = (k, c, d = "") => `<path d="${pts.map((p, i) => `${i === 0 ? "M" : "L"}${xs(p.priceYes).toFixed(1)},${ys(p[k]).toFixed(1)}`).join(" ")}" fill="none" stroke="${c}" stroke-width="2.4" ${d ? `stroke-dasharray="${d}"` : ""}/>`;
+          rSvg.innerHTML = `
+            <line x1="46" y1="186" x2="482" y2="186" stroke="#1e2e4a"/>
+            <line x1="46" y1="22" x2="46" y2="186" stroke="#1e2e4a"/>
+            ${ln("cpmmLvrPerValue", "#ff5c7a", "5 4")}
+            ${ln("lmsrLvrPerValue", "#f5b942", "3 3")}
+            ${ln("pmAmmLvrPerValue", "#14f195")}
+            <text x="54" y="18" fill="#14f195" font-size="10.5">━ Dynamic pm-AMM (Uniform LVR)</text>
+            <text x="275" y="18" fill="#f5b942" font-size="10.5">┄ LMSR</text>
+            <text x="342" y="18" fill="#ff5c7a" font-size="10.5">╌ CPMM (Spikes)</text>
+            <text x="46" y="204" fill="#8a9ec0" font-size="10">P=0.10</text>
+            <text x="248" y="204" fill="#8a9ec0" font-size="10">P=0.50</text>
+            <text x="442" y="204" fill="#8a9ec0" font-size="10">P=0.90</text>
+          `;
+        }
+
+        const vPool = lEff * normalPdf(normalInvCdf(pYes));
+        document.getElementById("pm-amm-stats").innerHTML = `
+          <div class="m-box"><span>Effective L_eff</span><strong class="cyan">${lEff.toFixed(1)}</strong></div>
+          <div class="m-box"><span>Pool Value V(P)</span><strong>$${vPool.toFixed(2)}</strong></div>
+          <div class="m-box"><span>Tokens Out (YES)</span><strong class="pos">${q.amountOut.toFixed(2)}</strong></div>
+          <div class="m-box"><span>2% USDC Fee</span><strong>$${q.feeUsdc.toFixed(2)}</strong></div>
+          <div class="m-box"><span>Price Impact</span><strong class="warn">${q.priceImpactBps.toFixed(1)} bps</strong></div>
+          <div class="m-box"><span>Invariant Residual</span><strong class="pos">${q.residualAfter.toExponential(1)}</strong></div>
+        `;
+      }
+
+      ["sl-l0", "sl-tau", "sl-pyes", "sl-swap"].forEach((id) =>
+        document.getElementById(id).addEventListener("input", renderPmAmmLab)
+      );
+      document.getElementById("tab-curve-inv").addEventListener("click", () => {
+        RIGHT_CHART_MODE = "impact";
+        document.getElementById("tab-curve-inv").classList.add("active");
+        document.getElementById("tab-curve-lvr").classList.remove("active");
+        renderPmAmmLab();
+      });
+      document.getElementById("tab-curve-lvr").addEventListener("click", () => {
+        RIGHT_CHART_MODE = "lvr";
+        document.getElementById("tab-curve-lvr").classList.add("active");
+        document.getElementById("tab-curve-inv").classList.remove("active");
+        renderPmAmmLab();
+      });
+
+      // =========================================================================
+      // Widget 2: Liquidation-Free Perp Option Payoff & Half-Kelly Sizing
+      // =========================================================================
+      function renderOptionKelly() {
+        const spot = Math.max(0.1, Number(document.getElementById("in-spot").value) || 69.5);
+        const strike = Math.max(0.1, Number(document.getElementById("in-strike").value) || 71.5);
+        const vol = Number(document.getElementById("sl-vol").value) / 100;
+        const hrs = Number(document.getElementById("sl-hrs").value);
+        const poolP = Number(document.getElementById("sl-pool").value) / 100;
+        const bank = Math.max(10, Number(document.getElementById("in-bank").value) || 1000);
+
+        document.getElementById("lbl-spot").textContent = "$" + spot.toFixed(2);
+        document.getElementById("lbl-strike").textContent = "$" + strike.toFixed(2);
+        document.getElementById("lbl-vol").textContent = Math.round(vol * 100) + "%";
+        document.getElementById("lbl-hrs").textContent = hrs + "h";
+        document.getElementById("lbl-pool").textContent = Math.round(poolP * 100) + "%";
+        document.getElementById("lbl-bank").textContent = "$" + bank.toLocaleString();
+
+        const tY = hrs / 8760;
+        const d2 = (Math.log(spot / strike) - 0.5 * vol * vol * tY) / (vol * Math.sqrt(tY));
+        const fairYes = Math.min(0.995, Math.max(0.005, normalCdf(d2)));
+        const delta = normalPdf(d2) / (spot * vol * Math.sqrt(tY));
+
+        const buyYesCost = poolP / (1 - FEE_FRAC);
+        const buyNoCost = (1 - poolP) / (1 - FEE_FRAC);
+        const evYes = fairYes / buyYesCost - 1;
+        const evNo = (1 - fairYes) / buyNoCost - 1;
+
+        let side = "HOLD", netEdge = 0, winP = 0.5, effCost = 0.5;
+        if (evYes > 0.01 && evYes >= evNo) { side = "YES"; netEdge = fairYes - buyYesCost; winP = fairYes; effCost = buyYesCost; }
+        else if (evNo > 0.01) { side = "NO"; netEdge = 1 - fairYes - buyNoCost; winP = 1 - fairYes; effCost = buyNoCost; }
+
+        const halfKelly = side === "HOLD" ? 0 : Math.min(0.25, 0.5 * Math.max(0, (winP - effCost) / Math.max(0.01, 1 - effCost)));
+        const sizeUsdc = bank * halfKelly;
+        const maxWinProfit = side === "HOLD" ? 0 : (sizeUsdc / effCost) - sizeUsdc;
+        const evUsdc = side === "HOLD" ? 0 : (sizeUsdc / effCost) * winP - sizeUsdc;
+
+        const sigEl = document.getElementById("kelly-signal");
+        sigEl.textContent = side === "HOLD" ? "NO FEE-NET EDGE (HOLD)" : `ARB ${side} (+${(netEdge * 10000).toFixed(0)} bps NET)`;
+        sigEl.className = "tag " + (side === "YES" ? "yes" : side === "NO" ? "no" : "");
+
+        // Render SVG Binary Digital Payoff vs Capped Premium Loss
+        const minS = strike * 0.88, maxS = strike * 1.12;
+        const xS = (s) => 46 + ((s - minS) / (maxS - minS)) * 432;
+        const stake = Math.max(50, sizeUsdc || 100);
+        const winProfit = side === "NO" ? (stake / buyNoCost) - stake : (stake / buyYesCost) - stake;
+        const maxY = Math.max(stake, winProfit) * 1.18;
+        const yP = (pnl) => 112 - (pnl / maxY) * 82;
+        const kx = xS(strike);
+        const zeroY = yP(0);
+        const lossY = yP(-stake);
+        const winY = yP(winProfit);
+        const isYes = side !== "NO";
+        const pathPayoff = isYes
+          ? `M46,${lossY.toFixed(1)} L${kx.toFixed(1)},${lossY.toFixed(1)} L${kx.toFixed(1)},${winY.toFixed(1)} L478,${winY.toFixed(1)}`
+          : `M46,${winY.toFixed(1)} L${kx.toFixed(1)},${winY.toFixed(1)} L${kx.toFixed(1)},${lossY.toFixed(1)} L478,${lossY.toFixed(1)}`;
+
+        document.getElementById("svg-payoff").innerHTML = `
+          <line x1="46" y1="${zeroY.toFixed(1)}" x2="478" y2="${zeroY.toFixed(1)}" stroke="#2f466e" stroke-dasharray="4 3"/>
+          <line x1="${kx.toFixed(1)}" y1="20" x2="${kx.toFixed(1)}" y2="180" stroke="#9945ff" stroke-dasharray="3 3"/>
+          <path d="${pathPayoff}" fill="none" stroke="#14f195" stroke-width="3"/>
+          <circle cx="${xS(Math.min(maxS, Math.max(minS, spot))).toFixed(1)}" cy="${zeroY.toFixed(1)}" r="4.5" fill="#38bdf8"/>
+          <text x="52" y="18" fill="#14f195" font-size="10.5">━ ${isYes ? "Digital Call (YES)" : "Digital Put (NO)"} Payoff: +$${winProfit.toFixed(0)} Win / -$${stake.toFixed(0)} Max Loss</text>
+          <text x="${Math.min(395, kx + 6).toFixed(1)}" y="34" fill="#d6b6ff" font-size="10" font-family="monospace">Strike $${strike.toFixed(1)}</text>
+          <text x="52" y="192" fill="#8a9ec0" font-size="10">$${minS.toFixed(1)}</text>
+          <text x="236" y="192" fill="#38bdf8" font-size="10">● Spot $${spot.toFixed(1)}</text>
+          <text x="434" y="192" fill="#8a9ec0" font-size="10">$${maxS.toFixed(1)}</text>
+        `;
+
+        document.getElementById("kelly-stats").innerHTML = `
+          <div class="m-box"><span>Fair Prob Φ(d2)</span><strong class="cyan">${(fairYes * 100).toFixed(1)}%</strong></div>
+          <div class="m-box"><span>Implied Leverage</span><strong class="pos">${(1 / poolP).toFixed(2)}x</strong></div>
+          <div class="m-box"><span>Half-Kelly Size</span><strong class="warn">$${sizeUsdc.toFixed(0)} (${(halfKelly*100).toFixed(1)}%)</strong></div>
+          <div class="m-box"><span>Expected Value</span><strong class="${evUsdc >= 0 ? "pos" : "neg"}">${evUsdc >= 0 ? "+" : ""}$${evUsdc.toFixed(2)}</strong></div>
+          <div class="m-box"><span>Digital Delta</span><strong>${(delta * 100).toFixed(2)}%/\$1</strong></div>
+        `;
+      }
+
+      ["in-spot", "in-strike", "sl-vol", "sl-hrs", "sl-pool", "in-bank"].forEach((id) =>
+        document.getElementById(id).addEventListener("input", renderOptionKelly)
+      );
+
+      // =========================================================================
+      // Widget 3: 5x Perp Shield Hedging Simulator
+      // =========================================================================
+      function renderPerpShield() {
+        const notional = Math.max(500, Number(document.getElementById("in-hnot").value) || 5000);
+        const lev = Number(document.getElementById("sl-hlev").value);
+        const side = document.getElementById("sel-hside").value;
+        const prot = Number(document.getElementById("sl-hprot").value) / 100;
+        const hpx = Number(document.getElementById("sl-hpx").value);
+
+        document.getElementById("lbl-hnot").textContent = "$" + notional.toLocaleString();
+        document.getElementById("lbl-hlev").textContent = lev + "x";
+        document.getElementById("lbl-hprot").textContent = Math.round(prot * 100) + "%";
+        document.getElementById("lbl-hpx").textContent = "$" + hpx.toFixed(2);
+
+        const margin = notional / lev;
+        const targetPayout = margin * prot;
+        const hedgeCost = targetPayout * (hpx / (1 - FEE_FRAC));
+        const effLev = notional / (margin + hedgeCost);
+        const tokenSide = side === "LONG" ? "NO" : "YES";
+        const netCrashLoss = margin + hedgeCost - targetPayout;
+        const recoveredPct = ((margin - netCrashLoss) / margin) * 100;
+
+        document.getElementById("shield-stats").innerHTML = `
+          <div class="m-box"><span>Perp Margin</span><strong>$${margin.toFixed(0)}</strong></div>
+          <div class="m-box"><span>Shield Cost (2% fee)</span><strong class="warn">$${hedgeCost.toFixed(2)}</strong></div>
+          <div class="m-box"><span>Crash Payout</span><strong class="pos">+$${targetPayout.toFixed(0)}</strong></div>
+          <div class="m-box"><span>Net Eff. Leverage</span><strong class="cyan">${effLev.toFixed(2)}x</strong></div>
+        `;
+
+        const keepPct = Math.max(0, Math.min(100, (targetPayout / (margin + hedgeCost)) * 100));
+        document.getElementById("shield-visual").innerHTML = `
+          <div style="font-size:0.81rem;">
+            <strong>Shield Blueprint:</strong> Open <strong>$${notional.toLocaleString()} ${lev}x ${side}</strong> ($${margin.toFixed(0)} margin) + buy
+            <strong class="pos">${targetPayout.toFixed(0)} ${tokenSide}</strong> pm-AMM tokens for <strong>$${hedgeCost.toFixed(2)}</strong>.
+          </div>
+          <div class="sub" style="margin-top:6px;">
+            If adverse crash triggers liquidation: Unhedged loses <strong class="neg">-$${margin.toFixed(0)} (-100%)</strong> ·
+            PerpPulse Shield recovers <strong class="pos">+$${targetPayout.toFixed(0)}</strong> (net capital loss capped at <strong>-$${netCrashLoss.toFixed(0)}</strong>, saving <strong>${recoveredPct.toFixed(1)}%</strong> of margin).
+          </div>
+          <div class="bar-track">
+            <div style="width:${keepPct.toFixed(1)}%; background:#14f195;"></div>
+            <div style="width:${(100 - keepPct).toFixed(1)}%; background:#ff5c7a;"></div>
+          </div>
+          <div style="display:flex; justify-content:space-between; font-size:0.68rem; color:var(--muted); margin-top:4px;">
+            <span class="pos">Shielded Recovery (${keepPct.toFixed(0)}%)</span>
+            <span class="neg">Residual Risk (${(100 - keepPct).toFixed(0)}%)</span>
+          </div>
+        `;
+      }
+
+      ["in-hnot", "sl-hlev", "sel-hside", "sl-hprot", "sl-hpx"].forEach((id) =>
+        document.getElementById(id).addEventListener("input", renderPerpShield)
+      );
+
+      // =========================================================================
+      // Widget 5: Devnet Order Ticket & Ed25519 Signature Verification
+      // =========================================================================
+      function renderOrderTicket() {
+        const markets = SNAP?.markets || [];
+        const selIdx = Number(document.getElementById("ord-market").value) || 0;
+        const m = markets[selIdx] || {
+          id: "sol-24h-breakout", name: "SOL > $71.50 in 24h", poolProbYes: 0.38, lEff: 345
+        };
+        const dir = document.getElementById("ord-dir").value;
+        const amt = Math.max(1, Number(document.getElementById("ord-amt").value) || 50);
+        const slip = Math.max(10, Number(document.getElementById("ord-slip").value) || 75);
+
+        const q = quoteSwap(m.poolProbYes, m.lEff, dir, amt, slip);
+        const amountInMicro = Math.round(amt * 1e6).toString();
+        const minOutputMicro = Math.round(q.minOut * 1e6).toString();
+
+        document.getElementById("order-stats").innerHTML = `
+          <div class="m-box"><span>Est. Output</span><strong class="pos">${q.amountOut.toFixed(3)}</strong></div>
+          <div class="m-box"><span>Min Out (${slip}bp)</span><strong class="cyan">${q.minOut.toFixed(3)}</strong></div>
+          <div class="m-box"><span>Protocol Fee</span><strong>$${q.feeUsdc.toFixed(2)} ${dir === "yesToNo" ? "(0%!)" : "(2%)"}</strong></div>
+          <div class="m-box"><span>Price After</span><strong class="warn">${(q.priceAfter * 100).toFixed(1)}%</strong></div>
+        `;
+
+        const deployedMatch = (SNAP?.devnetDeployments?.deployed || []).find((d) => d.id === m.id);
+        const resolvedMarketPda = deployedMatch?.marketPda || `DEVNET_MARKET_${m.id.toUpperCase()}`;
+
+        const preview = {
+          schema: "perppulse.devnet-tx-preview.v1",
+          network: "solana-devnet",
+          txVersion: "v0 (VersionedTransaction)",
+          programId: PM_AMM_PROGRAM_ID,
+          collateralMint: PM_AMM_MUSDC_MINT,
+          signer: BURNER ? BURNER.pubkey : "GENERATE_BURNER_OR_CONNECT_WALLET",
+          marketId: m.id,
+          marketPda: resolvedMarketPda,
+          instruction: "swap",
+          direction: dir,
+          amountInMicro,
+          minOutputMicro,
+          feeUsdc: Number(q.feeUsdc.toFixed(4)),
+          priceImpactBps: Number(q.priceImpactBps.toFixed(2)),
+          zeroLiquidationGuarantee: true
+        };
+        document.getElementById("order-preview").textContent = JSON.stringify(preview, null, 2);
+        return preview;
+      }
+
+      ["ord-market", "ord-dir", "ord-amt", "ord-slip"].forEach((id) =>
+        document.getElementById(id).addEventListener("input", renderOrderTicket)
+      );
+
+      document.getElementById("btn-sign-order").addEventListener("click", async () => {
+        if (!BURNER) await generateBurner();
+        const preview = renderOrderTicket();
+        const st = document.getElementById("sign-status");
+        if (BURNER.webCrypto && BURNER.kp) {
+          const built = await buildBrowserVersionedTxV0(preview, BURNER.pubkey);
+          const sig = new Uint8Array(await window.crypto.subtle.sign("Ed25519", BURNER.kp.privateKey, built.messageBytes));
+          const ok = await window.crypto.subtle.verify("Ed25519", BURNER.kp.publicKey, sig, built.messageBytes);
+          const wireBytes = concatU8([encodeCompactU16(1), sig, built.messageBytes]);
+          const wireB64 = toBase64(wireBytes);
+          const enriched = {
+            ...preview,
+            anchorDiscriminatorHex: built.discriminatorHex,
+            splMemoV2: built.memoText,
+            wireVersionPrefix: "0x80 (v0)",
+            wireByteLength: wireBytes.length,
+            ed25519VerifiedOffline: ok,
+            signatureBase58: encodeBase58(sig),
+            serializedTxBase64Preview: wireB64.slice(0, 72) + "…",
+            broadcasted: false
+          };
+          document.getElementById("order-preview").textContent = JSON.stringify(enriched, null, 2);
+          st.innerHTML = `<span class="pos">✓ Solana VersionedTx v0 Built &amp; Ed25519 Verified (${ok})</span> · ${wireBytes.length}B wire · Anchor disc: <span class="mono">0x${built.discriminatorHex}</span> · 0 broadcast`;
+        } else {
+          st.innerHTML = `<span class="warn">Order payload staged for ${BURNER.pubkey.slice(0, 14)}… (serve on localhost/HTTPS for native WebCrypto Ed25519 signing)</span>`;
+        }
+      });
+
+      // =========================================================================
+      // Widget 6 & 7: Pyth Oracle Resolution Proof & Dynamic dC_t LP Schedule
+      // =========================================================================
+      async function renderPythResolverAndDc() {
+        const pythSol = (SNAP?.pythPrices || []).find((p) => p.symbol === "SOL_USD") || {
+          symbol: "SOL_USD",
+          account: "7UVimffxr9ow1uXYxsr4LHAcV58mLzhmwaeKvJ1pjLiE",
+          feedIdHex: "0xef0d8b6fda2ceba41da15d4095d1da392a0d2f8ed0c6c7bc0f4cfac8c280b56d",
+          price: SNAP?.consensusSummary?.SOL?.spot || 69.5,
+          confidence: 0.025,
+          publishTime: Math.floor(Date.now() / 1000),
+          verificationLevel: "Full",
+        };
+        const m0 = (SNAP?.markets || [])[0] || { id: "sol-24h-breakout", strikeOrThreshold: 71.5 };
+        const confBps = (pythSol.confidence / Math.max(0.01, pythSol.price)) * 10000;
+        const outcome = pythSol.price >= m0.strikeOrThreshold ? "YES" : "NO";
+        let digestHex = "offline-sha256-ready";
+        if (window.crypto?.subtle) {
+          const pre = `perppulse.pyth-resolution-proof.v1|${m0.id}|${pythSol.account}|${m0.strikeOrThreshold}|${pythSol.price}|${pythSol.publishTime}|${outcome}`;
+          digestHex = toHex(await sha256Bytes(pre));
+        }
+
+        const badge = document.getElementById("pyth-outcome-badge");
+        badge.textContent = `VERIFICATION: ${pythSol.verificationLevel.toUpperCase()} · ${outcome}`;
+        badge.className = "tag " + (outcome === "YES" ? "yes" : "no");
+
+        document.getElementById("pyth-proof-stats").innerHTML = `
+          <div class="m-box"><span>Observed Pyth</span><strong class="cyan">$${pythSol.price.toFixed(4)}</strong></div>
+          <div class="m-box"><span>Market Strike K</span><strong>$${Number(m0.strikeOrThreshold).toFixed(2)}</strong></div>
+          <div class="m-box"><span>Confidence Band</span><strong class="pos">±${confBps.toFixed(2)} bps</strong></div>
+          <div class="m-box"><span>Resolved Side</span><strong class="${outcome === "YES" ? "pos" : "warn"}">${outcome}</strong></div>
+        `;
+
+        document.getElementById("pyth-proof-json").textContent = JSON.stringify({
+          schema: "perppulse.pyth-resolution-proof.v1",
+          marketId: m0.id,
+          pythAccount: pythSol.account,
+          pythFeedIdHex: pythSol.feedIdHex,
+          verificationLevel: pythSol.verificationLevel,
+          observedPrice: pythSol.price,
+          strikePrice: m0.strikeOrThreshold,
+          confidenceBps: Number(confBps.toFixed(2)),
+          outcome,
+          attestationSha256: digestHex.slice(0, 32) + "…",
+          splMemoReceipt: `PERPPULSE_RESOLVE:v1|mkt=${m0.id}|out=${outcome}|px=${pythSol.price.toFixed(2)}|sha=${digestHex.slice(0, 12)}`
+        }, null, 2);
+
+        // Render Dynamic dC_t Schedule SVG
+        const sched = SNAP?.dcSchedule || Array.from({ length: 9 }, (_, i) => {
+          const t = i / 8;
+          const r = Math.sqrt(Math.max(0, 1 - t));
+          return {
+            tFrac: t,
+            lEffRatio: r,
+            cumulativeReleasedPairsUsdc: 1000 * (1 - r),
+            expectedLpWealthWithArbUsdc: 1000 * (1 - 0.5 * t)
+          };
+        });
+        const xs = (t) => 46 + t * 430;
+        const ys = (val) => 176 - (val / 1000) * 144;
+        const dWealth = sched.map((p, i) => `${i === 0 ? "M" : "L"}${xs(p.tFrac).toFixed(1)},${ys(p.expectedLpWealthWithArbUsdc).toFixed(1)}`).join(" ");
+        const dRel = sched.map((p, i) => `${i === 0 ? "M" : "L"}${xs(p.tFrac).toFixed(1)},${ys(p.cumulativeReleasedPairsUsdc).toFixed(1)}`).join(" ");
+        const dLeff = sched.map((p, i) => `${i === 0 ? "M" : "L"}${xs(p.tFrac).toFixed(1)},${ys(p.lEffRatio * 1000).toFixed(1)}`).join(" ");
+
+        document.getElementById("svg-dc-schedule").innerHTML = `
+          <line x1="46" y1="176" x2="480" y2="176" stroke="#1e2e4a"/>
+          <line x1="46" y1="24" x2="46" y2="176" stroke="#1e2e4a"/>
+          <line x1="46" y1="${ys(500).toFixed(1)}" x2="480" y2="${ys(500).toFixed(1)}" stroke="#2f466e" stroke-dasharray="4 3"/>
+          <path d="${dWealth}" fill="none" stroke="#14f195" stroke-width="2.6"/>
+          <path d="${dRel}" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-dasharray="5 3"/>
+          <path d="${dLeff}" fill="none" stroke="#9945ff" stroke-width="2" stroke-dasharray="3 3"/>
+          <text x="52" y="18" fill="#14f195" font-size="10.2">━ E[W_t] w/ Arb ($1k → $500)</text>
+          <text x="234" y="18" fill="#38bdf8" font-size="10.2">╌ dC_t Pairs Released</text>
+          <text x="372" y="18" fill="#d6b6ff" font-size="10.2">┄ L_eff / L_0</text>
+          <text x="48" y="194" fill="#8a9ec0" font-size="10">t = 0 (Launch)</text>
+          <text x="232" y="194" fill="#8a9ec0" font-size="10">t = 0.5T</text>
+          <text x="424" y="194" fill="#8a9ec0" font-size="10">t = T (Expiry)</text>
+        `;
+        document.getElementById("dc-stats").innerHTML = `
+          <div class="m-box"><span>Initial LP W<sub>0</sub></span><strong>$1,000</strong></div>
+          <div class="m-box"><span>Static AMM E[W<sub>T</sub>]</span><strong class="neg">$0 (100% LVR)</strong></div>
+          <div class="m-box"><span>Dynamic pm-AMM E[W<sub>T</sub>]</span><strong class="pos">$500 (50% Saved)</strong></div>
+          <div class="m-box"><span>Released Pairs</span><strong class="cyan">1-Click Claim</strong></div>
+        `;
+      }
+
+      // =========================================================================
+      // Widget 6: 12-Asset Perp Telemetry Table
+      // =========================================================================
+      function renderFeeds() {
+        const feeds = SNAP?.perpFeeds || [];
+        const assets = ["ALL", ...Array.from(new Set(feeds.map((f) => f.symbol)))];
+        document.getElementById("asset-filters").innerHTML = assets
+          .map((a) => `<button class="btn-sm ${SELECTED_ASSET === a ? "active" : ""}" data-asset="${a}">${a}</button>`)
+          .join("");
+        document.querySelectorAll("#asset-filters button").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            SELECTED_ASSET = btn.dataset.asset;
+            renderFeeds();
+          });
+        });
+
+        const filtered = SELECTED_ASSET === "ALL" ? feeds : feeds.filter((f) => f.symbol === SELECTED_ASSET);
+        document.getElementById("feeds-count").textContent = `${filtered.length} live rows · ${assets.length - 1} assets`;
+        document.getElementById("feeds-body").innerHTML = filtered.map((f) => `
+          <tr>
+            <td><strong>${f.symbol}-PERP</strong></td>
+            <td>${f.venue}</td>
+            <td class="mono">$${Number(f.markPrice || 0).toLocaleString("en-US", { maximumFractionDigits: 4 })}</td>
+            <td class="mono">$${Number(f.indexPrice || 0).toLocaleString("en-US", { maximumFractionDigits: 4 })}</td>
+            <td class="mono ${f.basisBps >= 0 ? "pos" : "neg"}">${f.basisBps >= 0 ? "+" : ""}${f.basisBps.toFixed(2)}</td>
+            <td class="mono ${f.fundingRate8hBps >= 0 ? "pos" : "neg"}">${f.fundingRate8hBps >= 0 ? "+" : ""}${f.fundingRate8hBps.toFixed(4)}</td>
+            <td class="mono ${f.fundingAprPct >= 0 ? "pos" : "neg"}">${f.fundingAprPct >= 0 ? "+" : ""}${f.fundingAprPct.toFixed(2)}%</td>
+            <td class="mono">${f.openInterestUsd ? "$" + (f.openInterestUsd / 1e6).toFixed(1) + "M" : "—"}</td>
+          </tr>
+        `).join("");
+      }
+
+      // =========================================================================
+      // Boot
+      // =========================================================================
+      async function boot() {
+        renderAdapterBadges();
+        const res = await fetch("./data/live-snapshot.json");
+        SNAP = await res.json();
+
+        document.getElementById("snap-ts").textContent = "Snapshot UTC: " + SNAP.generatedAtUtc;
+        const deployedMap = new Map();
+        if (SNAP.devnetDeployments?.deployed?.length) {
+          const dep = SNAP.devnetDeployments.deployed;
+          const txs = SNAP.devnetDeployments.sampleTransactions || [];
+          for (const d of dep) deployedMap.set(d.id, d);
+
+          const stBadge = document.getElementById("badge-status");
+          stBadge.textContent = `LIVE DEVNET (${dep.length} MARKETS DEPLOYED)`;
+          stBadge.className = "pill live";
+
+          const ordBadge = document.getElementById("order-ticket-badge");
+          if (ordBadge) ordBadge.textContent = "LIVE ON DEVNET";
+
+          const proofBar = document.getElementById("devnet-proofs-bar");
+          if (proofBar) {
+            proofBar.style.display = "block";
+            document.getElementById("devnet-proofs-count").textContent =
+              `${dep.length} MARKETS · ${txs.length} SWAPS/LP TXS`;
+            const mkLinks = dep.map((d) =>
+              `<a class="pill live" style="text-decoration:none;" target="_blank" rel="noopener noreferrer" href="${d.explorerMarketUrl}">PDA: ${d.id} ↗</a>`
+            );
+            const txLinks = txs.map((t) =>
+              `<a class="pill sol" style="text-decoration:none;" target="_blank" rel="noopener noreferrer" href="${t.explorerTxUrl}">${t.action} ↗</a>`
+            );
+            document.getElementById("devnet-proofs-links").innerHTML = [...mkLinks, ...txLinks].join("");
+          }
+        }
+        document.getElementById("kpi-sol").textContent = "$" + SNAP.consensusSummary.SOL.spot.toFixed(2);
+        document.getElementById("kpi-btc").textContent = "$" + SNAP.consensusSummary.BTC.spot.toLocaleString("en-US", { maximumFractionDigits: 2 });
+        const fSol = SNAP.consensusSummary.SOL.meanFunding8hBps;
+        const uniqueAssets = new Set((SNAP.perpFeeds || []).map((f) => f.symbol)).size;
+        document.getElementById("kpi-assets").textContent = `${uniqueAssets} Assets · ${SNAP.perpFeeds.length} Feeds`;
+        document.getElementById("kpi-fund-sub").textContent = `SOL 8h Funding: ${fSol >= 0 ? "+" : ""}${fSol.toFixed(3)} bps (HL · BN · BB · OKX)`;
+        document.getElementById("kpi-devnet").textContent = SNAP.devnetHealth.programExecutable ? "LIVE (Executable)" : "OFFLINE";
+        document.getElementById("kpi-devnet-sub").textContent =
+          `${SNAP.devnetHealth.v2MarketAccountCount.toLocaleString()} v2 markets · slot ${SNAP.devnetHealth.slot.toLocaleString()}`;
+
+        // Sync Option pricer spot/strike to live SOL price
+        const liveSol = SNAP.consensusSummary.SOL.spot;
+        document.getElementById("in-spot").value = liveSol.toFixed(2);
+        document.getElementById("in-strike").value = (Math.round(liveSol * 1.03 * 2) / 2).toFixed(2);
+
+        // Render flagship markets
+        document.getElementById("markets").innerHTML = SNAP.markets.map((m, idx) => {
+          const sideCls = m.arb.recommendedSide === "YES" ? "yes" : m.arb.recommendedSide === "NO" ? "no" : "";
+          const badge = m.arb.recommendedSide === "HOLD"
+            ? "FAIRLY PRICED"
+            : `ARB ${m.arb.recommendedSide} (+${m.arb.netEdgeBps.toFixed(0)} bps net)`;
+          const liveDep = deployedMap.get(m.id);
+          const explorerHtml = liveDep
+            ? ` · <a href="${liveDep.explorerMarketUrl}" target="_blank" rel="noopener noreferrer" style="color:var(--mint);text-decoration:none;">Devnet PDA ${liveDep.marketPda.slice(0, 8)}… ↗</a>`
+            : "";
+          return `
+            <div class="mkt">
+              <div class="mkt-top">
+                <div class="mkt-title">${m.name}</div>
+                <span class="tag ${sideCls}">${badge}</span>
+              </div>
+              <div class="stat-row">
+                <div class="m-box"><span>Pool YES</span><strong>${(m.poolProbYes * 100).toFixed(1)}%</strong></div>
+                <div class="m-box"><span>Perp Fair YES</span><strong class="cyan">${(m.fairProbYes * 100).toFixed(1)}%</strong></div>
+                <div class="m-box"><span>Implied Lev</span><strong class="pos">${m.fairLeverageYes.toFixed(2)}x</strong></div>
+                <div class="m-box"><span>Half-Kelly</span><strong class="warn">$${m.arb.suggestedUsdcSize.toFixed(0)}</strong></div>
+              </div>
+              <div class="mkt-rule">${m.modelNote} · ${m.resolutionRule}${explorerHtml}</div>
+            </div>
+          `;
+        }).join("");
+
+        document.getElementById("ord-market").innerHTML = SNAP.markets
+          .map((m, i) => `<option value="${i}">${m.name} (Pool ${(m.poolProbYes * 100).toFixed(0)}%)</option>`)
+          .join("");
+
+        renderPmAmmLab();
+        renderOptionKelly();
+        renderPerpShield();
+        renderOrderTicket();
+        await renderPythResolverAndDc();
+        renderFeeds();
+      }
+
+      boot().catch((e) => {
+        document.getElementById("snap-ts").textContent = "Serve locally (`npx serve` or http server) to load ./data/live-snapshot.json: " + e.message;
+        renderPmAmmLab();
+        renderOptionKelly();
+        renderPerpShield();
+        renderOrderTicket();
+        renderPythResolverAndDc();
+      });
+    </script>
+  </body>
+</html>

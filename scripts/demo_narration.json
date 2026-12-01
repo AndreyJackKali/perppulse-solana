@@ -1,0 +1,71 @@
+{
+  "title": "PerpPulse — Liquidation-Free Perp Options & Paradigm Dynamic pm-AMM on Solana",
+  "voice": "en-US-GuyNeural",
+  "rate": "+0%",
+  "resolution": { "width": 1280, "height": 720 },
+  "scenes": [
+    {
+      "id": "01_hero_wallet",
+      "title": "Hero Terminal, Live Pyth Oracles & 1-Tap Ed25519 Burner Wallet",
+      "scrollSelector": "header",
+      "actions": [
+        { "type": "click", "selector": "#btn-gen-burner" },
+        { "type": "wait", "ms": 400 },
+        { "type": "click", "selector": "#btn-faucet" },
+        { "type": "wait", "ms": 300 }
+      ],
+      "narration": "Meet PerpPulse: liquidation-free perpetual digital options and funding-flip prediction markets on Solana, powered by Paradigm's dynamic pm-AMM. Judges and traders start in one click with an ephemeral WebCrypto Ed25519 burner wallet and Spark's Devnet faucet—backed by live on-chain Pyth PriceUpdateV2 feeds and twelve-asset cross-venue perp telemetry."
+    },
+    {
+      "id": "02_pm_amm_invariant_lvr",
+      "title": "Interactive Dynamic pm-AMM Invariant & Uniform LVR Proof",
+      "scrollSelector": "#pm-amm-lab",
+      "actions": [
+        { "type": "setRange", "selector": "#sl-swap", "value": "140" },
+        { "type": "click", "selector": "#tab-curve-lvr" },
+        { "type": "wait", "ms": 350 }
+      ],
+      "narration": "Why dynamic pm-AMM instead of CPMM or LMSR? Short-expiry perp options face explosive gamma near expiry. By decaying liquidity as L-zero times the square root of time remaining, Paradigm's invariant keeps loss-versus-rebalancing strictly uniform across every price—eliminating the tail spikes that wipe out constant-product LPs."
+    },
+    {
+      "id": "03_option_kelly_shield",
+      "title": "Black-Scholes Digital Payoff, Half-Kelly Sizing & 5x Perp Shield",
+      "scrollSelector": "#option-kelly-widget",
+      "actions": [
+        { "type": "setRange", "selector": "#sl-hlev", "value": "8" },
+        { "type": "setRange", "selector": "#sl-hprot", "value": "65" },
+        { "type": "wait", "ms": 300 }
+      ],
+      "narration": "PerpPulse fuses both halves of the hackathon. Our quant engine prices cash-or-nothing digital options using live Pyth spot and perp funding drift, computes fee-net Half-Kelly sizing, and lets leveraged perp traders pair an eight-x position with binary crash tokens as zero-margin-call liquidation insurance."
+    },
+    {
+      "id": "04_order_ticket_v0_tx",
+      "title": "Flagship Perp Markets & Solana VersionedTransaction v0 Wire Signing",
+      "scrollSelector": "#devnet-order-ticket",
+      "actions": [
+        { "type": "click", "selector": "#btn-sign-order" },
+        { "type": "wait", "ms": 450 }
+      ],
+      "narration": "Every swap enforces exact six-decimal micro-USDC units and the two-percent USDC-leg fee while keeping YES-to-NO curve swaps zero-fee. Clicking sign compiles a real Solana VersionedTransaction v0 with ComputeBudget, Anchor's eight-byte swap discriminator, and an SPL Memo v2 receipt—verified offline with Ed25519."
+    },
+    {
+      "id": "05_pyth_oracle_dc_schedule",
+      "title": "Trustless Pyth Oracle Resolution Kit & Dynamic dC_t LP Wealth",
+      "scrollSelector": "#oracle-dc-section",
+      "actions": [
+        { "type": "wait", "ms": 300 }
+      ],
+      "narration": "To solve manual resolution on pm-AMM, our Pyth Resolution Kit decodes on-chain PriceUpdateV2 accounts with Full-verification, staleness, and confidence-band guards, emitting a SHA-256 settlement attestation. Meanwhile, dynamic dC-t streaming preserves fifty percent expected LP wealth right through expiry."
+    },
+    {
+      "id": "06_twelve_asset_telemetry",
+      "title": "12-Asset Multi-Venue Perp Funding & Basis Telemetry",
+      "scrollSelector": "#feeds-count",
+      "actions": [
+        { "type": "click", "selector": "#asset-filters button[data-asset='SOL']" },
+        { "type": "wait", "ms": 350 }
+      ],
+      "narration": "Across twelve perpetual assets on Hyperliquid, Binance, Bybit, and OKX, PerpPulse continuously monitors funding and basis to spot arbitrage and funding-flip regimes in real time. Built natively for Solana's sub-second finality—this is PerpPulse."
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "schema": "perppulse.devnet-deployments.v1",
+  "deployedAtUtc": "2026-12-01T13:30:57.314Z",
+  "network": "solana-devnet",
+  "rpcUrl": "https://api.devnet.solana.com",
+  "programId": "GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y",
+  "collateralMint": "3WQ8hCqTNwjrh8WzE2XyoZoUrd1miPcwWfMkmFPUMEWZ",
+  "deployerPublicKey": "4VQCi9MJYgCpKM94AG83G2aVmh59dTG1gJ5BgrnwTdpV",
+  "deployed": [
+    {
+      "id": "sol-24h-breakout",
+      "kind": "binary_perp_option",
+      "name": "SOL > $75.50 in 24h (Pyth Settlement)",
+      "marketId": "244407429657190",
+      "marketPda": "7nmrDNz46UWbhqj9EnBos9YUWGGy66cwKPzGP26H67oZ",
+      "signature": "3RycXWszVkDU6GTnUP1aRFaEmoRdgphAGmvdD9ud2xprWwzpqKdp6785XxGE4HEkCg6DG9jgHbzPg7UqaLULnbq7",
+      "explorerMarketUrl": "https://explorer.solana.com/address/7nmrDNz46UWbhqj9EnBos9YUWGGy66cwKPzGP26H67oZ?cluster=devnet",
+      "explorerTxUrl": "https://explorer.solana.com/tx/3RycXWszVkDU6GTnUP1aRFaEmoRdgphAGmvdD9ud2xprWwzpqKdp6785XxGE4HEkCg6DG9jgHbzPg7UqaLULnbq7?cluster=devnet"
+    },
+    {
+      "id": "sol-funding-flip",
+      "kind": "funding_flip",
+      "name": "Will SOL 8h Cross-Venue Perp Funding Print Positive (> 0 bps)?",
+      "marketId": "171786447508561",
+      "marketPda": "62ciLPo54UrnkjbSE5AmqiPZN5fbpaaQAw6Yt8eJZQF5",
+      "signature": "52yEeUWofPa6N2hp7EAv8nXWEkQSJ5L4zZqrFowBf5gwZJosG9XBG9W9pFwDN84fkgmHRRRGDECDEuQ1Aoswg6H4",
+      "explorerMarketUrl": "https://explorer.solana.com/address/62ciLPo54UrnkjbSE5AmqiPZN5fbpaaQAw6Yt8eJZQF5?cluster=devnet",
+      "explorerTxUrl": "https://explorer.solana.com/tx/52yEeUWofPa6N2hp7EAv8nXWEkQSJ5L4zZqrFowBf5gwZJosG9XBG9W9pFwDN84fkgmHRRRGDECDEuQ1Aoswg6H4?cluster=devnet"
+    },
+    {
+      "id": "btc-72h-digital",
+      "kind": "binary_perp_option",
+      "name": "BTC > $62,500 in 72h (Liquidation-Free Call)",
+      "marketId": "102725772794106",
+      "marketPda": "4mFJ7LTKeedQL29NWM5yEnaFbMdYaZnNdvkm1BvdNT9Q",
+      "signature": "2DEfCMqKiZjRmGpLho77WrLBuyEEr7EVKDz7h1PQF64k6gwHNXBEVq8q3NhiwSg6h1xZGz2NTw9WZcTRGEeNsa7C",
+      "explorerMarketUrl": "https://explorer.solana.com/address/4mFJ7LTKeedQL29NWM5yEnaFbMdYaZnNdvkm1BvdNT9Q?cluster=devnet",
+      "explorerTxUrl": "https://explorer.solana.com/tx/2DEfCMqKiZjRmGpLho77WrLBuyEEr7EVKDz7h1PQF64k6gwHNXBEVq8q3NhiwSg6h1xZGz2NTw9WZcTRGEeNsa7C?cluster=devnet"
+    },
+    {
+      "id": "sol-liq-shield-vault",
+      "kind": "commitment_vault",
+      "name": "Crowd Vault: SOL Holds Above $69.00 (48h Perp Liq Shield)",
+      "marketId": "13111087665881",
+      "marketPda": "2zeVJPBKvHWKM588KzzNvAoWwPxSdmjDii99UKCuGa4W",
+      "signature": "29Mv1D786WaMh3d58FQqocfprwsp63pEQgmDp1wQQVjFQTvrDywnDBZGHxsLpxrYX2sGzfSM4zYbTDP6v3sBEWEK",
+      "explorerMarketUrl": "https://explorer.solana.com/address/2zeVJPBKvHWKM588KzzNvAoWwPxSdmjDii99UKCuGa4W?cluster=devnet",
+      "explorerTxUrl": "https://explorer.solana.com/tx/29Mv1D786WaMh3d58FQqocfprwsp63pEQgmDp1wQQVjFQTvrDywnDBZGHxsLpxrYX2sGzfSM4zYbTDP6v3sBEWEK?cluster=devnet"
+    }
+  ],
+  "sampleTransactions": [
+    {
+      "action": "swap_usdcToYes_25mUSDC",
+      "marketId": "sol-24h-breakout",
+      "marketPda": "7nmrDNz46UWbhqj9EnBos9YUWGGy66cwKPzGP26H67oZ",
+      "signature": "4hdCDqKuKow5NZXX52fXbGXoscaobuHgEr6Sjo7pCUn4gMkaisZVWHJ95esbkTroSXec9CwBPZFoWvrZ6XKnAfAo",
+      "explorerTxUrl": "https://explorer.solana.com/tx/4hdCDqKuKow5NZXX52fXbGXoscaobuHgEr6Sjo7pCUn4gMkaisZVWHJ95esbkTroSXec9CwBPZFoWvrZ6XKnAfAo?cluster=devnet"
+    },
+    {
+      "action": "swap_usdcToNo_20mUSDC",
+      "marketId": "sol-funding-flip",
+      "marketPda": "62ciLPo54UrnkjbSE5AmqiPZN5fbpaaQAw6Yt8eJZQF5",
+      "signature": "4X6jSLkgpyXLoK4fniBxXrYqxgB8ukM3f15vDJHMz3AsSK1nxQfkoukdC51vLD33JGjALvQiztMhT23F3tNRkjPF",
+      "explorerTxUrl": "https://explorer.solana.com/tx/4X6jSLkgpyXLoK4fniBxXrYqxgB8ukM3f15vDJHMz3AsSK1nxQfkoukdC51vLD33JGjALvQiztMhT23F3tNRkjPF?cluster=devnet"
+    },
+    {
+      "action": "depositLiquidity_25mUSDC",
+      "marketId": "sol-24h-breakout",
+      "marketPda": "7nmrDNz46UWbhqj9EnBos9YUWGGy66cwKPzGP26H67oZ",
+      "signature": "5dx8zn723oZF474irZmmq2VKQbqD4LUZCwUQ8YXeEuE1BdvkbXH3zHSrTwHTrbJPLSdRe3bknwpvZxfSF5TFciMg",
+      "explorerTxUrl": "https://explorer.solana.com/tx/5dx8zn723oZF474irZmmq2VKQbqD4LUZCwUQ8YXeEuE1BdvkbXH3zHSrTwHTrbJPLSdRe3bknwpvZxfSF5TFciMg?cluster=devnet"
+    }
+  ]
+}
