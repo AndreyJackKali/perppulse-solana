@@ -1,0 +1,85 @@
+{
+  "settlements": [
+    {
+      "mode": "LIVE_DEVNET",
+      "marketId": "sol-funding-flip",
+      "marketPda": "62ciLPo54UrnkjbSE5AmqiPZN5fbpaaQAw6Yt8eJZQF5",
+      "authority": "4VQCi9MJYgCpKM94AG83G2aVmh59dTG1gJ5BgrnwTdpV",
+      "signer": "4VQCi9MJYgCpKM94AG83G2aVmh59dTG1gJ5BgrnwTdpV",
+      "resolvedBefore": false,
+      "endTs": 1796160633,
+      "endIso": "2026-12-01T21:30:33.000Z",
+      "nowIso": "2026-12-01T21:32:58.000Z",
+      "secsUntilExpiry": -145,
+      "expired": true,
+      "lpSharesBefore": "33776997205278720000000",
+      "balancesBefore": {
+        "yesMicro": 26238682,
+        "noMicro": 42990055,
+        "mUsdcMicro": 137190000
+      },
+      "oracle": {
+        "fetchedAtUtc": "2026-12-01T21:32:58.797Z",
+        "venues": [
+          {
+            "venue": "Hyperliquid",
+            "rawRate": 0.0000125,
+            "intervalHours": 1,
+            "funding8hBps": 1,
+            "markPx": 73.229
+          },
+          {
+            "venue": "OKX",
+            "rawRate": 0.0000620874728969,
+            "intervalHours": 8,
+            "funding8hBps": 0.6209
+          },
+          {
+            "venue": "Bybit",
+            "rawRate": 0.00004795,
+            "intervalHours": 8,
+            "funding8hBps": 0.4795
+          }
+        ],
+        "validCount": 3,
+        "meanFunding8hBps": 0.7001,
+        "winningSide": "yes"
+      },
+      "executedTxs": [
+        {
+          "executedAtUtc": "2026-12-01T21:33:00.872Z",
+          "action": "resolveMarket_yes",
+          "marketId": "sol-funding-flip",
+          "marketPda": "62ciLPo54UrnkjbSE5AmqiPZN5fbpaaQAw6Yt8eJZQF5",
+          "signature": "2vzHCoAfjts943gufkcefyMKWV7rpxoDhw73dxjotsRC7eavHog3mo4u2uv7itcyZoahnAeTjAKFKLzzWyJKj4X1",
+          "explorerTxUrl": "https://explorer.solana.com/tx/2vzHCoAfjts943gufkcefyMKWV7rpxoDhw73dxjotsRC7eavHog3mo4u2uv7itcyZoahnAeTjAKFKLzzWyJKj4X1?cluster=devnet"
+        },
+        {
+          "executedAtUtc": "2026-12-01T21:33:04.316Z",
+          "action": "claimLpResiduals",
+          "marketId": "sol-funding-flip",
+          "marketPda": "62ciLPo54UrnkjbSE5AmqiPZN5fbpaaQAw6Yt8eJZQF5",
+          "signature": "5YRFu9fy4fRiBC8eKGVduA4JpGvRKYcz3e8iRvbRHS9N7Udmeh9Kt63k88W8zsFCZcC7m7LmzcP6uHtoX4P5zAAJ",
+          "explorerTxUrl": "https://explorer.solana.com/tx/5YRFu9fy4fRiBC8eKGVduA4JpGvRKYcz3e8iRvbRHS9N7Udmeh9Kt63k88W8zsFCZcC7m7LmzcP6uHtoX4P5zAAJ?cluster=devnet"
+        },
+        {
+          "executedAtUtc": "2026-12-01T21:33:07.119Z",
+          "action": "claimWinnings",
+          "marketId": "sol-funding-flip",
+          "marketPda": "62ciLPo54UrnkjbSE5AmqiPZN5fbpaaQAw6Yt8eJZQF5",
+          "signature": "4YbL4QLQxGiFsombs7uLSd2iSFXHotezu2n52viU3fCx8ukyutrJDzaLzVh1qrhuCpttrGrU79aXxGnKU2ZrK6tc",
+          "explorerTxUrl": "https://explorer.solana.com/tx/4YbL4QLQxGiFsombs7uLSd2iSFXHotezu2n52viU3fCx8ukyutrJDzaLzVh1qrhuCpttrGrU79aXxGnKU2ZrK6tc?cluster=devnet"
+        }
+      ],
+      "withdrawLiquidityNote": "Simulation failed. \nMessage: Transaction simulation failed: Error processing Instruction 1: custom program error: 0x1770. \nLogs: \n[\n  \"Program ComputeBudget111111111111111111111111111111 invoke [1]\",\n  \"Program ComputeBudget111111111111111111111111111111 success\",\n  \"Program GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y invoke [1]\",\n  \"Program log: Instruction: WithdrawLiquidity\",\n  \"Program log: AnchorError thrown in programs/pm_amm/src/instructions/withdraw_liquidity.rs:87. Error Code: MarketAlreadyResolved. Error Number: 6000. Error Message: Market already resolved.\",\n  \"Program GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y consumed 13691 of 1399850 compute units\",\n  \"Program GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y failed: custom program error: 0x1770\"\n]. \nCatch the `SendTransactionError` and call `getLogs()` on it for full details.",
+      "resolvedAfter": true,
+      "winningSideAfter": 1,
+      "balancesAfter": {
+        "yesMicro": 0,
+        "noMicro": 0,
+        "mUsdcMicro": 291489998
+      },
+      "mUsdcDelta": 154.3
+    }
+  ]
+}
