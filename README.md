@@ -13,7 +13,8 @@
 | Artifact | Verified Live Link |
 |---|---|
 | **Live Interactive Terminal** | [https://andreyjackkali.github.io/perppulse-solana/](https://andreyjackkali.github.io/perppulse-solana/) |
-| **Broadcast Demo Video (Narrated HD MP4)** | [https://andreyjackkali.github.io/perppulse-solana/demo.mp4](https://andreyjackkali.github.io/perppulse-solana/demo.mp4) |
+| **Broadcast Pitch Video (`1:56` HD MP4)** | [https://andreyjackkali.github.io/perppulse-solana/demo.mp4](https://andreyjackkali.github.io/perppulse-solana/demo.mp4) |
+| **Technical Code Walkthrough (`2:03` HD MP4)** | [https://andreyjackkali.github.io/perppulse-solana/tech-walkthrough.mp4](https://andreyjackkali.github.io/perppulse-solana/tech-walkthrough.mp4) |
 | **Devnet Market #1 (`SOL > $75.50 24h Call`)** | PDA [`7nmrDN…67oZ`](https://explorer.solana.com/address/7nmrDNz46UWbhqj9EnBos9YUWGGy66cwKPzGP26H67oZ?cluster=devnet) · Create Tx [`3RycXW…nbq7`](https://explorer.solana.com/tx/3RycXWszVkDU6GTnUP1aRFaEmoRdgphAGmvdD9ud2xprWwzpqKdp6785XxGE4HEkCg6DG9jgHbzPg7UqaLULnbq7?cluster=devnet) |
 | **Devnet Market #2 (`SOL 8h Funding Flip`)** | PDA [`62ciLP…ZQF5`](https://explorer.solana.com/address/62ciLPo54UrnkjbSE5AmqiPZN5fbpaaQAw6Yt8eJZQF5?cluster=devnet) · Create Tx [`52yEeU…g6H4`](https://explorer.solana.com/tx/52yEeUWofPa6N2hp7EAv8nXWEkQSJ5L4zZqrFowBf5gwZJosG9XBG9W9pFwDN84fkgmHRRRGDECDEuQ1Aoswg6H4?cluster=devnet) |
 | **Devnet Market #3 (`BTC > $62,500 72h Call`)** | PDA [`4mFJ7L…NT9Q`](https://explorer.solana.com/address/4mFJ7LTKeedQL29NWM5yEnaFbMdYaZnNdvkm1BvdNT9Q?cluster=devnet) · Create Tx [`2DEfCM…sa7C`](https://explorer.solana.com/tx/2DEfCMqKiZjRmGpLho77WrLBuyEEr7EVKDz7h1PQF64k6gwHNXBEVq8q3NhiwSg6h1xZGz2NTw9WZcTRGEeNsa7C?cluster=devnet) |
