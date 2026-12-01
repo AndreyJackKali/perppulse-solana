@@ -90,6 +90,20 @@
       "marketPda": "4mFJ7LTKeedQL29NWM5yEnaFbMdYaZnNdvkm1BvdNT9Q",
       "signature": "32qTrKQ45HhJN4ny4dZnAMCJRyNfJhyczRF9dtfAwD6jQxgExuHmAB3iX7JE3XPotem2kot3qW9fMuNR2ksEaPoB",
       "explorerTxUrl": "https://explorer.solana.com/tx/32qTrKQ45HhJN4ny4dZnAMCJRyNfJhyczRF9dtfAwD6jQxgExuHmAB3iX7JE3XPotem2kot3qW9fMuNR2ksEaPoB?cluster=devnet"
+    },
+    {
+      "action": "arb_usdcToNo_15mUSDC",
+      "marketId": "sol-24h-breakout",
+      "marketPda": "7nmrDNz46UWbhqj9EnBos9YUWGGy66cwKPzGP26H67oZ",
+      "signature": "3LPVgd1rwi4iY6xAtGxQvd5FCsyx74HYYRzSnBfWZSMTXxD9GF8hMVoy5XL562c6xuUDs5jnqsv9dujdtoGSRfED",
+      "explorerTxUrl": "https://explorer.solana.com/tx/3LPVgd1rwi4iY6xAtGxQvd5FCsyx74HYYRzSnBfWZSMTXxD9GF8hMVoy5XL562c6xuUDs5jnqsv9dujdtoGSRfED?cluster=devnet"
+    },
+    {
+      "action": "arb_usdcToYes_15mUSDC",
+      "marketId": "sol-funding-flip",
+      "marketPda": "62ciLPo54UrnkjbSE5AmqiPZN5fbpaaQAw6Yt8eJZQF5",
+      "signature": "64Mb6khtsC4fzaHb8fnrWjrt1cCnRBtH7BCrbqYA6w6Vdoj8sD8sbTVKijZhN2Kor8LYy2W8SDBi7N5byEYRbdGd",
+      "explorerTxUrl": "https://explorer.solana.com/tx/64Mb6khtsC4fzaHb8fnrWjrt1cCnRBtH7BCrbqYA6w6Vdoj8sD8sbTVKijZhN2Kor8LYy2W8SDBi7N5byEYRbdGd?cluster=devnet"
     }
   ]
 }

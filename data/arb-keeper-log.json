@@ -39,6 +39,35 @@
           "explorerTxUrl": "https://explorer.solana.com/tx/32qTrKQ45HhJN4ny4dZnAMCJRyNfJhyczRF9dtfAwD6jQxgExuHmAB3iX7JE3XPotem2kot3qW9fMuNR2ksEaPoB?cluster=devnet"
         }
       ]
+    },
+    {
+      "runAtUtc": "2026-12-01T20:05:49.453Z",
+      "wallet": "4VQCi9MJYgCpKM94AG83G2aVmh59dTG1gJ5BgrnwTdpV",
+      "tradesExecuted": 2,
+      "executed": [
+        {
+          "executedAtUtc": "2026-12-01T20:05:46.957Z",
+          "action": "arb_usdcToNo_15mUSDC",
+          "marketId": "sol-24h-breakout",
+          "marketPda": "7nmrDNz46UWbhqj9EnBos9YUWGGy66cwKPzGP26H67oZ",
+          "poolYesBefore": 0.4216,
+          "fairYes": 0.2054,
+          "edgeBps": -2162,
+          "signature": "3LPVgd1rwi4iY6xAtGxQvd5FCsyx74HYYRzSnBfWZSMTXxD9GF8hMVoy5XL562c6xuUDs5jnqsv9dujdtoGSRfED",
+          "explorerTxUrl": "https://explorer.solana.com/tx/3LPVgd1rwi4iY6xAtGxQvd5FCsyx74HYYRzSnBfWZSMTXxD9GF8hMVoy5XL562c6xuUDs5jnqsv9dujdtoGSRfED?cluster=devnet"
+        },
+        {
+          "executedAtUtc": "2026-12-01T20:05:49.453Z",
+          "action": "arb_usdcToYes_15mUSDC",
+          "marketId": "sol-funding-flip",
+          "marketPda": "62ciLPo54UrnkjbSE5AmqiPZN5fbpaaQAw6Yt8eJZQF5",
+          "poolYesBefore": 0.5188,
+          "fairYes": 0.6871,
+          "edgeBps": 1682,
+          "signature": "64Mb6khtsC4fzaHb8fnrWjrt1cCnRBtH7BCrbqYA6w6Vdoj8sD8sbTVKijZhN2Kor8LYy2W8SDBi7N5byEYRbdGd",
+          "explorerTxUrl": "https://explorer.solana.com/tx/64Mb6khtsC4fzaHb8fnrWjrt1cCnRBtH7BCrbqYA6w6Vdoj8sD8sbTVKijZhN2Kor8LYy2W8SDBi7N5byEYRbdGd?cluster=devnet"
+        }
+      ]
     }
   ]
 }
