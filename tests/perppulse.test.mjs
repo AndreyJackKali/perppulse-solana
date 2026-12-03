@@ -659,3 +659,35 @@ test("26. UI v0.3 includes VersionedTransaction v0 builder, Pyth Oracle Resoluti
   assert.ok(html.includes("svg-dc-schedule"));
   assert.ok(html.includes("data:image/svg+xml"), "Inline favicon prevents 404 console error");
 });
+
+test("27. Wave-2 Devnet traction manifest integrity: >=10 markets, >=6 Wave-2 Dec 14-21, >=50 unique Devnet txs", () => {
+  const dep = JSON.parse(readFileSync(resolve(PROJECT_ROOT, "data/devnet-deployments.json"), "utf8"));
+  assert.equal(dep.network, "solana-devnet");
+  assert.equal(dep.programId, PM_AMM_PROGRAM_ID);
+  assert.ok(dep.deployed.length >= 10, `Expected >=10 deployed markets, got ${dep.deployed.length}`);
+  const wave2 = dep.deployed.filter((m) => m.wave === 2);
+  assert.ok(wave2.length >= 6, `Expected >=6 Wave-2 markets, got ${wave2.length}`);
+  for (const m of wave2) {
+    assert.ok(m.targetExpiryUtc >= "2026-12-14T00:00:00Z" && m.targetExpiryUtc <= "2026-12-22T00:00:00Z", `Wave-2 expiry out of Dec 14-21 range: ${m.targetExpiryUtc}`);
+    assert.ok(m.explorerMarketUrl.includes("?cluster=devnet"));
+  }
+  const uniqueSigs = new Set([
+    ...dep.deployed.map((m) => m.signature),
+    ...dep.sampleTransactions.map((t) => t.signature),
+    ...(dep.settlementTransactions || []).map((s) => s.signature),
+  ]);
+  assert.ok(uniqueSigs.size >= 50, `Expected >=50 unique verified Devnet txs, got ${uniqueSigs.size}`);
+});
+
+test("28. Full end-to-end settlement audit log includes Pyth PriceUpdateV2 + SPL Memo v2 proof & zero residuals", () => {
+  const log = JSON.parse(readFileSync(resolve(PROJECT_ROOT, "data/settlement-log.json"), "utf8"));
+  assert.ok(log.settlements.length >= 2, `Expected >=2 settled markets, got ${log.settlements.length}`);
+  const pythSettle = log.settlements.find((s) => s.marketId === "sol-24h-breakout");
+  assert.ok(pythSettle, "Expected Market #1 Pyth V2 settlement record");
+  assert.equal(pythSettle.resolvedAfter, true);
+  assert.equal(pythSettle.balancesAfter.yesMicro, 0);
+  assert.equal(pythSettle.balancesAfter.noMicro, 0);
+  assert.ok(pythSettle.oracle.attestation.memoReceipt.startsWith("PERPPULSE_RESOLVE:v1|mkt=sol-24h-breakout|out=NO|"));
+  assert.equal(pythSettle.oracle.pythPrice.verificationLevel, "Full");
+  assert.ok(pythSettle.mUsdcDelta > 200, "Expected >200 mUSDC redeemed from Market #1 settlement");
+});

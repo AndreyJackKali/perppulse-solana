@@ -97,6 +97,57 @@
           "explorerTxUrl": "https://explorer.solana.com/tx/2vVJTEGaQXewd56S4CB5hY1fRotSp4SEkDy9fqkYd6hVQ1kdg5ifs2oQ8ywkBdXcVoxPnC5vLTMNW5DzryWAkwem?cluster=devnet"
         }
       ]
+    },
+    {
+      "runAtUtc": "2026-12-03T04:07:49.261Z",
+      "wallet": "4VQCi9MJYgCpKM94AG83G2aVmh59dTG1gJ5BgrnwTdpV",
+      "tradesExecuted": 4,
+      "executed": [
+        {
+          "executedAtUtc": "2026-12-03T04:07:41.011Z",
+          "action": "arb_usdcToNo_18mUSDC",
+          "marketId": "btc-72h-digital",
+          "marketPda": "4mFJ7LTKeedQL29NWM5yEnaFbMdYaZnNdvkm1BvdNT9Q",
+          "poolYesBefore": 0.387,
+          "fairYes": 0.1373,
+          "edgeBps": -2497,
+          "signature": "43CmHX6x1eRvCx5sbdSVLRedke9zsBCkNxi8DthpuYHnvKRknb9o6kvfQwLSQ9PrN1yffUgoir71jg5ANeSkDoaZ",
+          "explorerTxUrl": "https://explorer.solana.com/tx/43CmHX6x1eRvCx5sbdSVLRedke9zsBCkNxi8DthpuYHnvKRknb9o6kvfQwLSQ9PrN1yffUgoir71jg5ANeSkDoaZ?cluster=devnet"
+        },
+        {
+          "executedAtUtc": "2026-12-03T04:07:43.629Z",
+          "action": "arb_usdcToNo_18mUSDC",
+          "marketId": "sol-w2-breakout-80",
+          "marketPda": "GvYAwPQb9zLp4Av8rbQQqFjuukPmMJjNMAjEW7PZkCHt",
+          "poolYesBefore": 0.3041,
+          "fairYes": 0.1795,
+          "edgeBps": -1246,
+          "signature": "2WgWWQYyyKLgeakRxAowtHx4Mgf4F2Zfs24AoaGuUaDcMLoRsVn1P2eFunzG4NQVzTz6wTEHMz5X2p23Y2gKWqVg",
+          "explorerTxUrl": "https://explorer.solana.com/tx/2WgWWQYyyKLgeakRxAowtHx4Mgf4F2Zfs24AoaGuUaDcMLoRsVn1P2eFunzG4NQVzTz6wTEHMz5X2p23Y2gKWqVg?cluster=devnet"
+        },
+        {
+          "executedAtUtc": "2026-12-03T04:07:46.283Z",
+          "action": "arb_usdcToYes_12mUSDC",
+          "marketId": "btc-w2-oi-vol-regime",
+          "marketPda": "8JzPjgtC7du97hT1SkVzDqLtow5XiQFzMfNH8xnBygxb",
+          "poolYesBefore": 0.5222,
+          "fairYes": 0.64,
+          "edgeBps": 1178,
+          "signature": "XEsndLe4hv1vfqsgcxDUU9dwmzKGeA5xq9JReS5bubQV7hg1UkVjFR1KrGA6dzmwe35TkTNQb31pLAno1rYmWRE",
+          "explorerTxUrl": "https://explorer.solana.com/tx/XEsndLe4hv1vfqsgcxDUU9dwmzKGeA5xq9JReS5bubQV7hg1UkVjFR1KrGA6dzmwe35TkTNQb31pLAno1rYmWRE?cluster=devnet"
+        },
+        {
+          "executedAtUtc": "2026-12-03T04:07:49.260Z",
+          "action": "arb_usdcToYes_18mUSDC",
+          "marketId": "sol-liq-shield-vault",
+          "marketPda": "2zeVJPBKvHWKM588KzzNvAoWwPxSdmjDii99UKCuGa4W",
+          "poolYesBefore": 0.7762,
+          "fairYes": 0.8912,
+          "edgeBps": 1150,
+          "signature": "b9oGruz56nkKXebQG132ixENdXi8BgqZup8YzMS4yfrJo7BgykBfKgLvoP7i24UTdC1uQ6SrySR92XQtSQ3FQsB",
+          "explorerTxUrl": "https://explorer.solana.com/tx/b9oGruz56nkKXebQG132ixENdXi8BgqZup8YzMS4yfrJo7BgykBfKgLvoP7i24UTdC1uQ6SrySR92XQtSQ3FQsB?cluster=devnet"
+        }
+      ]
     }
   ]
 }

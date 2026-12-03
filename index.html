@@ -1177,24 +1177,31 @@
         if (SNAP.devnetDeployments?.deployed?.length) {
           const dep = SNAP.devnetDeployments.deployed;
           const txs = SNAP.devnetDeployments.sampleTransactions || [];
+          const w2 = SNAP.wave2Summary || {};
+          const settledIds = new Set((SNAP.settlementLog?.settlements || []).map((s) => s.marketId));
+          const totalTxCount = w2.uniqueVerifiedDevnetTxs || (dep.length + txs.length);
           for (const d of dep) deployedMap.set(d.id, d);
 
           const stBadge = document.getElementById("badge-status");
-          stBadge.textContent = `LIVE DEVNET (${dep.length} MARKETS DEPLOYED)`;
+          stBadge.textContent = `LIVE DEVNET (${dep.length} MARKETS · ${totalTxCount} TXS)`;
           stBadge.className = "pill live";
 
           const ordBadge = document.getElementById("order-ticket-badge");
-          if (ordBadge) ordBadge.textContent = "LIVE ON DEVNET";
+          if (ordBadge) ordBadge.textContent = "LIVE ON DEVNET (WAVE-2)";
 
           const proofBar = document.getElementById("devnet-proofs-bar");
           if (proofBar) {
             proofBar.style.display = "block";
+            const w2Count = dep.filter((d) => d.wave === 2).length;
+            const actStr = w2.totalActivityMusdc ? ` · ${w2.totalActivityMusdc.toLocaleString("en-US", { maximumFractionDigits: 1 })} mUSDC` : "";
             document.getElementById("devnet-proofs-count").textContent =
-              `${dep.length} MARKETS · ${txs.length} SWAPS/LP TXS`;
-            const mkLinks = dep.map((d) =>
-              `<a class="pill live" style="text-decoration:none;" target="_blank" rel="noopener noreferrer" href="${d.explorerMarketUrl}">PDA: ${d.id} ↗</a>`
-            );
-            const txLinks = txs.map((t) =>
+              `${dep.length} MARKETS (${w2Count} WAVE-2 DEC 14–21 · ${settledIds.size} SETTLED) · ${totalTxCount} VERIFIED TXS${actStr}`;
+            const mkLinks = dep.map((d) => {
+              const prefix = settledIds.has(d.id) ? "SETTLED" : d.wave === 2 ? "W2 LIVE" : "D1";
+              return `<a class="pill live" style="text-decoration:none;" target="_blank" rel="noopener noreferrer" href="${d.explorerMarketUrl}">[${prefix}] ${d.id} ↗</a>`;
+            });
+            const featuredTxs = txs.slice(-18).reverse();
+            const txLinks = featuredTxs.map((t) =>
               `<a class="pill sol" style="text-decoration:none;" target="_blank" rel="noopener noreferrer" href="${t.explorerTxUrl}">${t.action} ↗</a>`
             );
             document.getElementById("devnet-proofs-links").innerHTML = [...mkLinks, ...txLinks].join("");

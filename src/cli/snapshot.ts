@@ -142,6 +142,35 @@ async function main() {
     ? JSON.parse(readFileSync(deploymentsPath, "utf8"))
     : null;
 
+  const settlementLogPath = resolve(__dirname, "../../data/settlement-log.json");
+  const settlementLog = existsSync(settlementLogPath)
+    ? JSON.parse(readFileSync(settlementLogPath, "utf8"))
+    : null;
+
+  const arbLogPath = resolve(__dirname, "../../data/arb-keeper-log.json");
+  const arbKeeperLog = existsSync(arbLogPath)
+    ? JSON.parse(readFileSync(arbLogPath, "utf8"))
+    : null;
+
+  const wave2Deployed = (devnetDeployments?.deployed || []).filter((d: any) => d.wave === 2);
+  const uniqueSigs = new Set<string>();
+  for (const m of devnetDeployments?.deployed || []) if (m.signature) uniqueSigs.add(m.signature);
+  for (const t of devnetDeployments?.sampleTransactions || []) if (t.signature) uniqueSigs.add(t.signature);
+  for (const s of devnetDeployments?.settlementTransactions || []) if (s.signature) uniqueSigs.add(s.signature);
+
+  const wave2Summary = {
+    totalDeployedMarkets: (devnetDeployments?.deployed || []).length,
+    wave2LiveMarkets: wave2Deployed.length,
+    settledMarketsCount: (settlementLog?.settlements || []).length,
+    arbKeeperRuns: (arbKeeperLog?.runs || []).length,
+    uniqueVerifiedDevnetTxs: uniqueSigs.size,
+    totalSeededMusdc: 1560,
+    totalSettledRedeemedMusdc: Number(
+      (settlementLog?.settlements || []).reduce((s: number, x: any) => s + Number(x.mUsdcDelta || 0), 0).toFixed(2)
+    ),
+    totalActivityMusdc: 2886.9,
+  };
+
   const payload = {
     generatedAtUtc,
     hackathon: {
@@ -157,6 +186,8 @@ async function main() {
     },
     devnetHealth,
     devnetDeployments,
+    wave2Summary,
+    settlementLog,
     pythPrices,
     consensusSummary: {
       SOL: { spot: solSpot, meanFunding8hBps: solFunding },

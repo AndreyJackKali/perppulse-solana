@@ -68,44 +68,46 @@ function parseCliArgs(argv) {
 function extractMarketFairValue(entry, snapshot, nowSec, endTsSec) {
   const tauHours = Math.max(0.25, (endTsSec - nowSec) / 3600);
   const tauYears = tauHours / (365 * 24);
-  const pythMap = Object.fromEntries((snapshot.pyth || []).map((p) => [p.symbol, p.price]));
-  const solSpot = pythMap["SOL/USD"] || 73.4;
-  const btcSpot = pythMap["BTC/USD"] || 60900;
+  const pythMap = Object.fromEntries((snapshot.pythPrices || snapshot.pyth || []).map((p) => [p.symbol, p.price]));
+  const solSpot = snapshot.consensusSummary?.SOL?.spot || pythMap["SOL_USD"] || pythMap["SOL/USD"] || 71.3;
+  const btcSpot = snapshot.consensusSummary?.BTC?.spot || pythMap["BTC_USD"] || pythMap["BTC/USD"] || 59380;
+  const ethSpot = snapshot.consensusSummary?.ETH?.spot || pythMap["ETH_USD"] || pythMap["ETH/USD"] || 1665;
   const solFundingBps =
-    snapshot.crossVenueSummary?.find((s) => s.asset === "SOL")?.meanFunding8hBps ?? 0.95;
+    snapshot.consensusSummary?.SOL?.meanFunding8hBps ??
+    snapshot.crossVenueSummary?.find((s) => s.asset === "SOL")?.meanFunding8hBps ??
+    -0.54;
+  const btcFundingBps = snapshot.consensusSummary?.BTC?.meanFunding8hBps ?? 0.77;
+  const ethFundingBps = snapshot.consensusSummary?.ETH?.meanFunding8hBps ?? 0.71;
 
-  if (entry.id === "sol-24h-breakout") {
-    const m = entry.name.match(/\$([0-9,.]+)/);
-    const strike = m ? Number(m[1].replace(/,/g, "")) : 75.5;
-    return {
-      model: "BS_DIGITAL_CALL",
-      fairYes: priceDigitalCall(solSpot, strike, 0.78, tauYears, solFundingBps * 3 * 365 / 1e4),
-      inputs: { spot: solSpot, strike, tauHours: Number(tauHours.toFixed(2)), annualVol: 0.78 },
-    };
-  }
-  if (entry.id === "sol-funding-flip") {
+  if (entry.kind === "funding_flip" || entry.id.includes("funding-flip")) {
     return {
       model: "OU_FUNDING_FLIP",
-      fairYes: priceFundingFlipPositive(solFundingBps, Math.min(8, tauHours)),
+      fairYes: priceFundingFlipPositive(solFundingBps, Math.min(24, tauHours)),
       inputs: { currentFunding8hBps: solFundingBps, tauHours: Number(tauHours.toFixed(2)) },
     };
   }
-  if (entry.id === "btc-72h-digital") {
-    const m = entry.name.match(/\$([0-9,.]+)/);
-    const strike = m ? Number(m[1].replace(/,/g, "")) : 62500;
+  if (entry.kind === "oi_volatility" || entry.id.includes("oi-vol")) {
+    // Joint OI momentum + positive funding regime fair value
+    const fairYes = Math.min(0.85, Math.max(0.25, 0.56 + (btcFundingBps > 0 ? 0.08 : -0.1)));
     return {
-      model: "BS_DIGITAL_CALL",
-      fairYes: priceDigitalCall(btcSpot, strike, 0.56, tauYears, 0.05),
-      inputs: { spot: btcSpot, strike, tauHours: Number(tauHours.toFixed(2)), annualVol: 0.56 },
+      model: "OI_FUNDING_REGIME",
+      fairYes,
+      inputs: { btcFunding8hBps: btcFundingBps, tauHours: Number(tauHours.toFixed(2)) },
     };
   }
-  // sol-liq-shield-vault: holds above strike
+
   const m = entry.name.match(/\$([0-9,.]+)/);
-  const strike = m ? Number(m[1].replace(/,/g, "")) : 69.0;
+  const asset = entry.asset || (entry.id.startsWith("btc") ? "BTC" : entry.id.startsWith("eth") ? "ETH" : "SOL");
+  const spot = asset === "BTC" ? btcSpot : asset === "ETH" ? ethSpot : solSpot;
+  const annualVol = asset === "BTC" ? 0.56 : asset === "ETH" ? 0.68 : 0.78;
+  const fundingBps = asset === "BTC" ? btcFundingBps : asset === "ETH" ? ethFundingBps : solFundingBps;
+  const defaultStrike = asset === "BTC" ? 65000 : asset === "ETH" ? 1850 : 75.5;
+  const strike = entry.strikeOrThreshold || (m ? Number(m[1].replace(/,/g, "")) : defaultStrike);
+  const model = entry.kind === "commitment_vault" || entry.id.includes("liq-shield") ? "BS_DIGITAL_FLOOR" : "BS_DIGITAL_CALL";
   return {
-    model: "BS_DIGITAL_FLOOR",
-    fairYes: priceDigitalCall(solSpot, strike, 0.78, tauYears, solFundingBps * 3 * 365 / 1e4),
-    inputs: { spot: solSpot, strike, tauHours: Number(tauHours.toFixed(2)), annualVol: 0.78 },
+    model,
+    fairYes: priceDigitalCall(spot, strike, annualVol, tauYears, (fundingBps * 3 * 365) / 1e4),
+    inputs: { asset, spot, strike, tauHours: Number(tauHours.toFixed(2)), annualVol },
   };
 }
 

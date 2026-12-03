@@ -1,0 +1,37 @@
+{
+  "executedAtUtc": "2026-12-03T04:07:33.362Z",
+  "wallet": "4VQCi9MJYgCpKM94AG83G2aVmh59dTG1gJ5BgrnwTdpV",
+  "txsExecutedThisRun": 2,
+  "totalDeployedMarkets": 10,
+  "totalSampleTransactions": 48,
+  "totalVerifiedDevnetTxs": 58,
+  "wave2NotionalUsdcThisRun": 0,
+  "balancesAfter": {
+    "sol": 3.771304,
+    "mUsdc": 265.3416
+  },
+  "transactions": [
+    {
+      "executedAtUtc": "2026-12-03T04:07:29.211Z",
+      "wave": 2,
+      "category": "accrue_dc",
+      "action": "w2_accrue_dynamicDc",
+      "marketId": "btc-72h-digital",
+      "marketPda": "4mFJ7LTKeedQL29NWM5yEnaFbMdYaZnNdvkm1BvdNT9Q",
+      "notionalUsdc": 0,
+      "signature": "2Rn1H3z43XfT1nCkLVJzRDuN4DjcHmUq4Qe14kLa5EzFs3ZJRCoSVFZJND5NueH4ZmnMGpTLLU1iUxsqJDWu1dEc",
+      "explorerTxUrl": "https://explorer.solana.com/tx/2Rn1H3z43XfT1nCkLVJzRDuN4DjcHmUq4Qe14kLa5EzFs3ZJRCoSVFZJND5NueH4ZmnMGpTLLU1iUxsqJDWu1dEc?cluster=devnet"
+    },
+    {
+      "executedAtUtc": "2026-12-03T04:07:31.811Z",
+      "wave": 2,
+      "category": "accrue_dc",
+      "action": "w2_accrue_dynamicDc",
+      "marketId": "sol-liq-shield-vault",
+      "marketPda": "2zeVJPBKvHWKM588KzzNvAoWwPxSdmjDii99UKCuGa4W",
+      "notionalUsdc": 0,
+      "signature": "5ADXMZn1HaKFehr4s735G2djR6gcL6VZxwTQk5ydK316dxEu5bH1Vh6w73mt1okmVrbyycDbThEz1ZVahcq2wTvT",
+      "explorerTxUrl": "https://explorer.solana.com/tx/5ADXMZn1HaKFehr4s735G2djR6gcL6VZxwTQk5ydK316dxEu5bH1Vh6w73mt1okmVrbyycDbThEz1ZVahcq2wTvT?cluster=devnet"
+    }
+  ]
+}

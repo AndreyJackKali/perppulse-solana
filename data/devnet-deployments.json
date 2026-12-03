@@ -46,6 +46,120 @@
       "signature": "29Mv1D786WaMh3d58FQqocfprwsp63pEQgmDp1wQQVjFQTvrDywnDBZGHxsLpxrYX2sGzfSM4zYbTDP6v3sBEWEK",
       "explorerMarketUrl": "https://explorer.solana.com/address/2zeVJPBKvHWKM588KzzNvAoWwPxSdmjDii99UKCuGa4W?cluster=devnet",
       "explorerTxUrl": "https://explorer.solana.com/tx/29Mv1D786WaMh3d58FQqocfprwsp63pEQgmDp1wQQVjFQTvrDywnDBZGHxsLpxrYX2sGzfSM4zYbTDP6v3sBEWEK?cluster=devnet"
+    },
+    {
+      "id": "sol-w2-breakout-80",
+      "wave": 2,
+      "kind": "binary_perp_option",
+      "asset": "SOL",
+      "strikeOrThreshold": 80,
+      "name": "SOL > $80.00 by Dec 14 (Wave-2 Pyth Digital Call)",
+      "targetExpiryUtc": "2026-12-14T18:00:00Z",
+      "durationSecs": 1000624,
+      "initialPriceBps": 2303,
+      "seedUsdc": 150,
+      "resolutionRule": "YES if on-chain Solana Pyth PriceUpdateV2 SOL/USD >= $80.00 at Dec 14 18:00 UTC.",
+      "marketId": "31214684286309",
+      "marketPda": "GvYAwPQb9zLp4Av8rbQQqFjuukPmMJjNMAjEW7PZkCHt",
+      "signature": "5ihgxCfsyqZBxWRieZx729ER4GJq8DJrSLMMZV9gCbDnRvaCBUzEsF29oAbdCs7L2QELhQKQqojeDLQhLks132Y8",
+      "explorerMarketUrl": "https://explorer.solana.com/address/GvYAwPQb9zLp4Av8rbQQqFjuukPmMJjNMAjEW7PZkCHt?cluster=devnet",
+      "explorerTxUrl": "https://explorer.solana.com/tx/5ihgxCfsyqZBxWRieZx729ER4GJq8DJrSLMMZV9gCbDnRvaCBUzEsF29oAbdCs7L2QELhQKQqojeDLQhLks132Y8?cluster=devnet",
+      "deployedAtUtc": "2026-12-03T04:02:59.509Z"
+    },
+    {
+      "id": "sol-w2-funding-flip",
+      "wave": 2,
+      "kind": "funding_flip",
+      "asset": "SOL",
+      "strikeOrThreshold": 0.5,
+      "name": "SOL 8h Perp Funding > +0.5 bps by Dec 15 (Multi-Venue)",
+      "targetExpiryUtc": "2026-12-15T18:00:00Z",
+      "durationSecs": 1087024,
+      "initialPriceBps": 4600,
+      "seedUsdc": 130,
+      "resolutionRule": "YES if 4-venue mean SOL 8h perp funding (HL/BN/BB/OKX) > +0.50 bps at Dec 15 18:00 UTC.",
+      "marketId": "250780054987802",
+      "marketPda": "2erP2h3T7nCPS43qnJiS4u1PyFNqENMqkq6TyxNveEnr",
+      "signature": "2HmrkRKmkdsTM8GGVtQ7RNbXSi7EmXN3Z2CNGPuABR8Ceu4MPBmdfRzMHtCAKj7Vmadinmu1Ynm79SdxLzqtwgYm",
+      "explorerMarketUrl": "https://explorer.solana.com/address/2erP2h3T7nCPS43qnJiS4u1PyFNqENMqkq6TyxNveEnr?cluster=devnet",
+      "explorerTxUrl": "https://explorer.solana.com/tx/2HmrkRKmkdsTM8GGVtQ7RNbXSi7EmXN3Z2CNGPuABR8Ceu4MPBmdfRzMHtCAKj7Vmadinmu1Ynm79SdxLzqtwgYm?cluster=devnet",
+      "deployedAtUtc": "2026-12-03T04:03:03.244Z"
+    },
+    {
+      "id": "btc-w2-breakout-65k",
+      "wave": 2,
+      "kind": "binary_perp_option",
+      "asset": "BTC",
+      "strikeOrThreshold": 65000,
+      "name": "BTC > $65,000 by Dec 16 (Wave-2 Liquidation-Free Call)",
+      "targetExpiryUtc": "2026-12-16T18:00:00Z",
+      "durationSecs": 1173424,
+      "initialPriceBps": 2359,
+      "seedUsdc": 150,
+      "resolutionRule": "YES if on-chain Solana Pyth PriceUpdateV2 BTC/USD >= $65,000 at Dec 16 18:00 UTC.",
+      "marketId": "193886142440391",
+      "marketPda": "8nKscvqagJozbJTJ7oTVAeQeB9sLtuJNxHugkNeJmgTP",
+      "signature": "A6D7TNJMZPsvoHvMVEC5UDRxGNk69jjA4v3EMRX5hi4nKeyLhgxgKAWjK1jNomsh8eJpdHPJZp6fH7ggvFPSecY",
+      "explorerMarketUrl": "https://explorer.solana.com/address/8nKscvqagJozbJTJ7oTVAeQeB9sLtuJNxHugkNeJmgTP?cluster=devnet",
+      "explorerTxUrl": "https://explorer.solana.com/tx/A6D7TNJMZPsvoHvMVEC5UDRxGNk69jjA4v3EMRX5hi4nKeyLhgxgKAWjK1jNomsh8eJpdHPJZp6fH7ggvFPSecY?cluster=devnet",
+      "deployedAtUtc": "2026-12-03T04:03:07.057Z"
+    },
+    {
+      "id": "eth-w2-breakout-1850",
+      "wave": 2,
+      "kind": "binary_perp_option",
+      "asset": "ETH",
+      "strikeOrThreshold": 1850,
+      "name": "ETH > $1,850 by Dec 18 (Wave-2 Pyth Digital Call)",
+      "targetExpiryUtc": "2026-12-18T18:00:00Z",
+      "durationSecs": 1346224,
+      "initialPriceBps": 1607,
+      "seedUsdc": 140,
+      "resolutionRule": "YES if on-chain Solana Pyth PriceUpdateV2 ETH/USD >= $1,850 at Dec 18 18:00 UTC.",
+      "marketId": "168450527233094",
+      "marketPda": "9QiytrVK5AWBBPWkRfUwQ9gDxqp5S3gYLuFuBPpzhtnu",
+      "signature": "yz8mWehtGMBGLgHQVyKHEkLekKskJYTVUT1QUaRWLwuvT1G3MuvsvgvtLu7y4Cs3vFWWSmPNEYYsNyrAvZaKrxF",
+      "explorerMarketUrl": "https://explorer.solana.com/address/9QiytrVK5AWBBPWkRfUwQ9gDxqp5S3gYLuFuBPpzhtnu?cluster=devnet",
+      "explorerTxUrl": "https://explorer.solana.com/tx/yz8mWehtGMBGLgHQVyKHEkLekKskJYTVUT1QUaRWLwuvT1G3MuvsvgvtLu7y4Cs3vFWWSmPNEYYsNyrAvZaKrxF?cluster=devnet",
+      "deployedAtUtc": "2026-12-03T04:03:10.700Z"
+    },
+    {
+      "id": "sol-w2-liq-shield-62",
+      "wave": 2,
+      "kind": "commitment_vault",
+      "asset": "SOL",
+      "strikeOrThreshold": 62,
+      "name": "SOL Holds > $62.00 thru Dec 19 (5x Perp Liq Shield)",
+      "targetExpiryUtc": "2026-12-19T18:00:00Z",
+      "durationSecs": 1432624,
+      "initialPriceBps": 7227,
+      "seedUsdc": 140,
+      "resolutionRule": "YES if Pyth V2 SOL/USD settles >= $62.00 at Dec 19 18:00 UTC (NO shields 5x LONG perps).",
+      "marketId": "203792392756961",
+      "marketPda": "HFrPmVHpNkRQC5rFQq3L6N8V9mkng3XARhJtUENr8jW3",
+      "signature": "37fUPTLHQegAZYhm4bW6FvxcvWoBxdMENnfLoGeYZJcNf6cJ6L3zJqNEuSGubFeJMz6fQRQE9zgNBpJGHQAbV5Gv",
+      "explorerMarketUrl": "https://explorer.solana.com/address/HFrPmVHpNkRQC5rFQq3L6N8V9mkng3XARhJtUENr8jW3?cluster=devnet",
+      "explorerTxUrl": "https://explorer.solana.com/tx/37fUPTLHQegAZYhm4bW6FvxcvWoBxdMENnfLoGeYZJcNf6cJ6L3zJqNEuSGubFeJMz6fQRQE9zgNBpJGHQAbV5Gv?cluster=devnet",
+      "deployedAtUtc": "2026-12-03T04:03:14.503Z"
+    },
+    {
+      "id": "btc-w2-oi-vol-regime",
+      "wave": 2,
+      "kind": "oi_volatility",
+      "asset": "BTC",
+      "strikeOrThreshold": 6.5,
+      "name": "BTC Perp OI > $6.5B & Funding > 0 bps (Dec 21)",
+      "targetExpiryUtc": "2026-12-21T18:00:00Z",
+      "durationSecs": 1605424,
+      "initialPriceBps": 5400,
+      "seedUsdc": 130,
+      "resolutionRule": "YES if HL+Bybit BTC perp OI > $6.5B and mean 8h funding > 0 bps at Dec 21 18:00 UTC.",
+      "marketId": "257490740919812",
+      "marketPda": "8JzPjgtC7du97hT1SkVzDqLtow5XiQFzMfNH8xnBygxb",
+      "signature": "2EzihJCdNbEERoZ47y5dUnABX9MH36rb89yuRCTn562p7T3mTjxqiEegEAZ49acYn4pgXg5wq6whMURwcGjJa5yM",
+      "explorerMarketUrl": "https://explorer.solana.com/address/8JzPjgtC7du97hT1SkVzDqLtow5XiQFzMfNH8xnBygxb?cluster=devnet",
+      "explorerTxUrl": "https://explorer.solana.com/tx/2EzihJCdNbEERoZ47y5dUnABX9MH36rb89yuRCTn562p7T3mTjxqiEegEAZ49acYn4pgXg5wq6whMURwcGjJa5yM?cluster=devnet",
+      "deployedAtUtc": "2026-12-03T04:03:18.286Z"
     }
   ],
   "sampleTransactions": [
@@ -139,6 +253,279 @@
       "marketPda": "2zeVJPBKvHWKM588KzzNvAoWwPxSdmjDii99UKCuGa4W",
       "signature": "2vVJTEGaQXewd56S4CB5hY1fRotSp4SEkDy9fqkYd6hVQ1kdg5ifs2oQ8ywkBdXcVoxPnC5vLTMNW5DzryWAkwem",
       "explorerTxUrl": "https://explorer.solana.com/tx/2vVJTEGaQXewd56S4CB5hY1fRotSp4SEkDy9fqkYd6hVQ1kdg5ifs2oQ8ywkBdXcVoxPnC5vLTMNW5DzryWAkwem?cluster=devnet"
+    },
+    {
+      "action": "resolveMarket_no_pythMemoV2",
+      "marketId": "sol-24h-breakout",
+      "marketPda": "7nmrDNz46UWbhqj9EnBos9YUWGGy66cwKPzGP26H67oZ",
+      "signature": "2JQhtjruZ9aKyAh9f5QVb9svcuLKEvdYfywpTqwSCashxZFeuZQv5UsLoS6LX9efXTJd2L5MSfM8jB4tsjrF86FE",
+      "explorerTxUrl": "https://explorer.solana.com/tx/2JQhtjruZ9aKyAh9f5QVb9svcuLKEvdYfywpTqwSCashxZFeuZQv5UsLoS6LX9efXTJd2L5MSfM8jB4tsjrF86FE?cluster=devnet"
+    },
+    {
+      "action": "claimLpResiduals",
+      "marketId": "sol-24h-breakout",
+      "marketPda": "7nmrDNz46UWbhqj9EnBos9YUWGGy66cwKPzGP26H67oZ",
+      "signature": "4ubZeBuXAbSuaNt1j97DtD7oXgX9TCE5WraR6gWagrdmTHmMU7LQbPWapcQx15zxPWy86BNgcJ5uLpE3zLL4QZov",
+      "explorerTxUrl": "https://explorer.solana.com/tx/4ubZeBuXAbSuaNt1j97DtD7oXgX9TCE5WraR6gWagrdmTHmMU7LQbPWapcQx15zxPWy86BNgcJ5uLpE3zLL4QZov?cluster=devnet"
+    },
+    {
+      "action": "claimWinnings",
+      "marketId": "sol-24h-breakout",
+      "marketPda": "7nmrDNz46UWbhqj9EnBos9YUWGGy66cwKPzGP26H67oZ",
+      "signature": "5WCmF7k7qurg69GrpKfsAzafPeTbHDtvNEQLWPM3hgFD3ETizBtpySpvd4ugjv1u1U8jePP2SWpfNuifiucnpedV",
+      "explorerTxUrl": "https://explorer.solana.com/tx/5WCmF7k7qurg69GrpKfsAzafPeTbHDtvNEQLWPM3hgFD3ETizBtpySpvd4ugjv1u1U8jePP2SWpfNuifiucnpedV?cluster=devnet"
+    },
+    {
+      "action": "w2_usdcToYes_30mUSDC",
+      "marketId": "sol-w2-breakout-80",
+      "marketPda": "GvYAwPQb9zLp4Av8rbQQqFjuukPmMJjNMAjEW7PZkCHt",
+      "signature": "3wAuE1b6JNUfRbApnFnQKXzuyhMzwFAnYbUfbSVCpfozeTdoWWU5x1a6ruCcwgWQQRN9v555VaK2DBEkjjBcQdsM",
+      "explorerTxUrl": "https://explorer.solana.com/tx/3wAuE1b6JNUfRbApnFnQKXzuyhMzwFAnYbUfbSVCpfozeTdoWWU5x1a6ruCcwgWQQRN9v555VaK2DBEkjjBcQdsM?cluster=devnet"
+    },
+    {
+      "action": "w2_usdcToNo_35mUSDC",
+      "marketId": "sol-w2-breakout-80",
+      "marketPda": "GvYAwPQb9zLp4Av8rbQQqFjuukPmMJjNMAjEW7PZkCHt",
+      "signature": "7pvRnSCfJ6Hk8nYgF4hkDt6SsfKzE26AhL6Shm5ARonk3Xa6xn6TXgxZjdmnw97xm224ZqybGVdqThAdrSyiQEQ",
+      "explorerTxUrl": "https://explorer.solana.com/tx/7pvRnSCfJ6Hk8nYgF4hkDt6SsfKzE26AhL6Shm5ARonk3Xa6xn6TXgxZjdmnw97xm224ZqybGVdqThAdrSyiQEQ?cluster=devnet"
+    },
+    {
+      "action": "w2_usdcToNo_28mUSDC",
+      "marketId": "sol-w2-funding-flip",
+      "marketPda": "2erP2h3T7nCPS43qnJiS4u1PyFNqENMqkq6TyxNveEnr",
+      "signature": "3XL2ruJ6Rna1Ugfn4W1kqx9ajghZgWn8m5HB5iqx4sB79zPQdgzq964W3qvNx42R5dUpUSVL3R2UK2uYEfgSRAvH",
+      "explorerTxUrl": "https://explorer.solana.com/tx/3XL2ruJ6Rna1Ugfn4W1kqx9ajghZgWn8m5HB5iqx4sB79zPQdgzq964W3qvNx42R5dUpUSVL3R2UK2uYEfgSRAvH?cluster=devnet"
+    },
+    {
+      "action": "w2_usdcToYes_22mUSDC",
+      "marketId": "sol-w2-funding-flip",
+      "marketPda": "2erP2h3T7nCPS43qnJiS4u1PyFNqENMqkq6TyxNveEnr",
+      "signature": "qttLYcYW5DxTqB83PZZutQsQqRNf4DyVLBKESMgVJ9vACmia4SkDjYVqMXT8v55SLQTocxjZWtN7rJ9goaCQiiK",
+      "explorerTxUrl": "https://explorer.solana.com/tx/qttLYcYW5DxTqB83PZZutQsQqRNf4DyVLBKESMgVJ9vACmia4SkDjYVqMXT8v55SLQTocxjZWtN7rJ9goaCQiiK?cluster=devnet"
+    },
+    {
+      "action": "w2_usdcToYes_32mUSDC",
+      "marketId": "btc-w2-breakout-65k",
+      "marketPda": "8nKscvqagJozbJTJ7oTVAeQeB9sLtuJNxHugkNeJmgTP",
+      "signature": "4si34adHmBWBmjkuCC5oLht4ENXTB6XBR4U6fqWfyHLTwVpwBbfqNs21n1HxkC7BnwQajdzFAUgo6W9Gso56qC3x",
+      "explorerTxUrl": "https://explorer.solana.com/tx/4si34adHmBWBmjkuCC5oLht4ENXTB6XBR4U6fqWfyHLTwVpwBbfqNs21n1HxkC7BnwQajdzFAUgo6W9Gso56qC3x?cluster=devnet"
+    },
+    {
+      "action": "w2_usdcToNo_38mUSDC",
+      "marketId": "btc-w2-breakout-65k",
+      "marketPda": "8nKscvqagJozbJTJ7oTVAeQeB9sLtuJNxHugkNeJmgTP",
+      "signature": "4uobaRNQnkxGyUwkStaNdaLxyLTbEakfREgBAV5tEBmq7fQrXcrKii8ipumbb1WAUpyvSuTjYHWqdct8Fo2crEKd",
+      "explorerTxUrl": "https://explorer.solana.com/tx/4uobaRNQnkxGyUwkStaNdaLxyLTbEakfREgBAV5tEBmq7fQrXcrKii8ipumbb1WAUpyvSuTjYHWqdct8Fo2crEKd?cluster=devnet"
+    },
+    {
+      "action": "w2_usdcToYes_30mUSDC",
+      "marketId": "eth-w2-breakout-1850",
+      "marketPda": "9QiytrVK5AWBBPWkRfUwQ9gDxqp5S3gYLuFuBPpzhtnu",
+      "signature": "5NjutTaAA5YpMAyqdfUDAypdVupHgq6T8DbY7ij7Ncw8WwfpcPsj7Myh68wViULzwyDoWtfdGKErMx9WdJPeyJW1",
+      "explorerTxUrl": "https://explorer.solana.com/tx/5NjutTaAA5YpMAyqdfUDAypdVupHgq6T8DbY7ij7Ncw8WwfpcPsj7Myh68wViULzwyDoWtfdGKErMx9WdJPeyJW1?cluster=devnet"
+    },
+    {
+      "action": "w2_usdcToNo_24mUSDC",
+      "marketId": "eth-w2-breakout-1850",
+      "marketPda": "9QiytrVK5AWBBPWkRfUwQ9gDxqp5S3gYLuFuBPpzhtnu",
+      "signature": "5GLJ2HAYjp9U91U6aKfSnzT9vTPcmBxZWMQpyEUyNWcZ3PdBH4yK5ALJM9ucyoHAdAGnRfxhSXXGM25stLY1V9T9",
+      "explorerTxUrl": "https://explorer.solana.com/tx/5GLJ2HAYjp9U91U6aKfSnzT9vTPcmBxZWMQpyEUyNWcZ3PdBH4yK5ALJM9ucyoHAdAGnRfxhSXXGM25stLY1V9T9?cluster=devnet"
+    },
+    {
+      "action": "w2_usdcToNo_25mUSDC",
+      "marketId": "sol-w2-liq-shield-62",
+      "marketPda": "HFrPmVHpNkRQC5rFQq3L6N8V9mkng3XARhJtUENr8jW3",
+      "signature": "4u9yyGNCJWGAQEpFX7ZAg7bvobviDPdPep6CxA4XhZh2fXh8eY2CGKTmoaFeL4aQ39St9igZpGsYCpkELKuCBbsq",
+      "explorerTxUrl": "https://explorer.solana.com/tx/4u9yyGNCJWGAQEpFX7ZAg7bvobviDPdPep6CxA4XhZh2fXh8eY2CGKTmoaFeL4aQ39St9igZpGsYCpkELKuCBbsq?cluster=devnet"
+    },
+    {
+      "action": "w2_usdcToYes_30mUSDC",
+      "marketId": "sol-w2-liq-shield-62",
+      "marketPda": "HFrPmVHpNkRQC5rFQq3L6N8V9mkng3XARhJtUENr8jW3",
+      "signature": "fenMccbvUpb9nkUojZC1Hywg5Y4hcejhPMbFpsLGPXSkPHfaboww3mL684eBzPBBQcSUJHPKTiBJrhB1om6sSBZ",
+      "explorerTxUrl": "https://explorer.solana.com/tx/fenMccbvUpb9nkUojZC1Hywg5Y4hcejhPMbFpsLGPXSkPHfaboww3mL684eBzPBBQcSUJHPKTiBJrhB1om6sSBZ?cluster=devnet"
+    },
+    {
+      "action": "w2_usdcToYes_26mUSDC",
+      "marketId": "btc-w2-oi-vol-regime",
+      "marketPda": "8JzPjgtC7du97hT1SkVzDqLtow5XiQFzMfNH8xnBygxb",
+      "signature": "44yKDsnmXmUm5fbCxx85RPZV2gG7qnum6NTxewFfKnG5qcW2xRLxVfMwn2ng43f1p8JHrJfTsKpujsyJDfrNyGHW",
+      "explorerTxUrl": "https://explorer.solana.com/tx/44yKDsnmXmUm5fbCxx85RPZV2gG7qnum6NTxewFfKnG5qcW2xRLxVfMwn2ng43f1p8JHrJfTsKpujsyJDfrNyGHW?cluster=devnet"
+    },
+    {
+      "action": "w2_usdcToNo_20mUSDC",
+      "marketId": "btc-w2-oi-vol-regime",
+      "marketPda": "8JzPjgtC7du97hT1SkVzDqLtow5XiQFzMfNH8xnBygxb",
+      "signature": "SeS7jaNAr8oaSEzM1AwyuGtzCJ8k7LC9T6CBveVVPFSUSFSoPUFNgnT25LjskwQ8rivu7oWiEbn8fkSE6PEYsyd",
+      "explorerTxUrl": "https://explorer.solana.com/tx/SeS7jaNAr8oaSEzM1AwyuGtzCJ8k7LC9T6CBveVVPFSUSFSoPUFNgnT25LjskwQ8rivu7oWiEbn8fkSE6PEYsyd?cluster=devnet"
+    },
+    {
+      "action": "w2_depositLiquidity_40mUSDC",
+      "marketId": "sol-w2-breakout-80",
+      "marketPda": "GvYAwPQb9zLp4Av8rbQQqFjuukPmMJjNMAjEW7PZkCHt",
+      "signature": "4phiXagXzdBBghVzFkgRwZAPLQRMcuY7oMuYn77JSARrZ7xM5DjunkduMYxUHLAmjtP3uaWfkxSx3XMkDRJ9xnJd",
+      "explorerTxUrl": "https://explorer.solana.com/tx/4phiXagXzdBBghVzFkgRwZAPLQRMcuY7oMuYn77JSARrZ7xM5DjunkduMYxUHLAmjtP3uaWfkxSx3XMkDRJ9xnJd?cluster=devnet"
+    },
+    {
+      "action": "w2_depositLiquidity_40mUSDC",
+      "marketId": "btc-w2-breakout-65k",
+      "marketPda": "8nKscvqagJozbJTJ7oTVAeQeB9sLtuJNxHugkNeJmgTP",
+      "signature": "2TnSuNQACm8ueeUZdgCQ7KVJB3d8EhksAvSasSZ3w7xUGiEsYmmmzHGYJQXWCda3obNXBKxvoe4VC46GsUuEvbki",
+      "explorerTxUrl": "https://explorer.solana.com/tx/2TnSuNQACm8ueeUZdgCQ7KVJB3d8EhksAvSasSZ3w7xUGiEsYmmmzHGYJQXWCda3obNXBKxvoe4VC46GsUuEvbki?cluster=devnet"
+    },
+    {
+      "action": "w2_depositLiquidity_35mUSDC",
+      "marketId": "eth-w2-breakout-1850",
+      "marketPda": "9QiytrVK5AWBBPWkRfUwQ9gDxqp5S3gYLuFuBPpzhtnu",
+      "signature": "4WjGdfQG4npHym5fvSMekJ2j9Sn8ybjr9uQpkLmW8cWveBHx8a6aKLBCfvghXMSc3xoSEyZdRnLbYmk9rpCRe1f1",
+      "explorerTxUrl": "https://explorer.solana.com/tx/4WjGdfQG4npHym5fvSMekJ2j9Sn8ybjr9uQpkLmW8cWveBHx8a6aKLBCfvghXMSc3xoSEyZdRnLbYmk9rpCRe1f1?cluster=devnet"
+    },
+    {
+      "action": "w2_depositLiquidity_35mUSDC",
+      "marketId": "sol-w2-liq-shield-62",
+      "marketPda": "HFrPmVHpNkRQC5rFQq3L6N8V9mkng3XARhJtUENr8jW3",
+      "signature": "2YsSpZasx1Ut6bJkZQw8HQwwp1E7SMkF6tx1syvYPvWPB9W1Qpdq5GezURyd2CMdheE7a8jJDMX42LpBC76hHf7n",
+      "explorerTxUrl": "https://explorer.solana.com/tx/2YsSpZasx1Ut6bJkZQw8HQwwp1E7SMkF6tx1syvYPvWPB9W1Qpdq5GezURyd2CMdheE7a8jJDMX42LpBC76hHf7n?cluster=devnet"
+    },
+    {
+      "action": "w2_curve_yesToNo_10tok",
+      "marketId": "sol-w2-breakout-80",
+      "marketPda": "GvYAwPQb9zLp4Av8rbQQqFjuukPmMJjNMAjEW7PZkCHt",
+      "signature": "dUahfrZtjxGPtbejqXbN1715ea2V69DqrQu6W6P8iSBLs1pKipDBDG8TQzCZBCzuS4qpEYXu3BuhNfV9P4JQJom",
+      "explorerTxUrl": "https://explorer.solana.com/tx/dUahfrZtjxGPtbejqXbN1715ea2V69DqrQu6W6P8iSBLs1pKipDBDG8TQzCZBCzuS4qpEYXu3BuhNfV9P4JQJom?cluster=devnet"
+    },
+    {
+      "action": "w2_curve_noToYes_10tok",
+      "marketId": "sol-w2-funding-flip",
+      "marketPda": "2erP2h3T7nCPS43qnJiS4u1PyFNqENMqkq6TyxNveEnr",
+      "signature": "4JUkBPYKsi7gFoLAXMMyEncFxnWEyhWQHA5FneJnHUh92rghp4wThJMmApg3R7HTu4rg3nHavvndYMMm9ALzwoVM",
+      "explorerTxUrl": "https://explorer.solana.com/tx/4JUkBPYKsi7gFoLAXMMyEncFxnWEyhWQHA5FneJnHUh92rghp4wThJMmApg3R7HTu4rg3nHavvndYMMm9ALzwoVM?cluster=devnet"
+    },
+    {
+      "action": "w2_curve_yesToNo_10tok",
+      "marketId": "btc-w2-breakout-65k",
+      "marketPda": "8nKscvqagJozbJTJ7oTVAeQeB9sLtuJNxHugkNeJmgTP",
+      "signature": "2QtcPb2z76E9UPNXdcuBBxstU4dBCNqPTPEKqPZe2GbNiUJy9mMSxegQtFz9veQmhKBg26jny2AfbScqwwb8U5PK",
+      "explorerTxUrl": "https://explorer.solana.com/tx/2QtcPb2z76E9UPNXdcuBBxstU4dBCNqPTPEKqPZe2GbNiUJy9mMSxegQtFz9veQmhKBg26jny2AfbScqwwb8U5PK?cluster=devnet"
+    },
+    {
+      "action": "w2_curve_noToYes_8tok",
+      "marketId": "eth-w2-breakout-1850",
+      "marketPda": "9QiytrVK5AWBBPWkRfUwQ9gDxqp5S3gYLuFuBPpzhtnu",
+      "signature": "R1PryTz3foGezTLqt3jp7j6fEUkNTUeKWt8BgkJScqicMCeEZYmpkSPqh1AbXb3d9tyKaLxcTcQdXkLzvE7rgWF",
+      "explorerTxUrl": "https://explorer.solana.com/tx/R1PryTz3foGezTLqt3jp7j6fEUkNTUeKWt8BgkJScqicMCeEZYmpkSPqh1AbXb3d9tyKaLxcTcQdXkLzvE7rgWF?cluster=devnet"
+    },
+    {
+      "action": "w2_redeemPair_15mUSDC",
+      "marketId": "sol-w2-breakout-80",
+      "marketPda": "GvYAwPQb9zLp4Av8rbQQqFjuukPmMJjNMAjEW7PZkCHt",
+      "signature": "2JPUFouEjEgA5mzcgmafueS8dNSy57VUGj149nJFFPXQ1ptLEFfrrzFPhecNdqZHszmjUkexBZSSi5jTokKy58gR",
+      "explorerTxUrl": "https://explorer.solana.com/tx/2JPUFouEjEgA5mzcgmafueS8dNSy57VUGj149nJFFPXQ1ptLEFfrrzFPhecNdqZHszmjUkexBZSSi5jTokKy58gR?cluster=devnet"
+    },
+    {
+      "action": "w2_redeemPair_12mUSDC",
+      "marketId": "sol-w2-funding-flip",
+      "marketPda": "2erP2h3T7nCPS43qnJiS4u1PyFNqENMqkq6TyxNveEnr",
+      "signature": "2WpLZxKYVVZonXsoCevUjRFwfqnfEoNf4sZebyuHDxENhdN11fDvhFhhoiHPcSuyUVirw2JWjfNCdAyVdNPqA5Ti",
+      "explorerTxUrl": "https://explorer.solana.com/tx/2WpLZxKYVVZonXsoCevUjRFwfqnfEoNf4sZebyuHDxENhdN11fDvhFhhoiHPcSuyUVirw2JWjfNCdAyVdNPqA5Ti?cluster=devnet"
+    },
+    {
+      "action": "w2_redeemPair_15mUSDC",
+      "marketId": "btc-w2-breakout-65k",
+      "marketPda": "8nKscvqagJozbJTJ7oTVAeQeB9sLtuJNxHugkNeJmgTP",
+      "signature": "kjKgXG2AnHyYsVG1egdCCyyyQZ4Eng6n4N9AGze6FcySiuaNiE8abkjpU6WMBgPeT68M8JvksWfMPchDTrCc3oD",
+      "explorerTxUrl": "https://explorer.solana.com/tx/kjKgXG2AnHyYsVG1egdCCyyyQZ4Eng6n4N9AGze6FcySiuaNiE8abkjpU6WMBgPeT68M8JvksWfMPchDTrCc3oD?cluster=devnet"
+    },
+    {
+      "action": "w2_redeemPair_12mUSDC",
+      "marketId": "sol-w2-liq-shield-62",
+      "marketPda": "HFrPmVHpNkRQC5rFQq3L6N8V9mkng3XARhJtUENr8jW3",
+      "signature": "3TipeHDj47yLNBHhLxjCGj55LsPrEbJDmSb9jYry5a4DLzENivXHdwRC5KFK9Pv8PWYtYi6VxFSyX5DRpc3aHtu8",
+      "explorerTxUrl": "https://explorer.solana.com/tx/3TipeHDj47yLNBHhLxjCGj55LsPrEbJDmSb9jYry5a4DLzENivXHdwRC5KFK9Pv8PWYtYi6VxFSyX5DRpc3aHtu8?cluster=devnet"
+    },
+    {
+      "action": "w2_close_noToUsdc_15tok",
+      "marketId": "sol-w2-breakout-80",
+      "marketPda": "GvYAwPQb9zLp4Av8rbQQqFjuukPmMJjNMAjEW7PZkCHt",
+      "signature": "3R9zJPG1UeU99RKS3B1jatQHWdthu3vNXkWvmwnr1h2Bd8t2cEfPiw2zq1Vdgi3tJ1Fy1KvUMSKH53LHQYc1HMjN",
+      "explorerTxUrl": "https://explorer.solana.com/tx/3R9zJPG1UeU99RKS3B1jatQHWdthu3vNXkWvmwnr1h2Bd8t2cEfPiw2zq1Vdgi3tJ1Fy1KvUMSKH53LHQYc1HMjN?cluster=devnet"
+    },
+    {
+      "action": "w2_close_noToUsdc_15tok",
+      "marketId": "btc-w2-breakout-65k",
+      "marketPda": "8nKscvqagJozbJTJ7oTVAeQeB9sLtuJNxHugkNeJmgTP",
+      "signature": "3WFntjCC4ob5qkRVC2Ra9uUSg9ZLShK2v6yddK2bt4M6DXHwA91aBSu7nxH8MTJzgoJhuLj8AJStpDHF6qt3bcwC",
+      "explorerTxUrl": "https://explorer.solana.com/tx/3WFntjCC4ob5qkRVC2Ra9uUSg9ZLShK2v6yddK2bt4M6DXHwA91aBSu7nxH8MTJzgoJhuLj8AJStpDHF6qt3bcwC?cluster=devnet"
+    },
+    {
+      "action": "w2_close_yesToUsdc_15tok",
+      "marketId": "eth-w2-breakout-1850",
+      "marketPda": "9QiytrVK5AWBBPWkRfUwQ9gDxqp5S3gYLuFuBPpzhtnu",
+      "signature": "3Rp64228NSAdDUX5RvB8v58mwFp48b6gK37otB1RHXtDzFTUg1RvVXynFmiwQvYFjxr4y3TqyXfQBwyx5YTXTfyQ",
+      "explorerTxUrl": "https://explorer.solana.com/tx/3Rp64228NSAdDUX5RvB8v58mwFp48b6gK37otB1RHXtDzFTUg1RvVXynFmiwQvYFjxr4y3TqyXfQBwyx5YTXTfyQ?cluster=devnet"
+    },
+    {
+      "action": "w2_close_yesToUsdc_12tok",
+      "marketId": "btc-w2-oi-vol-regime",
+      "marketPda": "8JzPjgtC7du97hT1SkVzDqLtow5XiQFzMfNH8xnBygxb",
+      "signature": "38xXbYavonZHKQb5qi6WTt259p9o6XeMGwJT2bqYr4jk8jUznPjDq7fCTUPcukJf2i5ATZZfYG7wmeUcbxAMyFCw",
+      "explorerTxUrl": "https://explorer.solana.com/tx/38xXbYavonZHKQb5qi6WTt259p9o6XeMGwJT2bqYr4jk8jUznPjDq7fCTUPcukJf2i5ATZZfYG7wmeUcbxAMyFCw?cluster=devnet"
+    },
+    {
+      "action": "w2_withdrawLiquidity_15pct",
+      "marketId": "sol-w2-breakout-80",
+      "marketPda": "GvYAwPQb9zLp4Av8rbQQqFjuukPmMJjNMAjEW7PZkCHt",
+      "signature": "Rw6YAQf892R171yBYyBdD9pu2Wt14faTeCMUaESEYtcCedxc7JF1EbPRASRN4zdjoUnze7VftdggUJmHDG5Vv3R",
+      "explorerTxUrl": "https://explorer.solana.com/tx/Rw6YAQf892R171yBYyBdD9pu2Wt14faTeCMUaESEYtcCedxc7JF1EbPRASRN4zdjoUnze7VftdggUJmHDG5Vv3R?cluster=devnet"
+    },
+    {
+      "action": "w2_withdrawLiquidity_15pct",
+      "marketId": "sol-w2-liq-shield-62",
+      "marketPda": "HFrPmVHpNkRQC5rFQq3L6N8V9mkng3XARhJtUENr8jW3",
+      "signature": "4bBeKaubcKdMAjLa4SY6NHZtibGDL86BB1H7wveTXsSdZPHjBTXq9ekUH9kYYjnV9kkveLiBJLwsYZGxvCqhSRmB",
+      "explorerTxUrl": "https://explorer.solana.com/tx/4bBeKaubcKdMAjLa4SY6NHZtibGDL86BB1H7wveTXsSdZPHjBTXq9ekUH9kYYjnV9kkveLiBJLwsYZGxvCqhSRmB?cluster=devnet"
+    },
+    {
+      "action": "w2_accrue_dynamicDc",
+      "marketId": "btc-72h-digital",
+      "marketPda": "4mFJ7LTKeedQL29NWM5yEnaFbMdYaZnNdvkm1BvdNT9Q",
+      "signature": "2Rn1H3z43XfT1nCkLVJzRDuN4DjcHmUq4Qe14kLa5EzFs3ZJRCoSVFZJND5NueH4ZmnMGpTLLU1iUxsqJDWu1dEc",
+      "explorerTxUrl": "https://explorer.solana.com/tx/2Rn1H3z43XfT1nCkLVJzRDuN4DjcHmUq4Qe14kLa5EzFs3ZJRCoSVFZJND5NueH4ZmnMGpTLLU1iUxsqJDWu1dEc?cluster=devnet"
+    },
+    {
+      "action": "w2_accrue_dynamicDc",
+      "marketId": "sol-liq-shield-vault",
+      "marketPda": "2zeVJPBKvHWKM588KzzNvAoWwPxSdmjDii99UKCuGa4W",
+      "signature": "5ADXMZn1HaKFehr4s735G2djR6gcL6VZxwTQk5ydK316dxEu5bH1Vh6w73mt1okmVrbyycDbThEz1ZVahcq2wTvT",
+      "explorerTxUrl": "https://explorer.solana.com/tx/5ADXMZn1HaKFehr4s735G2djR6gcL6VZxwTQk5ydK316dxEu5bH1Vh6w73mt1okmVrbyycDbThEz1ZVahcq2wTvT?cluster=devnet"
+    },
+    {
+      "action": "arb_usdcToNo_18mUSDC",
+      "marketId": "btc-72h-digital",
+      "marketPda": "4mFJ7LTKeedQL29NWM5yEnaFbMdYaZnNdvkm1BvdNT9Q",
+      "signature": "43CmHX6x1eRvCx5sbdSVLRedke9zsBCkNxi8DthpuYHnvKRknb9o6kvfQwLSQ9PrN1yffUgoir71jg5ANeSkDoaZ",
+      "explorerTxUrl": "https://explorer.solana.com/tx/43CmHX6x1eRvCx5sbdSVLRedke9zsBCkNxi8DthpuYHnvKRknb9o6kvfQwLSQ9PrN1yffUgoir71jg5ANeSkDoaZ?cluster=devnet"
+    },
+    {
+      "action": "arb_usdcToNo_18mUSDC",
+      "marketId": "sol-w2-breakout-80",
+      "marketPda": "GvYAwPQb9zLp4Av8rbQQqFjuukPmMJjNMAjEW7PZkCHt",
+      "signature": "2WgWWQYyyKLgeakRxAowtHx4Mgf4F2Zfs24AoaGuUaDcMLoRsVn1P2eFunzG4NQVzTz6wTEHMz5X2p23Y2gKWqVg",
+      "explorerTxUrl": "https://explorer.solana.com/tx/2WgWWQYyyKLgeakRxAowtHx4Mgf4F2Zfs24AoaGuUaDcMLoRsVn1P2eFunzG4NQVzTz6wTEHMz5X2p23Y2gKWqVg?cluster=devnet"
+    },
+    {
+      "action": "arb_usdcToYes_12mUSDC",
+      "marketId": "btc-w2-oi-vol-regime",
+      "marketPda": "8JzPjgtC7du97hT1SkVzDqLtow5XiQFzMfNH8xnBygxb",
+      "signature": "XEsndLe4hv1vfqsgcxDUU9dwmzKGeA5xq9JReS5bubQV7hg1UkVjFR1KrGA6dzmwe35TkTNQb31pLAno1rYmWRE",
+      "explorerTxUrl": "https://explorer.solana.com/tx/XEsndLe4hv1vfqsgcxDUU9dwmzKGeA5xq9JReS5bubQV7hg1UkVjFR1KrGA6dzmwe35TkTNQb31pLAno1rYmWRE?cluster=devnet"
+    },
+    {
+      "action": "arb_usdcToYes_18mUSDC",
+      "marketId": "sol-liq-shield-vault",
+      "marketPda": "2zeVJPBKvHWKM588KzzNvAoWwPxSdmjDii99UKCuGa4W",
+      "signature": "b9oGruz56nkKXebQG132ixENdXi8BgqZup8YzMS4yfrJo7BgykBfKgLvoP7i24UTdC1uQ6SrySR92XQtSQ3FQsB",
+      "explorerTxUrl": "https://explorer.solana.com/tx/b9oGruz56nkKXebQG132ixENdXi8BgqZup8YzMS4yfrJo7BgykBfKgLvoP7i24UTdC1uQ6SrySR92XQtSQ3FQsB?cluster=devnet"
     }
   ],
   "settlementTransactions": [
@@ -165,6 +552,33 @@
       "marketPda": "62ciLPo54UrnkjbSE5AmqiPZN5fbpaaQAw6Yt8eJZQF5",
       "signature": "4YbL4QLQxGiFsombs7uLSd2iSFXHotezu2n52viU3fCx8ukyutrJDzaLzVh1qrhuCpttrGrU79aXxGnKU2ZrK6tc",
       "explorerTxUrl": "https://explorer.solana.com/tx/4YbL4QLQxGiFsombs7uLSd2iSFXHotezu2n52viU3fCx8ukyutrJDzaLzVh1qrhuCpttrGrU79aXxGnKU2ZrK6tc?cluster=devnet"
+    },
+    {
+      "executedAtUtc": "2026-12-03T04:01:39.999Z",
+      "action": "resolveMarket_no_pythMemoV2",
+      "marketId": "sol-24h-breakout",
+      "marketPda": "7nmrDNz46UWbhqj9EnBos9YUWGGy66cwKPzGP26H67oZ",
+      "signature": "2JQhtjruZ9aKyAh9f5QVb9svcuLKEvdYfywpTqwSCashxZFeuZQv5UsLoS6LX9efXTJd2L5MSfM8jB4tsjrF86FE",
+      "explorerTxUrl": "https://explorer.solana.com/tx/2JQhtjruZ9aKyAh9f5QVb9svcuLKEvdYfywpTqwSCashxZFeuZQv5UsLoS6LX9efXTJd2L5MSfM8jB4tsjrF86FE?cluster=devnet",
+      "memoReceipt": "PERPPULSE_RESOLVE:v1|mkt=sol-24h-breakout|out=NO|px=71.2091|K=75.5000|sha=15ec665fd4f9ae9b",
+      "attestationSha256Hex": "15ec665fd4f9ae9bc73d6e78a14fac19ea6b0d473461cd0682895b638e426356"
+    },
+    {
+      "executedAtUtc": "2026-12-03T04:01:42.012Z",
+      "action": "claimLpResiduals",
+      "marketId": "sol-24h-breakout",
+      "marketPda": "7nmrDNz46UWbhqj9EnBos9YUWGGy66cwKPzGP26H67oZ",
+      "signature": "4ubZeBuXAbSuaNt1j97DtD7oXgX9TCE5WraR6gWagrdmTHmMU7LQbPWapcQx15zxPWy86BNgcJ5uLpE3zLL4QZov",
+      "explorerTxUrl": "https://explorer.solana.com/tx/4ubZeBuXAbSuaNt1j97DtD7oXgX9TCE5WraR6gWagrdmTHmMU7LQbPWapcQx15zxPWy86BNgcJ5uLpE3zLL4QZov?cluster=devnet"
+    },
+    {
+      "executedAtUtc": "2026-12-03T04:01:44.985Z",
+      "action": "claimWinnings",
+      "marketId": "sol-24h-breakout",
+      "marketPda": "7nmrDNz46UWbhqj9EnBos9YUWGGy66cwKPzGP26H67oZ",
+      "signature": "5WCmF7k7qurg69GrpKfsAzafPeTbHDtvNEQLWPM3hgFD3ETizBtpySpvd4ugjv1u1U8jePP2SWpfNuifiucnpedV",
+      "explorerTxUrl": "https://explorer.solana.com/tx/5WCmF7k7qurg69GrpKfsAzafPeTbHDtvNEQLWPM3hgFD3ETizBtpySpvd4ugjv1u1U8jePP2SWpfNuifiucnpedV?cluster=devnet"
     }
-  ]
+  ],
+  "wave2LaunchedAtUtc": "2026-12-03T04:03:18.286Z"
 }

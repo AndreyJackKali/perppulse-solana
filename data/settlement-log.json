@@ -80,6 +80,118 @@
         "mUsdcMicro": 291489998
       },
       "mUsdcDelta": 154.3
+    },
+    {
+      "mode": "LIVE_DEVNET",
+      "marketId": "sol-24h-breakout",
+      "marketPda": "7nmrDNz46UWbhqj9EnBos9YUWGGy66cwKPzGP26H67oZ",
+      "authority": "4VQCi9MJYgCpKM94AG83G2aVmh59dTG1gJ5BgrnwTdpV",
+      "signer": "4VQCi9MJYgCpKM94AG83G2aVmh59dTG1gJ5BgrnwTdpV",
+      "resolvedBefore": false,
+      "endTs": 1796218229,
+      "endIso": "2026-12-02T13:30:29.000Z",
+      "nowIso": "2026-12-03T04:01:36.000Z",
+      "secsUntilExpiry": -52267,
+      "expired": true,
+      "lpSharesBefore": "51279781173196027118143",
+      "balancesBefore": {
+        "yesMicro": 57957326,
+        "noMicro": 75516144,
+        "mUsdcMicro": 261887998
+      },
+      "oracle": {
+        "kind": "pyth_v2_plus_expiry_candles",
+        "pythPrice": {
+          "symbol": "SOL_USD",
+          "account": "7UVimffxr9ow1uXYxsr4LHAcV58mLzhmwaeKvJ1pjLiE",
+          "feedIdHex": "0xef0d8b6fda2ceba41da15d4095d1da392a0d2f8ed0c6c7bc0f4cfac8c280b56d",
+          "price": 71.209096,
+          "confidence": 0.023569,
+          "confidenceBps": 3.31,
+          "exponent": -8,
+          "publishTime": 1796270484,
+          "publishIso": "2026-12-03T04:01:24.000Z",
+          "verificationLevel": "Full",
+          "rpcSource": "solana-devnet",
+          "ageSecs": 13
+        },
+        "expiryCandles": [
+          {
+            "venue": "Hyperliquid",
+            "windowStartIso": "2026-12-02T13:30:00.000Z",
+            "open": 72.384,
+            "close": 72.429,
+            "high": 72.469,
+            "low": 72.318
+          },
+          {
+            "venue": "OKX",
+            "windowStartIso": "2026-12-02T13:35:00.000Z",
+            "open": 72.39,
+            "high": 72.44,
+            "low": 72.32,
+            "close": 72.35
+          }
+        ],
+        "expiryRefPrice": 72.3895,
+        "pythAgreesWithExpiry": true,
+        "winningSide": "no",
+        "attestation": {
+          "schema": "perppulse.pyth-resolution-proof.v1",
+          "marketId": "sol-24h-breakout",
+          "marketPda": "7nmrDNz46UWbhqj9EnBos9YUWGGy66cwKPzGP26H67oZ",
+          "pythAccount": "7UVimffxr9ow1uXYxsr4LHAcV58mLzhmwaeKvJ1pjLiE",
+          "pythFeedIdHex": "0xef0d8b6fda2ceba41da15d4095d1da392a0d2f8ed0c6c7bc0f4cfac8c280b56d",
+          "symbol": "SOL_USD",
+          "strikePrice": 75.5,
+          "observedPrice": 71.209096,
+          "confidence": 0.023569,
+          "confidenceBps": 3.31,
+          "publishTime": 1796270484,
+          "publishIso": "2026-12-03T04:01:24.000Z",
+          "verificationLevel": "Full",
+          "rpcSource": "solana-devnet",
+          "outcome": "NO",
+          "attestationSha256Hex": "15ec665fd4f9ae9bc73d6e78a14fac19ea6b0d473461cd0682895b638e426356",
+          "memoReceipt": "PERPPULSE_RESOLVE:v1|mkt=sol-24h-breakout|out=NO|px=71.2091|K=75.5000|sha=15ec665fd4f9ae9b"
+        }
+      },
+      "executedTxs": [
+        {
+          "executedAtUtc": "2026-12-03T04:01:39.999Z",
+          "action": "resolveMarket_no_pythMemoV2",
+          "marketId": "sol-24h-breakout",
+          "marketPda": "7nmrDNz46UWbhqj9EnBos9YUWGGy66cwKPzGP26H67oZ",
+          "signature": "2JQhtjruZ9aKyAh9f5QVb9svcuLKEvdYfywpTqwSCashxZFeuZQv5UsLoS6LX9efXTJd2L5MSfM8jB4tsjrF86FE",
+          "explorerTxUrl": "https://explorer.solana.com/tx/2JQhtjruZ9aKyAh9f5QVb9svcuLKEvdYfywpTqwSCashxZFeuZQv5UsLoS6LX9efXTJd2L5MSfM8jB4tsjrF86FE?cluster=devnet",
+          "memoReceipt": "PERPPULSE_RESOLVE:v1|mkt=sol-24h-breakout|out=NO|px=71.2091|K=75.5000|sha=15ec665fd4f9ae9b",
+          "attestationSha256Hex": "15ec665fd4f9ae9bc73d6e78a14fac19ea6b0d473461cd0682895b638e426356"
+        },
+        {
+          "executedAtUtc": "2026-12-03T04:01:42.012Z",
+          "action": "claimLpResiduals",
+          "marketId": "sol-24h-breakout",
+          "marketPda": "7nmrDNz46UWbhqj9EnBos9YUWGGy66cwKPzGP26H67oZ",
+          "signature": "4ubZeBuXAbSuaNt1j97DtD7oXgX9TCE5WraR6gWagrdmTHmMU7LQbPWapcQx15zxPWy86BNgcJ5uLpE3zLL4QZov",
+          "explorerTxUrl": "https://explorer.solana.com/tx/4ubZeBuXAbSuaNt1j97DtD7oXgX9TCE5WraR6gWagrdmTHmMU7LQbPWapcQx15zxPWy86BNgcJ5uLpE3zLL4QZov?cluster=devnet"
+        },
+        {
+          "executedAtUtc": "2026-12-03T04:01:44.985Z",
+          "action": "claimWinnings",
+          "marketId": "sol-24h-breakout",
+          "marketPda": "7nmrDNz46UWbhqj9EnBos9YUWGGy66cwKPzGP26H67oZ",
+          "signature": "5WCmF7k7qurg69GrpKfsAzafPeTbHDtvNEQLWPM3hgFD3ETizBtpySpvd4ugjv1u1U8jePP2SWpfNuifiucnpedV",
+          "explorerTxUrl": "https://explorer.solana.com/tx/5WCmF7k7qurg69GrpKfsAzafPeTbHDtvNEQLWPM3hgFD3ETizBtpySpvd4ugjv1u1U8jePP2SWpfNuifiucnpedV?cluster=devnet"
+        }
+      ],
+      "resolvedAfter": true,
+      "winningSideAfter": 2,
+      "balancesAfter": {
+        "yesMicro": 0,
+        "noMicro": 0,
+        "mUsdcMicro": 505487995
+      },
+      "mUsdcDelta": 243.6
     }
   ]
 }
