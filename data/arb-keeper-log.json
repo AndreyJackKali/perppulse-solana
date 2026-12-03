@@ -148,6 +148,46 @@
           "explorerTxUrl": "https://explorer.solana.com/tx/b9oGruz56nkKXebQG132ixENdXi8BgqZup8YzMS4yfrJo7BgykBfKgLvoP7i24UTdC1uQ6SrySR92XQtSQ3FQsB?cluster=devnet"
         }
       ]
+    },
+    {
+      "runAtUtc": "2026-12-03T05:21:25.960Z",
+      "wallet": "4VQCi9MJYgCpKM94AG83G2aVmh59dTG1gJ5BgrnwTdpV",
+      "tradesExecuted": 3,
+      "executed": [
+        {
+          "executedAtUtc": "2026-12-03T05:21:20.249Z",
+          "action": "arb_usdcToNo_10mUSDC",
+          "marketId": "btc-72h-digital",
+          "marketPda": "4mFJ7LTKeedQL29NWM5yEnaFbMdYaZnNdvkm1BvdNT9Q",
+          "poolYesBefore": 0.344,
+          "fairYes": 0.0204,
+          "edgeBps": -3236,
+          "signature": "ccowZ4jABBr3jFiTDVNxpQcWYuoY8YzNTzAG36Y7KKUisHLZGpziYbQ6avhCsMSKGRNMgCSQ6mj2JTXQuMbQdQ5",
+          "explorerTxUrl": "https://explorer.solana.com/tx/ccowZ4jABBr3jFiTDVNxpQcWYuoY8YzNTzAG36Y7KKUisHLZGpziYbQ6avhCsMSKGRNMgCSQ6mj2JTXQuMbQdQ5?cluster=devnet"
+        },
+        {
+          "executedAtUtc": "2026-12-03T05:21:23.368Z",
+          "action": "arb_usdcToNo_10mUSDC",
+          "marketId": "btc-w2-breakout-65k",
+          "marketPda": "8nKscvqagJozbJTJ7oTVAeQeB9sLtuJNxHugkNeJmgTP",
+          "poolYesBefore": 0.3056,
+          "fairYes": 0.1462,
+          "edgeBps": -1594,
+          "signature": "3p4bbgzA11M86s2cojadnvtieVDNaeccFecwydrZLmpZNKgEM25Jmtj91WrQcCpmYC9eS7pv6XixgZeP9MK3qtgk",
+          "explorerTxUrl": "https://explorer.solana.com/tx/3p4bbgzA11M86s2cojadnvtieVDNaeccFecwydrZLmpZNKgEM25Jmtj91WrQcCpmYC9eS7pv6XixgZeP9MK3qtgk?cluster=devnet"
+        },
+        {
+          "executedAtUtc": "2026-12-03T05:21:25.960Z",
+          "action": "arb_usdcToNo_10mUSDC",
+          "marketId": "eth-w2-breakout-1850",
+          "marketPda": "9QiytrVK5AWBBPWkRfUwQ9gDxqp5S3gYLuFuBPpzhtnu",
+          "poolYesBefore": 0.3331,
+          "fairYes": 0.1804,
+          "edgeBps": -1527,
+          "signature": "5cDDJE1BtsU2zAqRXYTBS5BgmNjnQvPCztYFhs6FLPSA9iMQHnPx6ivqXHzWGsKYx9JG6sfEv3EfCoA1jZMDyp7C",
+          "explorerTxUrl": "https://explorer.solana.com/tx/5cDDJE1BtsU2zAqRXYTBS5BgmNjnQvPCztYFhs6FLPSA9iMQHnPx6ivqXHzWGsKYx9JG6sfEv3EfCoA1jZMDyp7C?cluster=devnet"
+        }
+      ]
     }
   ]
 }

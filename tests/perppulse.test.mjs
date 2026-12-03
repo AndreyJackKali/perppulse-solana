@@ -446,7 +446,7 @@ test("18. Local UI & 12-Asset Live Snapshot HTTP smoke test (ephemeral localhost
     const uniqueAssets = new Set(snap.perpFeeds.map((f) => f.symbol));
     assert.ok(uniqueAssets.size >= 12, `Expected >=12 live perp assets in snapshot, got ${uniqueAssets.size}`);
     assert.equal(snap.devnetHealth.programId, PM_AMM_PROGRAM_ID);
-    assert.equal(snap.markets.length, 4);
+    assert.ok(snap.markets.length >= 10, `Expected >=10 deployed Devnet markets in snapshot, got ${snap.markets.length}`);
   } finally {
     await new Promise((r) => server.close(r));
   }
@@ -690,4 +690,31 @@ test("28. Full end-to-end settlement audit log includes Pyth PriceUpdateV2 + SPL
   assert.ok(pythSettle.oracle.attestation.memoReceipt.startsWith("PERPPULSE_RESOLVE:v1|mkt=sol-24h-breakout|out=NO|"));
   assert.equal(pythSettle.oracle.pythPrice.verificationLevel, "Full");
   assert.ok(pythSettle.mUsdcDelta > 200, "Expected >200 mUSDC redeemed from Market #1 settlement");
+});
+
+test("29. Live snapshot markets expose all 6 Wave-2 Devnet markets first with on-chain reserves & settled proofs", () => {
+  const snap = JSON.parse(readFileSync(resolve(PROJECT_ROOT, "data/live-snapshot.json"), "utf8"));
+  assert.ok(snap.markets.length >= 10, `Expected >=10 markets, got ${snap.markets.length}`);
+  const firstSix = snap.markets.slice(0, 6);
+  for (const m of firstSix) {
+    assert.equal(m.wave, 2, `Expected Wave-2 market in top 6, got ${m.id}`);
+    assert.equal(m.status, "LIVE_WAVE2");
+    assert.ok(m.marketPda && m.marketPda.length >= 32, `Missing marketPda on ${m.id}`);
+    assert.ok(m.poolProbYes > 0 && m.poolProbYes < 1, `Expected live on-chain poolProbYes in (0,1) for ${m.id}`);
+    assert.equal(m.onChainSynced, true, `Expected on-chain sync for ${m.id}`);
+  }
+  const settled = snap.markets.filter((m) => m.status === "SETTLED");
+  assert.ok(settled.length >= 2, `Expected >=2 settled markets in snapshot, got ${settled.length}`);
+  assert.ok(settled.some((m) => m.id === "sol-24h-breakout" && m.settlement?.memoReceipt?.startsWith("PERPPULSE_RESOLVE:v1|")));
+});
+
+test("30. UI exposes Wave-2 market filter tabs, judge video quick-links & verified Pyth settlement receipt", () => {
+  for (const rel of ["index.html", "ui/index.html"]) {
+    const html = readFileSync(resolve(PROJECT_ROOT, rel), "utf8");
+    assert.ok(html.includes("Wave-2 Live"), `${rel} missing Wave-2 Live badge/tab`);
+    assert.ok(html.includes("market-filter-tabs"), `${rel} missing market filter tabs`);
+    assert.ok(html.includes("demo.mp4"), `${rel} missing pitch video quick link`);
+    assert.ok(html.includes("tech-walkthrough.mp4"), `${rel} missing technical walkthrough quick link`);
+    assert.ok(html.includes("pyth-settled-receipt"), `${rel} missing verified Pyth settlement receipt panel`);
+  }
 });

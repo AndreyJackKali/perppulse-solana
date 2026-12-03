@@ -159,11 +159,14 @@
         <div class="brand">
           <div class="logo">PP</div>
           <div>
-            <h1>PerpPulse Terminal <span class="pill sol" style="vertical-align: middle; margin-left: 6px;">v0.3 Launch-Ready</span></h1>
+            <h1>PerpPulse Terminal <span class="pill sol" style="vertical-align: middle; margin-left: 6px;">v0.3 Launch-Ready</span> <span class="pill live" style="vertical-align: middle; margin-left: 4px;">Wave-2 Live</span></h1>
             <div class="sub">Liquidation-Free Perp Options &amp; Funding-Flip Prediction Markets on Solana · Paradigm Dynamic pm-AMM</div>
           </div>
         </div>
         <div class="badges">
+          <a class="pill sol" style="text-decoration:none;" href="./demo.mp4" target="_blank" rel="noopener noreferrer">▶ Pitch Video (1:47)</a>
+          <a class="pill sol" style="text-decoration:none;" href="./tech-walkthrough.mp4" target="_blank" rel="noopener noreferrer">▶ Tech Walkthrough (2:03)</a>
+          <a class="pill" style="text-decoration:none;" href="https://github.com/AndreyJackKali/perppulse-solana" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
           <span class="pill pre" id="badge-status">PRE-LAUNCH LOCAL (GATE: 2026-12-01 13:30Z)</span>
           <span class="pill live" id="badge-program">pm-AMM Devnet: GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y</span>
         </div>
@@ -330,7 +333,14 @@
       <!-- FLAGSHIP MARKETS + DEVNET ORDER TICKET -->
       <section class="grid-2">
         <div class="card">
-          <h2>4. Flagship Perp-Linked pm-AMM Markets (Live Fair-Value vs Pool Odds)</h2>
+          <h2>
+            <span>4. Live Devnet Perp-Linked pm-AMM Markets</span>
+            <span class="badges" id="market-filter-tabs">
+              <button class="btn-sm active" data-mfilter="WAVE2">Wave-2 Live (6)</button>
+              <button class="btn-sm" data-mfilter="ALL">All Deployed (10)</button>
+              <button class="btn-sm" data-mfilter="SETTLED">Settled Proofs (2)</button>
+            </span>
+          </h2>
           <div class="market-list" id="markets"></div>
         </div>
 
@@ -383,6 +393,7 @@
           </div>
           <div class="stat-row" id="pyth-proof-stats"></div>
           <pre class="code-box" id="pyth-proof-json">Evaluating on-chain Pyth PriceUpdateV2 settlement proof…</pre>
+          <div class="mkt" id="pyth-settled-receipt" style="margin-top:10px; display:none; border-color:rgba(20,241,149,0.45);"></div>
         </div>
 
         <div class="card" id="dc-schedule-card">
@@ -970,10 +981,11 @@
       // Widget 5: Devnet Order Ticket & Ed25519 Signature Verification
       // =========================================================================
       function renderOrderTicket() {
-        const markets = SNAP?.markets || [];
+        const liveMarkets = (SNAP?.markets || []).filter((m) => m.status !== "SETTLED");
+        const markets = liveMarkets.length ? liveMarkets : (SNAP?.markets || []);
         const selIdx = Number(document.getElementById("ord-market").value) || 0;
         const m = markets[selIdx] || {
-          id: "sol-24h-breakout", name: "SOL > $71.50 in 24h", poolProbYes: 0.38, lEff: 345
+          id: "sol-w2-breakout-80", name: "SOL > $80.00 by Dec 14 (Wave-2 Pyth Digital Call)", poolProbYes: 0.26, lEff: 194
         };
         const dir = document.getElementById("ord-dir").value;
         const amt = Math.max(1, Number(document.getElementById("ord-amt").value) || 50);
@@ -1059,7 +1071,11 @@
           publishTime: Math.floor(Date.now() / 1000),
           verificationLevel: "Full",
         };
-        const m0 = (SNAP?.markets || [])[0] || { id: "sol-24h-breakout", strikeOrThreshold: 71.5 };
+        const m0 =
+          (SNAP?.markets || []).find((m) => m.id === "sol-w2-breakout-80") ||
+          (SNAP?.markets || []).find((m) => m.asset === "SOL" && m.unit === "USD" && m.status !== "SETTLED") ||
+          (SNAP?.markets || [])[0] ||
+          { id: "sol-w2-breakout-80", strikeOrThreshold: 80.0 };
         const confBps = (pythSol.confidence / Math.max(0.01, pythSol.price)) * 10000;
         const outcome = pythSol.price >= m0.strikeOrThreshold ? "YES" : "NO";
         let digestHex = "offline-sha256-ready";
@@ -1076,22 +1092,43 @@
           <div class="m-box"><span>Observed Pyth</span><strong class="cyan">$${pythSol.price.toFixed(4)}</strong></div>
           <div class="m-box"><span>Market Strike K</span><strong>$${Number(m0.strikeOrThreshold).toFixed(2)}</strong></div>
           <div class="m-box"><span>Confidence Band</span><strong class="pos">±${confBps.toFixed(2)} bps</strong></div>
-          <div class="m-box"><span>Resolved Side</span><strong class="${outcome === "YES" ? "pos" : "warn"}">${outcome}</strong></div>
+          <div class="m-box"><span>Projected Side</span><strong class="${outcome === "YES" ? "pos" : "warn"}">${outcome}</strong></div>
         `;
 
         document.getElementById("pyth-proof-json").textContent = JSON.stringify({
           schema: "perppulse.pyth-resolution-proof.v1",
           marketId: m0.id,
+          marketPda: m0.marketPda || null,
+          targetExpiryUtc: m0.targetExpiryUtc || null,
           pythAccount: pythSol.account,
           pythFeedIdHex: pythSol.feedIdHex,
           verificationLevel: pythSol.verificationLevel,
           observedPrice: pythSol.price,
           strikePrice: m0.strikeOrThreshold,
           confidenceBps: Number(confBps.toFixed(2)),
-          outcome,
+          projectedOutcome: outcome,
           attestationSha256: digestHex.slice(0, 32) + "…",
           splMemoReceipt: `PERPPULSE_RESOLVE:v1|mkt=${m0.id}|out=${outcome}|px=${pythSol.price.toFixed(2)}|sha=${digestHex.slice(0, 12)}`
         }, null, 2);
+
+        const settledPyth = (SNAP?.markets || []).find((m) => m.id === "sol-24h-breakout" && m.settlement);
+        const receiptBox = document.getElementById("pyth-settled-receipt");
+        if (settledPyth && receiptBox) {
+          receiptBox.style.display = "block";
+          const st = settledPyth.settlement;
+          receiptBox.innerHTML = `
+            <div class="mkt-top">
+              <div class="mkt-title" style="font-size:0.8rem;">Verified On-Chain Settlement: ${settledPyth.id} (Pyth V2 + SPL Memo v2)</div>
+              <span class="tag yes">SETTLED ${st.outcome} · +${st.mUsdcDelta.toFixed(2)} mUSDC</span>
+            </div>
+            <div class="mkt-rule">
+              <span class="mono">${st.memoReceipt || ""}</span><br/>
+              ${st.resolveTxUrl ? `<a href="${st.resolveTxUrl}" target="_blank" rel="noopener noreferrer" style="color:var(--mint);text-decoration:none;">Atomic resolveMarket + Memo Tx ↗</a>` : ""}
+              ${st.claimLpTxUrl ? ` · <a href="${st.claimLpTxUrl}" target="_blank" rel="noopener noreferrer" style="color:var(--cyan);text-decoration:none;">claimLpResiduals ↗</a>` : ""}
+              ${st.claimWinTxUrl ? ` · <a href="${st.claimWinTxUrl}" target="_blank" rel="noopener noreferrer" style="color:var(--cyan);text-decoration:none;">claimWinnings ↗</a>` : ""}
+            </div>
+          `;
+        }
 
         // Render Dynamic dC_t Schedule SVG
         const sched = SNAP?.dcSchedule || Array.from({ length: 9 }, (_, i) => {
@@ -1208,7 +1245,16 @@
           }
         }
         document.getElementById("kpi-sol").textContent = "$" + SNAP.consensusSummary.SOL.spot.toFixed(2);
+        const solAge = SNAP.consensusSummary.SOL.pythAgeSec;
+        document.getElementById("kpi-sol-sub").textContent =
+          SNAP.consensusSummary.SOL.priceSource === "pyth-onchain-v2" && Number.isFinite(solAge)
+            ? `Solana RPC PriceUpdateV2 (${solAge}s fresh)`
+            : "4-Venue Perp Index Consensus";
         document.getElementById("kpi-btc").textContent = "$" + SNAP.consensusSummary.BTC.spot.toLocaleString("en-US", { maximumFractionDigits: 2 });
+        document.getElementById("kpi-btc-sub").textContent =
+          SNAP.consensusSummary.BTC.priceSource === "pyth-onchain-v2"
+            ? "Solana RPC PriceUpdateV2 (fresh)"
+            : "4-Venue Index Consensus (Pyth push stale)";
         const fSol = SNAP.consensusSummary.SOL.meanFunding8hBps;
         const uniqueAssets = new Set((SNAP.perpFeeds || []).map((f) => f.symbol)).size;
         document.getElementById("kpi-assets").textContent = `${uniqueAssets} Assets · ${SNAP.perpFeeds.length} Feeds`;
@@ -1222,36 +1268,114 @@
         document.getElementById("in-spot").value = liveSol.toFixed(2);
         document.getElementById("in-strike").value = (Math.round(liveSol * 1.03 * 2) / 2).toFixed(2);
 
-        // Render flagship markets
-        document.getElementById("markets").innerHTML = SNAP.markets.map((m, idx) => {
-          const sideCls = m.arb.recommendedSide === "YES" ? "yes" : m.arb.recommendedSide === "NO" ? "no" : "";
-          const badge = m.arb.recommendedSide === "HOLD"
-            ? "FAIRLY PRICED"
-            : `ARB ${m.arb.recommendedSide} (+${m.arb.netEdgeBps.toFixed(0)} bps net)`;
-          const liveDep = deployedMap.get(m.id);
-          const explorerHtml = liveDep
-            ? ` · <a href="${liveDep.explorerMarketUrl}" target="_blank" rel="noopener noreferrer" style="color:var(--mint);text-decoration:none;">Devnet PDA ${liveDep.marketPda.slice(0, 8)}… ↗</a>`
-            : "";
-          return `
-            <div class="mkt">
-              <div class="mkt-top">
-                <div class="mkt-title">${m.name}</div>
-                <span class="tag ${sideCls}">${badge}</span>
-              </div>
-              <div class="stat-row">
-                <div class="m-box"><span>Pool YES</span><strong>${(m.poolProbYes * 100).toFixed(1)}%</strong></div>
-                <div class="m-box"><span>Perp Fair YES</span><strong class="cyan">${(m.fairProbYes * 100).toFixed(1)}%</strong></div>
-                <div class="m-box"><span>Implied Lev</span><strong class="pos">${m.fairLeverageYes.toFixed(2)}x</strong></div>
-                <div class="m-box"><span>Half-Kelly</span><strong class="warn">$${m.arb.suggestedUsdcSize.toFixed(0)}</strong></div>
-              </div>
-              <div class="mkt-rule">${m.modelNote} · ${m.resolutionRule}${explorerHtml}</div>
-            </div>
-          `;
-        }).join("");
-
-        document.getElementById("ord-market").innerHTML = SNAP.markets
-          .map((m, i) => `<option value="${i}">${m.name} (Pool ${(m.poolProbYes * 100).toFixed(0)}%)</option>`)
+        const liveOrderMarkets = SNAP.markets.filter((m) => m.status !== "SETTLED");
+        const orderMarketList = liveOrderMarkets.length ? liveOrderMarkets : SNAP.markets;
+        document.getElementById("ord-market").innerHTML = orderMarketList
+          .map((m, i) => {
+            const tag = m.wave === 2 ? "[W2] " : "[D1] ";
+            return `<option value="${i}">${tag}${m.name} (On-Chain Pool ${(m.poolProbYes * 100).toFixed(1)}%)</option>`;
+          })
           .join("");
+
+        let MARKET_FILTER = "WAVE2";
+        const renderMarketsList = () => {
+          const allM = SNAP.markets || [];
+          const w2Count = allM.filter((m) => m.status === "LIVE_WAVE2").length;
+          const settledCount = allM.filter((m) => m.status === "SETTLED").length;
+          const tabBtns = document.querySelectorAll("#market-filter-tabs button");
+          tabBtns.forEach((b) => {
+            const f = b.dataset.mfilter;
+            if (f === "WAVE2") b.textContent = `Wave-2 Live (${w2Count})`;
+            if (f === "ALL") b.textContent = `All Deployed (${allM.length})`;
+            if (f === "SETTLED") b.textContent = `Settled Proofs (${settledCount})`;
+            b.classList.toggle("active", f === MARKET_FILTER);
+          });
+
+          const list =
+            MARKET_FILTER === "WAVE2"
+              ? allM.filter((m) => m.status === "LIVE_WAVE2")
+              : MARKET_FILTER === "SETTLED"
+                ? allM.filter((m) => m.status === "SETTLED")
+                : allM;
+
+          document.getElementById("markets").innerHTML = list.map((m) => {
+            const liveDep = deployedMap.get(m.id);
+            const pda = m.marketPda || liveDep?.marketPda || "";
+            const expUrl = m.explorerMarketUrl || liveDep?.explorerMarketUrl || "";
+            const explorerHtml = expUrl
+              ? ` · <a href="${expUrl}" target="_blank" rel="noopener noreferrer" style="color:var(--mint);text-decoration:none;">Devnet PDA ${pda.slice(0, 8)}… ↗</a>`
+              : "";
+
+            if (m.status === "SETTLED") {
+              const st = m.settlement || {};
+              const outStr = st.outcome || (m.poolProbYes >= 0.5 ? "YES" : "NO");
+              const txLinks = [
+                st.resolveTxUrl ? `<a href="${st.resolveTxUrl}" target="_blank" rel="noopener noreferrer" style="color:var(--mint);text-decoration:none;">resolveMarket ↗</a>` : "",
+                st.claimLpTxUrl ? `<a href="${st.claimLpTxUrl}" target="_blank" rel="noopener noreferrer" style="color:var(--cyan);text-decoration:none;">claimLpResiduals ↗</a>` : "",
+                st.claimWinTxUrl ? `<a href="${st.claimWinTxUrl}" target="_blank" rel="noopener noreferrer" style="color:var(--cyan);text-decoration:none;">claimWinnings ↗</a>` : "",
+              ].filter(Boolean).join(" · ");
+              return `
+                <div class="mkt" style="border-color:rgba(20,241,149,0.35);">
+                  <div class="mkt-top">
+                    <div class="mkt-title"><span class="pill live" style="margin-right:6px;padding:2px 7px;">SETTLED</span>${m.name}</div>
+                    <span class="tag yes">OUTCOME: ${outStr} (+${Number(st.mUsdcDelta || 0).toFixed(2)} mUSDC)</span>
+                  </div>
+                  <div class="stat-row">
+                    <div class="m-box"><span>Final Outcome</span><strong class="pos">${outStr}</strong></div>
+                    <div class="m-box"><span>Redeemed</span><strong class="cyan">+${Number(st.mUsdcDelta || 0).toFixed(2)} mUSDC</strong></div>
+                    <div class="m-box"><span>Residual Tokens</span><strong class="pos">${st.residualsZero ? "0 (Clean)" : "0"}</strong></div>
+                    <div class="m-box"><span>Oracle Proof</span><strong>${st.memoReceipt ? "Pyth V2 + Memo" : "Multi-Venue"}</strong></div>
+                  </div>
+                  <div class="mkt-rule">${m.modelNote}${explorerHtml}${txLinks ? " · " + txLinks : ""}</div>
+                </div>
+              `;
+            }
+
+            const sideCls = m.arb.recommendedSide === "YES" ? "yes" : m.arb.recommendedSide === "NO" ? "no" : "";
+            const badge = m.arb.recommendedSide === "HOLD"
+              ? "FAIRLY PRICED"
+              : `ARB ${m.arb.recommendedSide} (+${m.arb.netEdgeBps.toFixed(0)} bps net)`;
+            const expDateShort = m.targetExpiryUtc ? m.targetExpiryUtc.slice(5, 10).replace("-", "/") : "";
+            const waveBadge = m.wave === 2
+              ? `<span class="pill live" style="margin-right:6px;padding:2px 7px;">W2 · ${expDateShort}</span>`
+              : `<span class="pill sol" style="margin-right:6px;padding:2px 7px;">D1 · ${Number(m.hoursRemaining || 0).toFixed(0)}h</span>`;
+            const ordIdx = orderMarketList.findIndex((x) => x.id === m.id);
+            const tradeBtn = ordIdx >= 0
+              ? ` · <button class="btn-sm" data-select-ord="${ordIdx}" style="padding:2px 8px;margin-left:4px;">Load in Ticket →</button>`
+              : "";
+            return `
+              <div class="mkt">
+                <div class="mkt-top">
+                  <div class="mkt-title">${waveBadge}${m.name}</div>
+                  <span class="tag ${sideCls}">${badge}</span>
+                </div>
+                <div class="stat-row">
+                  <div class="m-box"><span>On-Chain Pool YES</span><strong>${(m.poolProbYes * 100).toFixed(1)}%</strong></div>
+                  <div class="m-box"><span>Perp Fair YES</span><strong class="cyan">${(m.fairProbYes * 100).toFixed(1)}%</strong></div>
+                  <div class="m-box"><span>Implied Lev</span><strong class="pos">${m.fairLeverageYes.toFixed(2)}x</strong></div>
+                  <div class="m-box"><span>Half-Kelly</span><strong class="warn">$${m.arb.suggestedUsdcSize.toFixed(0)}</strong></div>
+                </div>
+                <div class="mkt-rule">${m.modelNote} · ${m.resolutionRule}${explorerHtml}${tradeBtn}</div>
+              </div>
+            `;
+          }).join("");
+
+          document.querySelectorAll("#markets button[data-select-ord]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              document.getElementById("ord-market").value = btn.dataset.selectOrd;
+              renderOrderTicket();
+              document.getElementById("devnet-order-ticket").scrollIntoView({ behavior: "smooth", block: "nearest" });
+            });
+          });
+        };
+
+        document.querySelectorAll("#market-filter-tabs button").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            MARKET_FILTER = btn.dataset.mfilter;
+            renderMarketsList();
+          });
+        });
+        renderMarketsList();
 
         renderPmAmmLab();
         renderOptionKelly();

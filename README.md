@@ -8,7 +8,7 @@
 
 ---
 
-## Live Links & On-Chain Devnet Proofs *(Wave-2 Live Upgrade `2026-12-03 04:08 UTC` · `62` Verified Devnet Txs · `2,886.90 mUSDC` Activity)*
+## Live Links & On-Chain Devnet Proofs *(Wave-2 Live Terminal Upgrade `2026-12-03 05:22 UTC` · `65` Verified Devnet Txs · `2,916.90 mUSDC` Activity)*
 
 | Artifact | Verified Live Link |
 |---|---|
@@ -24,17 +24,17 @@
 | **Day-1 #1 (`SOL > $75.50 24h Pyth Call` — SETTLED NO)** | PDA [`7nmrDN…67oZ`](https://explorer.solana.com/address/7nmrDNz46UWbhqj9EnBos9YUWGGy66cwKPzGP26H67oZ?cluster=devnet) · Atomic Pyth V2 + **SPL Memo v2** `resolveMarket_no` [`2JQhtj…86FE`](https://explorer.solana.com/tx/2JQhtjruZ9aKyAh9f5QVb9svcuLKEvdYfywpTqwSCashxZFeuZQv5UsLoS6LX9efXTJd2L5MSfM8jB4tsjrF86FE?cluster=devnet) → `claimLpResiduals` [`4ubZeB…QZov`](https://explorer.solana.com/tx/4ubZeBuXAbSuaNt1j97DtD7oXgX9TCE5WraR6gWagrdmTHmMU7LQbPWapcQx15zxPWy86BNgcJ5uLpE3zLL4QZov?cluster=devnet) → `claimWinnings` [`5WCmF7…pedV`](https://explorer.solana.com/tx/5WCmF7k7qurg69GrpKfsAzafPeTbHDtvNEQLWPM3hgFD3ETizBtpySpvd4ugjv1u1U8jePP2SWpfNuifiucnpedV?cluster=devnet) (**`+243.60 mUSDC`** redeemed, `0` residuals) |
 | **Day-1 #2 (`SOL 8h Funding Flip` — SETTLED YES)** | PDA [`62ciLP…ZQF5`](https://explorer.solana.com/address/62ciLPo54UrnkjbSE5AmqiPZN5fbpaaQAw6Yt8eJZQF5?cluster=devnet) · 3-Venue Live Oracle (`+0.7001 bps`): `resolveMarket_yes` [`2vzHCo…j4X1`](https://explorer.solana.com/tx/2vzHCoAfjts943gufkcefyMKWV7rpxoDhw73dxjotsRC7eavHog3mo4u2uv7itcyZoahnAeTjAKFKLzzWyJKj4X1?cluster=devnet) → `claimLpResiduals` [`5YRFu9…zAAJ`](https://explorer.solana.com/tx/5YRFu9fy4fRiBC8eKGVduA4JpGvRKYcz3e8iRvbRHS9N7Udmeh9Kt63k88W8zsFCZcC7m7LmzcP6uHtoX4P5zAAJ?cluster=devnet) → `claimWinnings` [`4YbL4Q…K6tc`](https://explorer.solana.com/tx/4YbL4QLQxGiFsombs7uLSd2iSFXHotezu2n52viU3fCx8ukyutrJDzaLzVh1qrhuCpttrGrU79aXxGnKU2ZrK6tc?cluster=devnet) (**`+154.30 mUSDC`** redeemed, `0` residuals) |
 | **Day-1 #3 (`BTC > $62,500 72h Call`) & #4 (`SOL $69 48h Shield`)** | PDAs [`4mFJ7L…NT9Q`](https://explorer.solana.com/address/4mFJ7LTKeedQL29NWM5yEnaFbMdYaZnNdvkm1BvdNT9Q?cluster=devnet) · [`2zeVJP…Ga4W`](https://explorer.solana.com/address/2zeVJPBKvHWKM588KzzNvAoWwPxSdmjDii99UKCuGa4W?cluster=devnet) · Live Dynamic `dC_t` `accrue` Txs (1.4M CU): [`2Rn1H3…1dEc`](https://explorer.solana.com/tx/2Rn1H3z43XfT1nCkLVJzRDuN4DjcHmUq4Qe14kLa5EzFs3ZJRCoSVFZJND5NueH4ZmnMGpTLLU1iUxsqJDWu1dEc?cluster=devnet) · [`5ADXMZ…wTvT`](https://explorer.solana.com/tx/5ADXMZn1HaKFehr4s735G2djR6gcL6VZxwTQk5ydK316dxEu5bH1Vh6w73mt1okmVrbyycDbThEz1ZVahcq2wTvT?cluster=devnet) |
-| **Complete 62-Tx On-Chain Audit Manifest** | [`data/devnet-deployments.json`](data/devnet-deployments.json) · [`data/settlement-log.json`](data/settlement-log.json) · [`data/arb-keeper-log.json`](data/arb-keeper-log.json) · [`data/wave2-activity-log.json`](data/wave2-activity-log.json) |
+| **Complete 65-Tx On-Chain Audit Manifest** | [`data/devnet-deployments.json`](data/devnet-deployments.json) · [`data/settlement-log.json`](data/settlement-log.json) · [`data/arb-keeper-log.json`](data/arb-keeper-log.json) · [`data/wave2-activity-log.json`](data/wave2-activity-log.json) |
 
 ### On-Chain Traction & Verification Scorecard *(Spark `$PREDICT` Primary Criterion)*
 
-| Metric | Target | Live Verified Status (`2026-12-03 04:08 UTC`) |
+| Metric | Target | Live Verified Status (`2026-12-03 05:22 UTC`) |
 |---|---|---|
-| **Total Verified Confirmed Solana Devnet Transactions** | `50+` live txs across full protocol | **LIVE: `62` unique confirmed Devnet TXs across ALL `11` `pm-AMM` instruction types (`2,886.90 mUSDC` cumulative on-chain activity)** |
-| **Live Devnet `pm-AMM` Markets Deployed** | Wave-2 LIVE during Dec 8–15 judging | **LIVE: `10` deployed markets (`1,560 mUSDC` seeded) — `6` Wave-2 markets expiring Dec 14–21, 2026 (`SOL/BTC/ETH` calls, funding flip, 5x liq shield, BTC OI regime) + `2` live Day-1 + `2` settled Day-1** |
+| **Total Verified Confirmed Solana Devnet Transactions** | `50+` live txs across full protocol | **LIVE: `65` unique confirmed Devnet TXs across ALL `11` `pm-AMM` instruction types (`2,916.90 mUSDC` cumulative on-chain activity)** |
+| **Live Devnet `pm-AMM` Markets Deployed** | Wave-2 LIVE during Dec 8–15 judging | **LIVE: `10` deployed markets (`1,560 mUSDC` seeded) — `6` Wave-2 markets expiring Dec 14–21, 2026 (`SOL/BTC/ETH` calls, funding flip, 5x liq shield, BTC OI regime) + `2` live Day-1 + `2` settled Day-1, all synced live on-chain in the Terminal UI** |
 | **Full Settlement Lifecycles (`resolveMarket` → `claimLpResiduals` → `claimWinnings`)** | End-to-end Pyth V2 + Multi-Venue settlements | **LIVE & COMPLETE (2/2 expired markets settled, `+397.90 mUSDC` redeemed, `0` residual YES/NO tokens): Market #1 settled NO via atomic `resolveMarket` + SPL Memo v2 Pyth `PriceUpdateV2` SHA-256 proof (`+243.60 mUSDC`); Market #2 settled YES (`+154.30 mUSDC`)** |
-| **Diverse On-Chain Instruction Coverage** | Swaps, LP, curve, redeem, close, accrue | **11/11 instructions live on Devnet:** `10× createMarket`, `14× usdcToYes/No`, `11× Half-Kelly Arb Keeper (4 runs)`, `4× 0%-fee yesToNo/noToYes`, `4× yesToUsdc/noToUsdc exits`, `4× redeemPair`, `5× depositLiquidity`, `2× withdrawLiquidity`, `2× accrue (1.4M CU)`, `2× resolveMarket`, `2× claimLpResiduals`, `2× claimWinnings` |
-| **Automated Test Suite** | Zero-error CI + math + wire + manifest | **PASSING: `28/28` automated tests (`npm test`)** |
+| **Diverse On-Chain Instruction Coverage** | Swaps, LP, curve, redeem, close, accrue | **11/11 instructions live on Devnet:** `10× createMarket`, `14× usdcToYes/No`, `14× Half-Kelly Arb Keeper (5 runs)`, `4× 0%-fee yesToNo/noToYes`, `4× yesToUsdc/noToUsdc exits`, `4× redeemPair`, `5× depositLiquidity`, `2× withdrawLiquidity`, `2× accrue (1.4M CU)`, `2× resolveMarket`, `2× claimLpResiduals`, `2× claimWinnings` |
+| **Automated Test Suite** | Zero-error CI + math + wire + manifest | **PASSING: `30/30` automated tests (`npm test`)** |
 
 ---
 
