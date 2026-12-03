@@ -1,5 +1,5 @@
 {
-  "generatedAtUtc": "2026-12-03T05:21:26.859Z",
+  "generatedAtUtc": "2026-12-03T14:56:34.808Z",
   "hackathon": {
     "name": "Solana: Perps and Prediction Markets",
     "url": "https://hackathons.solana.com/hackathons/perps-and-prediction-markets",
@@ -20,10 +20,10 @@
   },
   "devnetHealth": {
     "rpcUrl": "https://api.devnet.solana.com",
-    "slot": 528917431,
+    "slot": 529061051,
     "programId": "GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y",
     "programExecutable": true,
-    "v2MarketAccountCount": 4414
+    "v2MarketAccountCount": 4798
   },
   "devnetDeployments": {
     "schema": "perppulse.devnet-deployments.v1",
@@ -574,6 +574,27 @@
         "marketPda": "9QiytrVK5AWBBPWkRfUwQ9gDxqp5S3gYLuFuBPpzhtnu",
         "signature": "5cDDJE1BtsU2zAqRXYTBS5BgmNjnQvPCztYFhs6FLPSA9iMQHnPx6ivqXHzWGsKYx9JG6sfEv3EfCoA1jZMDyp7C",
         "explorerTxUrl": "https://explorer.solana.com/tx/5cDDJE1BtsU2zAqRXYTBS5BgmNjnQvPCztYFhs6FLPSA9iMQHnPx6ivqXHzWGsKYx9JG6sfEv3EfCoA1jZMDyp7C?cluster=devnet"
+      },
+      {
+        "action": "resolveMarket_no_pythMemoV2",
+        "marketId": "sol-liq-shield-vault",
+        "marketPda": "2zeVJPBKvHWKM588KzzNvAoWwPxSdmjDii99UKCuGa4W",
+        "signature": "5zFzZyUkjFS4UJozPgC3qkbZonbaLK14k82nfrdTQXQCbRLQdD7vQqdoq1sRxwR1gYGvo5d3jAfpj4mnE1PijdaU",
+        "explorerTxUrl": "https://explorer.solana.com/tx/5zFzZyUkjFS4UJozPgC3qkbZonbaLK14k82nfrdTQXQCbRLQdD7vQqdoq1sRxwR1gYGvo5d3jAfpj4mnE1PijdaU?cluster=devnet"
+      },
+      {
+        "action": "claimLpResiduals",
+        "marketId": "sol-liq-shield-vault",
+        "marketPda": "2zeVJPBKvHWKM588KzzNvAoWwPxSdmjDii99UKCuGa4W",
+        "signature": "2xEBtSnRFSYupSSznDPUFqqtRAHcRQLKbso8sZQWBMp15ZCgFu8QFSskKtZQrPTshXn1R9PkywxQEKJXkHS3bKTA",
+        "explorerTxUrl": "https://explorer.solana.com/tx/2xEBtSnRFSYupSSznDPUFqqtRAHcRQLKbso8sZQWBMp15ZCgFu8QFSskKtZQrPTshXn1R9PkywxQEKJXkHS3bKTA?cluster=devnet"
+      },
+      {
+        "action": "claimWinnings",
+        "marketId": "sol-liq-shield-vault",
+        "marketPda": "2zeVJPBKvHWKM588KzzNvAoWwPxSdmjDii99UKCuGa4W",
+        "signature": "2WAayw4aswAJhWzbeXqo8XvH331NzHb9wrMz8pVQhdkwa6rPky6LNus5C7jRFkagXrbSH3ituM7VcX6tCwPyR8A7",
+        "explorerTxUrl": "https://explorer.solana.com/tx/2WAayw4aswAJhWzbeXqo8XvH331NzHb9wrMz8pVQhdkwa6rPky6LNus5C7jRFkagXrbSH3ituM7VcX6tCwPyR8A7?cluster=devnet"
       }
     ],
     "settlementTransactions": [
@@ -626,6 +647,32 @@
         "marketPda": "7nmrDNz46UWbhqj9EnBos9YUWGGy66cwKPzGP26H67oZ",
         "signature": "5WCmF7k7qurg69GrpKfsAzafPeTbHDtvNEQLWPM3hgFD3ETizBtpySpvd4ugjv1u1U8jePP2SWpfNuifiucnpedV",
         "explorerTxUrl": "https://explorer.solana.com/tx/5WCmF7k7qurg69GrpKfsAzafPeTbHDtvNEQLWPM3hgFD3ETizBtpySpvd4ugjv1u1U8jePP2SWpfNuifiucnpedV?cluster=devnet"
+      },
+      {
+        "executedAtUtc": "2026-12-03T13:31:06.340Z",
+        "action": "resolveMarket_no_pythMemoV2",
+        "marketId": "sol-liq-shield-vault",
+        "marketPda": "2zeVJPBKvHWKM588KzzNvAoWwPxSdmjDii99UKCuGa4W",
+        "signature": "5zFzZyUkjFS4UJozPgC3qkbZonbaLK14k82nfrdTQXQCbRLQdD7vQqdoq1sRxwR1gYGvo5d3jAfpj4mnE1PijdaU",
+        "explorerTxUrl": "https://explorer.solana.com/tx/5zFzZyUkjFS4UJozPgC3qkbZonbaLK14k82nfrdTQXQCbRLQdD7vQqdoq1sRxwR1gYGvo5d3jAfpj4mnE1PijdaU?cluster=devnet",
+        "memoReceipt": "PERPPULSE_RESOLVE:v1|mkt=sol-liq-shield-vault|out=NO|px=63.7393|K=69.0000|sha=67eb2a78c90ce3f6",
+        "attestationSha256Hex": "67eb2a78c90ce3f6799b4b608ecd0f111abe5f792eae79b9e4826b0edf2617b6"
+      },
+      {
+        "executedAtUtc": "2026-12-03T13:31:08.783Z",
+        "action": "claimLpResiduals",
+        "marketId": "sol-liq-shield-vault",
+        "marketPda": "2zeVJPBKvHWKM588KzzNvAoWwPxSdmjDii99UKCuGa4W",
+        "signature": "2xEBtSnRFSYupSSznDPUFqqtRAHcRQLKbso8sZQWBMp15ZCgFu8QFSskKtZQrPTshXn1R9PkywxQEKJXkHS3bKTA",
+        "explorerTxUrl": "https://explorer.solana.com/tx/2xEBtSnRFSYupSSznDPUFqqtRAHcRQLKbso8sZQWBMp15ZCgFu8QFSskKtZQrPTshXn1R9PkywxQEKJXkHS3bKTA?cluster=devnet"
+      },
+      {
+        "executedAtUtc": "2026-12-03T13:31:11.948Z",
+        "action": "claimWinnings",
+        "marketId": "sol-liq-shield-vault",
+        "marketPda": "2zeVJPBKvHWKM588KzzNvAoWwPxSdmjDii99UKCuGa4W",
+        "signature": "2WAayw4aswAJhWzbeXqo8XvH331NzHb9wrMz8pVQhdkwa6rPky6LNus5C7jRFkagXrbSH3ituM7VcX6tCwPyR8A7",
+        "explorerTxUrl": "https://explorer.solana.com/tx/2WAayw4aswAJhWzbeXqo8XvH331NzHb9wrMz8pVQhdkwa6rPky6LNus5C7jRFkagXrbSH3ituM7VcX6tCwPyR8A7?cluster=devnet"
       }
     ],
     "wave2LaunchedAtUtc": "2026-12-03T04:03:18.286Z"
@@ -633,11 +680,11 @@
   "wave2Summary": {
     "totalDeployedMarkets": 10,
     "wave2LiveMarkets": 6,
-    "settledMarketsCount": 2,
+    "settledMarketsCount": 3,
     "arbKeeperRuns": 5,
-    "uniqueVerifiedDevnetTxs": 65,
+    "uniqueVerifiedDevnetTxs": 68,
     "totalSeededMusdc": 1560,
-    "totalSettledRedeemedMusdc": 397.9,
+    "totalSettledRedeemedMusdc": 704.54,
     "totalActivityMusdc": 2916.9
   },
   "settlementLog": {
@@ -834,6 +881,118 @@
           "mUsdcMicro": 505487995
         },
         "mUsdcDelta": 243.6
+      },
+      {
+        "mode": "LIVE_DEVNET",
+        "marketId": "sol-liq-shield-vault",
+        "marketPda": "2zeVJPBKvHWKM588KzzNvAoWwPxSdmjDii99UKCuGa4W",
+        "authority": "4VQCi9MJYgCpKM94AG83G2aVmh59dTG1gJ5BgrnwTdpV",
+        "signer": "4VQCi9MJYgCpKM94AG83G2aVmh59dTG1gJ5BgrnwTdpV",
+        "resolvedBefore": false,
+        "endTs": 1796304640,
+        "endIso": "2026-12-03T13:30:40.000Z",
+        "nowIso": "2026-12-03T13:31:02.000Z",
+        "secsUntilExpiry": -22,
+        "expired": true,
+        "lpSharesBefore": "70368744177664000000000",
+        "balancesBefore": {
+          "yesMicro": 61827370,
+          "noMicro": 0,
+          "mUsdcMicro": 170301603
+        },
+        "oracle": {
+          "kind": "pyth_v2_plus_expiry_candles",
+          "pythPrice": {
+            "symbol": "SOL_USD",
+            "account": "7UVimffxr9ow1uXYxsr4LHAcV58mLzhmwaeKvJ1pjLiE",
+            "feedIdHex": "0xef0d8b6fda2ceba41da15d4095d1da392a0d2f8ed0c6c7bc0f4cfac8c280b56d",
+            "price": 63.739333,
+            "confidence": 0.05612,
+            "confidenceBps": 8.8,
+            "exponent": -8,
+            "publishTime": 1796304632,
+            "publishIso": "2026-12-03T13:30:32.000Z",
+            "verificationLevel": "Full",
+            "rpcSource": "solana-devnet",
+            "ageSecs": 31
+          },
+          "expiryCandles": [
+            {
+              "venue": "Hyperliquid",
+              "windowStartIso": "2026-12-03T13:30:00.000Z",
+              "open": 63.835,
+              "close": 64.037,
+              "high": 64.087,
+              "low": 63.79
+            },
+            {
+              "venue": "OKX",
+              "windowStartIso": "2026-12-03T13:30:00.000Z",
+              "open": 63.83,
+              "high": 64.07,
+              "low": 63.76,
+              "close": 64
+            }
+          ],
+          "expiryRefPrice": 64.0185,
+          "pythAgreesWithExpiry": true,
+          "winningSide": "no",
+          "attestation": {
+            "schema": "perppulse.pyth-resolution-proof.v1",
+            "marketId": "sol-liq-shield-vault",
+            "marketPda": "2zeVJPBKvHWKM588KzzNvAoWwPxSdmjDii99UKCuGa4W",
+            "pythAccount": "7UVimffxr9ow1uXYxsr4LHAcV58mLzhmwaeKvJ1pjLiE",
+            "pythFeedIdHex": "0xef0d8b6fda2ceba41da15d4095d1da392a0d2f8ed0c6c7bc0f4cfac8c280b56d",
+            "symbol": "SOL_USD",
+            "strikePrice": 69,
+            "observedPrice": 63.739333,
+            "confidence": 0.05612,
+            "confidenceBps": 8.8,
+            "publishTime": 1796304632,
+            "publishIso": "2026-12-03T13:30:32.000Z",
+            "verificationLevel": "Full",
+            "rpcSource": "solana-devnet",
+            "outcome": "NO",
+            "attestationSha256Hex": "67eb2a78c90ce3f6799b4b608ecd0f111abe5f792eae79b9e4826b0edf2617b6",
+            "memoReceipt": "PERPPULSE_RESOLVE:v1|mkt=sol-liq-shield-vault|out=NO|px=63.7393|K=69.0000|sha=67eb2a78c90ce3f6"
+          }
+        },
+        "executedTxs": [
+          {
+            "executedAtUtc": "2026-12-03T13:31:06.340Z",
+            "action": "resolveMarket_no_pythMemoV2",
+            "marketId": "sol-liq-shield-vault",
+            "marketPda": "2zeVJPBKvHWKM588KzzNvAoWwPxSdmjDii99UKCuGa4W",
+            "signature": "5zFzZyUkjFS4UJozPgC3qkbZonbaLK14k82nfrdTQXQCbRLQdD7vQqdoq1sRxwR1gYGvo5d3jAfpj4mnE1PijdaU",
+            "explorerTxUrl": "https://explorer.solana.com/tx/5zFzZyUkjFS4UJozPgC3qkbZonbaLK14k82nfrdTQXQCbRLQdD7vQqdoq1sRxwR1gYGvo5d3jAfpj4mnE1PijdaU?cluster=devnet",
+            "memoReceipt": "PERPPULSE_RESOLVE:v1|mkt=sol-liq-shield-vault|out=NO|px=63.7393|K=69.0000|sha=67eb2a78c90ce3f6",
+            "attestationSha256Hex": "67eb2a78c90ce3f6799b4b608ecd0f111abe5f792eae79b9e4826b0edf2617b6"
+          },
+          {
+            "executedAtUtc": "2026-12-03T13:31:08.783Z",
+            "action": "claimLpResiduals",
+            "marketId": "sol-liq-shield-vault",
+            "marketPda": "2zeVJPBKvHWKM588KzzNvAoWwPxSdmjDii99UKCuGa4W",
+            "signature": "2xEBtSnRFSYupSSznDPUFqqtRAHcRQLKbso8sZQWBMp15ZCgFu8QFSskKtZQrPTshXn1R9PkywxQEKJXkHS3bKTA",
+            "explorerTxUrl": "https://explorer.solana.com/tx/2xEBtSnRFSYupSSznDPUFqqtRAHcRQLKbso8sZQWBMp15ZCgFu8QFSskKtZQrPTshXn1R9PkywxQEKJXkHS3bKTA?cluster=devnet"
+          },
+          {
+            "executedAtUtc": "2026-12-03T13:31:11.948Z",
+            "action": "claimWinnings",
+            "marketId": "sol-liq-shield-vault",
+            "marketPda": "2zeVJPBKvHWKM588KzzNvAoWwPxSdmjDii99UKCuGa4W",
+            "signature": "2WAayw4aswAJhWzbeXqo8XvH331NzHb9wrMz8pVQhdkwa6rPky6LNus5C7jRFkagXrbSH3ituM7VcX6tCwPyR8A7",
+            "explorerTxUrl": "https://explorer.solana.com/tx/2WAayw4aswAJhWzbeXqo8XvH331NzHb9wrMz8pVQhdkwa6rPky6LNus5C7jRFkagXrbSH3ituM7VcX6tCwPyR8A7?cluster=devnet"
+          }
+        ],
+        "resolvedAfter": true,
+        "winningSideAfter": 2,
+        "balancesAfter": {
+          "yesMicro": 0,
+          "noMicro": 0,
+          "mUsdcMicro": 476945602
+        },
+        "mUsdcDelta": 306.644
       }
     ]
   },
@@ -842,464 +1001,437 @@
       "symbol": "SOL_USD",
       "account": "7UVimffxr9ow1uXYxsr4LHAcV58mLzhmwaeKvJ1pjLiE",
       "feedIdHex": "0xef0d8b6fda2ceba41da15d4095d1da392a0d2f8ed0c6c7bc0f4cfac8c280b56d",
-      "price": 69.713545,
-      "confidence": 0.023545,
+      "price": 66.420076,
+      "confidence": 0.039854,
       "exponent": -8,
-      "publishTime": 1796275262,
-      "emaPrice": 70.748752,
+      "publishTime": 1796309788,
+      "emaPrice": 65.483038,
       "verificationLevel": "Full"
     },
     {
       "symbol": "BTC_USD",
       "account": "4cSM2e6rvbGQUFiJbqytoVMi5GgghSMr8LwVrT9VPSPo",
       "feedIdHex": "0xe62df6c8b4a85fe1a67db44dc12de5db330f7ac66b72dc658afedf0f4a415b43",
-      "price": 60199.79,
-      "confidence": 36.25691,
+      "price": 52483.011515,
+      "confidence": 55.438485,
       "exponent": -8,
-      "publishTime": 1796198437,
-      "emaPrice": 59873.4492,
+      "publishTime": 1796309145,
+      "emaPrice": 52677.3109,
       "verificationLevel": "Full"
     },
     {
       "symbol": "ETH_USD",
       "account": "42amVS4KgzR9rA28tkVYqVXjq9Qa8dcZQMbH5EYFX6XC",
       "feedIdHex": "0xff61491a931112ddf1bd8147cd1b641375f79f5825126d665480874634fd0ace",
-      "price": 1700.640116,
-      "confidence": 1.688384,
+      "price": 1485.261568,
+      "confidence": 1.850791,
       "exponent": -8,
-      "publishTime": 1796132374,
-      "emaPrice": 1710.040197,
+      "publishTime": 1796300129,
+      "emaPrice": 1522.412091,
       "verificationLevel": "Full"
     }
   ],
   "consensusSummary": {
     "SOL": {
-      "spot": 69.713545,
-      "meanFunding8hBps": -0.8858,
+      "spot": 66.420076,
+      "meanFunding8hBps": -0.7171,
       "priceSource": "pyth-onchain-v2",
-      "pythAgeSec": 24
+      "pythAgeSec": 6
     },
     "BTC": {
-      "spot": 58224.6841,
-      "meanFunding8hBps": 0.086,
-      "priceSource": "4-venue-index-consensus",
-      "pythAgeSec": 76849
+      "spot": 52483.011515,
+      "meanFunding8hBps": 0.2558,
+      "priceSource": "pyth-onchain-v2",
+      "pythAgeSec": 649
     },
     "ETH": {
-      "spot": 1632.158,
-      "meanFunding8hBps": 0.6798,
+      "spot": 1574.7434,
+      "meanFunding8hBps": 0.3289,
       "priceSource": "4-venue-index-consensus",
-      "pythAgeSec": 142912
+      "pythAgeSec": 9665
     }
   },
   "perpFeeds": [
     {
       "venue": "Hyperliquid",
       "symbol": "SOL",
-      "markPrice": 69.668,
-      "indexPrice": 69.722,
-      "basisBps": -7.75,
-      "fundingRate8hBps": -2.1751,
-      "fundingAprPct": -23.82,
-      "openInterestUsd": 294378906
+      "markPrice": 66.493,
+      "indexPrice": 66.52,
+      "basisBps": -4.06,
+      "fundingRate8hBps": 1,
+      "fundingAprPct": 10.95,
+      "openInterestUsd": 296770531
     },
     {
       "venue": "Hyperliquid",
       "symbol": "BTC",
-      "markPrice": 58187,
-      "indexPrice": 58226.4,
-      "basisBps": -6.77,
-      "fundingRate8hBps": -0.9875,
-      "fundingAprPct": -10.81,
-      "openInterestUsd": 2199931759
+      "markPrice": 52941,
+      "indexPrice": 52950.7,
+      "basisBps": -1.83,
+      "fundingRate8hBps": 1,
+      "fundingAprPct": 10.95,
+      "openInterestUsd": 2547089255
     },
     {
       "venue": "Hyperliquid",
       "symbol": "ETH",
-      "markPrice": 1631.3,
-      "indexPrice": 1632.24,
-      "basisBps": -5.76,
+      "markPrice": 1573.9,
+      "indexPrice": 1574.02,
+      "basisBps": -0.76,
       "fundingRate8hBps": 1,
       "fundingAprPct": 10.95,
-      "openInterestUsd": 1047376679
+      "openInterestUsd": 1250948155
     },
     {
       "venue": "Hyperliquid",
       "symbol": "SUI",
-      "markPrice": 0.65126,
-      "indexPrice": 0.6518,
-      "basisBps": -8.28,
-      "fundingRate8hBps": -1.211,
-      "fundingAprPct": -13.26,
-      "openInterestUsd": 17139650
+      "markPrice": 0.64125,
+      "indexPrice": 0.64165,
+      "basisBps": -6.23,
+      "fundingRate8hBps": 0.6811,
+      "fundingAprPct": 7.46,
+      "openInterestUsd": 17913479
     },
     {
       "venue": "Hyperliquid",
       "symbol": "XRP",
-      "markPrice": 0.914066,
-      "indexPrice": 0.91465,
-      "basisBps": -6.38,
-      "fundingRate8hBps": -1.1996,
-      "fundingAprPct": -13.14,
-      "openInterestUsd": 60081684
+      "markPrice": 0.88299,
+      "indexPrice": 0.883336,
+      "basisBps": -3.92,
+      "fundingRate8hBps": 1,
+      "fundingAprPct": 10.95,
+      "openInterestUsd": 58569518
     },
     {
       "venue": "Hyperliquid",
       "symbol": "DOGE",
-      "markPrice": 0.057019,
-      "indexPrice": 0.057055,
-      "basisBps": -6.31,
-      "fundingRate8hBps": -0.5051,
-      "fundingAprPct": -5.53,
-      "openInterestUsd": 22550109
+      "markPrice": 0.056117,
+      "indexPrice": 0.056154,
+      "basisBps": -6.59,
+      "fundingRate8hBps": -0.1663,
+      "fundingAprPct": -1.82,
+      "openInterestUsd": 22195865
     },
     {
       "venue": "Hyperliquid",
       "symbol": "AVAX",
-      "markPrice": 6.2982,
-      "indexPrice": 6.3045,
-      "basisBps": -9.99,
-      "fundingRate8hBps": -2.2572,
-      "fundingAprPct": -24.72,
-      "openInterestUsd": 11270310
+      "markPrice": 6.2001,
+      "indexPrice": 6.2025,
+      "basisBps": -3.87,
+      "fundingRate8hBps": 1,
+      "fundingAprPct": 10.95,
+      "openInterestUsd": 11604627
     },
     {
       "venue": "Hyperliquid",
       "symbol": "LINK",
-      "markPrice": 8.7725,
-      "indexPrice": 8.776,
-      "basisBps": -3.99,
+      "markPrice": 8.5939,
+      "indexPrice": 8.594,
+      "basisBps": -0.12,
       "fundingRate8hBps": 1,
       "fundingAprPct": 10.95,
-      "openInterestUsd": 30445467
+      "openInterestUsd": 28836804
     },
     {
       "venue": "Hyperliquid",
       "symbol": "ARB",
-      "markPrice": 0.11659,
-      "indexPrice": 0.11672,
-      "basisBps": -11.14,
-      "fundingRate8hBps": -3.366,
-      "fundingAprPct": -36.86,
-      "openInterestUsd": 7348577
+      "markPrice": 0.11903,
+      "indexPrice": 0.11911,
+      "basisBps": -6.72,
+      "fundingRate8hBps": 0.9092,
+      "fundingAprPct": 9.96,
+      "openInterestUsd": 6596556
     },
     {
       "venue": "Hyperliquid",
       "symbol": "OP",
-      "markPrice": 0.07253,
-      "indexPrice": 0.07256,
-      "basisBps": -4.13,
-      "fundingRate8hBps": 1,
-      "fundingAprPct": 10.95,
-      "openInterestUsd": 1692154
+      "markPrice": 0.0735,
+      "indexPrice": 0.07358,
+      "basisBps": -10.87,
+      "fundingRate8hBps": -0.5511,
+      "fundingAprPct": -6.03,
+      "openInterestUsd": 1698907
     },
     {
       "venue": "Hyperliquid",
       "symbol": "AAVE",
-      "markPrice": 94.003,
-      "indexPrice": 94.0723,
-      "basisBps": -7.37,
-      "fundingRate8hBps": -0.6247,
-      "fundingAprPct": -6.84,
-      "openInterestUsd": 34059009
+      "markPrice": 90.926,
+      "indexPrice": 90.9513,
+      "basisBps": -2.78,
+      "fundingRate8hBps": 1,
+      "fundingAprPct": 10.95,
+      "openInterestUsd": 31809368
     },
     {
       "venue": "Hyperliquid",
       "symbol": "HYPE",
-      "markPrice": 62.349,
-      "indexPrice": 62.385,
-      "basisBps": -5.77,
-      "fundingRate8hBps": -1.3823,
-      "fundingAprPct": -15.14,
-      "openInterestUsd": 1178085092
+      "markPrice": 64.006,
+      "indexPrice": 64.0755,
+      "basisBps": -10.85,
+      "fundingRate8hBps": -7.8087,
+      "fundingAprPct": -85.51,
+      "openInterestUsd": 1196878089
     },
     {
       "venue": "Binance",
-      "symbol": "XRP",
-      "markPrice": 0.9141,
-      "indexPrice": 0.91468436,
-      "basisBps": -6.39,
-      "fundingRate8hBps": -1.1892,
-      "fundingAprPct": -13.02
-    },
-    {
-      "venue": "Binance",
-      "symbol": "DOGE",
-      "markPrice": 0.05702,
-      "indexPrice": 0.05707707,
-      "basisBps": -10,
-      "fundingRate8hBps": -0.0103,
-      "fundingAprPct": -0.11
-    },
-    {
-      "venue": "Binance",
-      "symbol": "AAVE",
-      "markPrice": 94.02,
-      "indexPrice": 94.07472993,
-      "basisBps": -5.82,
-      "fundingRate8hBps": 0.9886,
-      "fundingAprPct": 10.83
-    },
-    {
-      "venue": "Binance",
-      "symbol": "BTC",
-      "markPrice": 58184.6,
-      "indexPrice": 58239.81652174,
-      "basisBps": -9.48,
-      "fundingRate8hBps": 0.4273,
-      "fundingAprPct": 4.68
+      "symbol": "AVAX",
+      "markPrice": 6.20216735,
+      "indexPrice": 6.20497667,
+      "basisBps": -4.53,
+      "fundingRate8hBps": -1.0417,
+      "fundingAprPct": -11.41
     },
     {
       "venue": "Binance",
       "symbol": "ETH",
-      "markPrice": 1631.06,
-      "indexPrice": 1632.69186047,
-      "basisBps": -9.99,
-      "fundingRate8hBps": 0.5958,
-      "fundingAprPct": 6.52
+      "markPrice": 1574.70415504,
+      "indexPrice": 1574.87372093,
+      "basisBps": -1.08,
+      "fundingRate8hBps": 0.2225,
+      "fundingAprPct": 2.44
     },
     {
       "venue": "Binance",
       "symbol": "HYPE",
-      "markPrice": 62.4,
-      "indexPrice": 62.443875,
-      "basisBps": -7.03,
-      "fundingRate8hBps": 0.3211,
-      "fundingAprPct": 3.52
+      "markPrice": 64.215,
+      "indexPrice": 64.215375,
+      "basisBps": -0.06,
+      "fundingRate8hBps": 0.2438,
+      "fundingAprPct": 2.67
+    },
+    {
+      "venue": "Binance",
+      "symbol": "SOL",
+      "markPrice": 66.51,
+      "indexPrice": 66.54727307,
+      "basisBps": -5.6,
+      "fundingRate8hBps": -1.8426,
+      "fundingAprPct": -20.18
+    },
+    {
+      "venue": "Binance",
+      "symbol": "BTC",
+      "markPrice": 52954.05656522,
+      "indexPrice": 52964.4576087,
+      "basisBps": -1.96,
+      "fundingRate8hBps": -0.2085,
+      "fundingAprPct": -2.28
+    },
+    {
+      "venue": "Binance",
+      "symbol": "XRP",
+      "markPrice": 0.88340827,
+      "indexPrice": 0.88374993,
+      "basisBps": -3.87,
+      "fundingRate8hBps": 0.4332,
+      "fundingAprPct": 4.74
     },
     {
       "venue": "Binance",
       "symbol": "LINK",
-      "markPrice": 8.774,
-      "indexPrice": 8.78020875,
-      "basisBps": -7.07,
+      "markPrice": 8.594,
+      "indexPrice": 8.59672412,
+      "basisBps": -3.17,
       "fundingRate8hBps": 1,
       "fundingAprPct": 10.95
     },
     {
       "venue": "Binance",
-      "symbol": "OP",
-      "markPrice": 0.07253,
-      "indexPrice": 0.07259605,
-      "basisBps": -9.1,
-      "fundingRate8hBps": 0.0095,
-      "fundingAprPct": 0.1
-    },
-    {
-      "venue": "Binance",
       "symbol": "ARB",
-      "markPrice": 0.11662937,
-      "indexPrice": 0.11662949,
-      "basisBps": -0.01,
-      "fundingRate8hBps": 0.2294,
-      "fundingAprPct": 2.51
+      "markPrice": 0.11907,
+      "indexPrice": 0.1191778,
+      "basisBps": -9.05,
+      "fundingRate8hBps": 0.6185,
+      "fundingAprPct": 6.77
     },
     {
       "venue": "Binance",
-      "symbol": "AVAX",
-      "markPrice": 6.299,
-      "indexPrice": 6.3056787,
-      "basisBps": -10.59,
-      "fundingRate8hBps": -1.9682,
-      "fundingAprPct": -21.55
+      "symbol": "DOGE",
+      "markPrice": 0.05616,
+      "indexPrice": 0.05616268,
+      "basisBps": -0.48,
+      "fundingRate8hBps": 0.7172,
+      "fundingAprPct": 7.85
     },
     {
       "venue": "Binance",
-      "symbol": "SOL",
-      "markPrice": 69.66,
-      "indexPrice": 69.71656631,
-      "basisBps": -8.11,
-      "fundingRate8hBps": -1.1066,
-      "fundingAprPct": -12.12
+      "symbol": "AAVE",
+      "markPrice": 90.94,
+      "indexPrice": 90.96584826,
+      "basisBps": -2.84,
+      "fundingRate8hBps": 0.176,
+      "fundingAprPct": 1.93
     },
     {
       "venue": "Binance",
       "symbol": "SUI",
-      "markPrice": 0.65139148,
-      "indexPrice": 0.65194779,
-      "basisBps": -8.53,
-      "fundingRate8hBps": -0.0011,
-      "fundingAprPct": -0.01
+      "markPrice": 0.64178232,
+      "indexPrice": 0.64196321,
+      "basisBps": -2.82,
+      "fundingRate8hBps": -0.1769,
+      "fundingAprPct": -1.94
     },
     {
-      "venue": "Bybit",
-      "symbol": "HYPE",
-      "markPrice": 62.404,
-      "indexPrice": 62.433,
-      "basisBps": -4.64,
-      "fundingRate8hBps": 1,
-      "fundingAprPct": 10.95,
-      "openInterestUsd": 201942080
-    },
-    {
-      "venue": "Bybit",
-      "symbol": "DOGE",
-      "markPrice": 0.057,
-      "indexPrice": 0.05704,
-      "basisBps": -7.01,
-      "fundingRate8hBps": 0.3774,
-      "fundingAprPct": 4.13,
-      "openInterestUsd": 71734134
-    },
-    {
-      "venue": "Bybit",
-      "symbol": "AVAX",
-      "markPrice": 6.298,
-      "indexPrice": 6.301,
-      "basisBps": -4.76,
-      "fundingRate8hBps": -2.2528,
-      "fundingAprPct": -24.67,
-      "openInterestUsd": 34145482
-    },
-    {
-      "venue": "Bybit",
-      "symbol": "LINK",
-      "markPrice": 8.772,
-      "indexPrice": 8.775,
-      "basisBps": -3.42,
-      "fundingRate8hBps": 0.3711,
-      "fundingAprPct": 4.06,
-      "openInterestUsd": 40408030
-    },
-    {
-      "venue": "Bybit",
+      "venue": "Binance",
       "symbol": "OP",
-      "markPrice": 0.07245,
-      "indexPrice": 0.0725,
-      "basisBps": -6.9,
-      "fundingRate8hBps": 0.3251,
-      "fundingAprPct": 3.56,
-      "openInterestUsd": 6607049
-    },
-    {
-      "venue": "Bybit",
-      "symbol": "XRP",
-      "markPrice": 0.9141,
-      "indexPrice": 0.9142,
-      "basisBps": -1.09,
-      "fundingRate8hBps": -0.3535,
-      "fundingAprPct": -3.87,
-      "openInterestUsd": 174200826
-    },
-    {
-      "venue": "Bybit",
-      "symbol": "ARB",
-      "markPrice": 0.11658,
-      "indexPrice": 0.11667,
-      "basisBps": -7.71,
-      "fundingRate8hBps": 0.7512,
-      "fundingAprPct": 8.23,
-      "openInterestUsd": 14840695
+      "markPrice": 0.07354,
+      "indexPrice": 0.07356447,
+      "basisBps": -3.33,
+      "fundingRate8hBps": 0.6766,
+      "fundingAprPct": 7.41
     },
     {
       "venue": "Bybit",
       "symbol": "SOL",
-      "markPrice": 69.629,
-      "indexPrice": 69.682,
-      "basisBps": -7.61,
-      "fundingRate8hBps": 0.0975,
-      "fundingAprPct": 1.07,
-      "openInterestUsd": 373418001
+      "markPrice": 66.53,
+      "indexPrice": 66.59,
+      "basisBps": -9.01,
+      "fundingRate8hBps": -0.7852,
+      "fundingAprPct": -8.6,
+      "openInterestUsd": 377687078
     },
     {
       "venue": "Bybit",
-      "symbol": "BTC",
-      "markPrice": 58159.31,
-      "indexPrice": 58206.12,
-      "basisBps": -8.04,
-      "fundingRate8hBps": 0.3826,
-      "fundingAprPct": 4.19,
-      "openInterestUsd": 4285965263
+      "symbol": "AVAX",
+      "markPrice": 6.205,
+      "indexPrice": 6.209,
+      "basisBps": -6.44,
+      "fundingRate8hBps": -0.0307,
+      "fundingAprPct": -0.34,
+      "openInterestUsd": 31480960
+    },
+    {
+      "venue": "Bybit",
+      "symbol": "ARB",
+      "markPrice": 0.11925,
+      "indexPrice": 0.11929,
+      "basisBps": -3.35,
+      "fundingRate8hBps": 1,
+      "fundingAprPct": 10.95,
+      "openInterestUsd": 15888806
+    },
+    {
+      "venue": "Bybit",
+      "symbol": "XRP",
+      "markPrice": 0.8841,
+      "indexPrice": 0.8843,
+      "basisBps": -2.26,
+      "fundingRate8hBps": 1,
+      "fundingAprPct": 10.95,
+      "openInterestUsd": 158391812
     },
     {
       "venue": "Bybit",
       "symbol": "ETH",
-      "markPrice": 1630.59,
-      "indexPrice": 1631.46,
-      "basisBps": -5.33,
-      "fundingRate8hBps": 0.6818,
-      "fundingAprPct": 7.47,
-      "openInterestUsd": 1246202263
+      "markPrice": 1575.01,
+      "indexPrice": 1576.06,
+      "basisBps": -6.66,
+      "fundingRate8hBps": 0.4307,
+      "fundingAprPct": 4.72,
+      "openInterestUsd": 1215412127
     },
     {
       "venue": "Bybit",
-      "symbol": "SUI",
-      "markPrice": 0.65092,
-      "indexPrice": 0.65148,
-      "basisBps": -8.6,
-      "fundingRate8hBps": 0.6777,
-      "fundingAprPct": 7.42,
-      "openInterestUsd": 45033184
+      "symbol": "BTC",
+      "markPrice": 52985.78,
+      "indexPrice": 53026.62,
+      "basisBps": -7.7,
+      "fundingRate8hBps": 0.0926,
+      "fundingAprPct": 1.01,
+      "openInterestUsd": 4005297108
+    },
+    {
+      "venue": "Bybit",
+      "symbol": "OP",
+      "markPrice": 0.07357,
+      "indexPrice": 0.07361,
+      "basisBps": -5.43,
+      "fundingRate8hBps": 1,
+      "fundingAprPct": 10.95,
+      "openInterestUsd": 6399736
     },
     {
       "venue": "Bybit",
       "symbol": "AAVE",
-      "markPrice": 93.98,
-      "indexPrice": 94.05,
-      "basisBps": -7.44,
-      "fundingRate8hBps": 0.9243,
-      "fundingAprPct": 10.12,
-      "openInterestUsd": 32342787
+      "markPrice": 90.98,
+      "indexPrice": 91.07,
+      "basisBps": -9.88,
+      "fundingRate8hBps": 1,
+      "fundingAprPct": 10.95,
+      "openInterestUsd": 31762034
     },
     {
-      "venue": "OKX",
-      "symbol": "XRP",
-      "markPrice": 0.914066,
-      "indexPrice": 0.91465,
-      "basisBps": 0,
-      "fundingRate8hBps": -1.0272,
-      "fundingAprPct": -11.25
+      "venue": "Bybit",
+      "symbol": "HYPE",
+      "markPrice": 64.242,
+      "indexPrice": 64.318,
+      "basisBps": -11.82,
+      "fundingRate8hBps": 1,
+      "fundingAprPct": 10.95,
+      "openInterestUsd": 200864633
     },
     {
-      "venue": "OKX",
-      "symbol": "OP",
-      "markPrice": 0.07253,
-      "indexPrice": 0.07256,
-      "basisBps": 0,
-      "fundingRate8hBps": 0.5195,
-      "fundingAprPct": 5.69
+      "venue": "Bybit",
+      "symbol": "DOGE",
+      "markPrice": 0.05616,
+      "indexPrice": 0.05622,
+      "basisBps": -10.67,
+      "fundingRate8hBps": 0.0477,
+      "fundingAprPct": 0.52,
+      "openInterestUsd": 65762723
     },
     {
-      "venue": "OKX",
+      "venue": "Bybit",
       "symbol": "SUI",
-      "markPrice": 0.65126,
-      "indexPrice": 0.6518,
-      "basisBps": 0,
-      "fundingRate8hBps": 0.8292,
-      "fundingAprPct": 9.08
+      "markPrice": 0.6418,
+      "indexPrice": 0.64228,
+      "basisBps": -7.47,
+      "fundingRate8hBps": 0.3264,
+      "fundingAprPct": 3.57,
+      "openInterestUsd": 42338391
+    },
+    {
+      "venue": "Bybit",
+      "symbol": "LINK",
+      "markPrice": 8.595,
+      "indexPrice": 8.601,
+      "basisBps": -6.98,
+      "fundingRate8hBps": 0.8632,
+      "fundingAprPct": 9.45,
+      "openInterestUsd": 38837142
     },
     {
       "venue": "OKX",
-      "symbol": "ARB",
-      "markPrice": 0.11659,
-      "indexPrice": 0.11672,
+      "symbol": "ETH",
+      "markPrice": 1573.9,
+      "indexPrice": 1574.02,
       "basisBps": 0,
-      "fundingRate8hBps": 0.6716,
-      "fundingAprPct": 7.35
+      "fundingRate8hBps": -0.3377,
+      "fundingAprPct": -3.7
     },
     {
       "venue": "OKX",
       "symbol": "BTC",
-      "markPrice": 58187,
-      "indexPrice": 58226.4,
+      "markPrice": 52941,
+      "indexPrice": 52950.7,
       "basisBps": 0,
-      "fundingRate8hBps": 0.5217,
-      "fundingAprPct": 5.71
+      "fundingRate8hBps": 0.1392,
+      "fundingAprPct": 1.52
     },
     {
       "venue": "OKX",
-      "symbol": "HYPE",
-      "markPrice": 62.349,
-      "indexPrice": 62.385,
+      "symbol": "XRP",
+      "markPrice": 0.88299,
+      "indexPrice": 0.883336,
       "basisBps": 0,
-      "fundingRate8hBps": -0.5133,
-      "fundingAprPct": -5.62
+      "fundingRate8hBps": 0.983,
+      "fundingAprPct": 10.76
     },
     {
       "venue": "OKX",
-      "symbol": "LINK",
-      "markPrice": 8.7725,
-      "indexPrice": 8.776,
+      "symbol": "ARB",
+      "markPrice": 0.11903,
+      "indexPrice": 0.11911,
       "basisBps": 0,
       "fundingRate8hBps": 1,
       "fundingAprPct": 10.95
@@ -1307,47 +1439,74 @@
     {
       "venue": "OKX",
       "symbol": "SOL",
-      "markPrice": 69.668,
-      "indexPrice": 69.722,
+      "markPrice": 66.493,
+      "indexPrice": 66.52,
       "basisBps": 0,
-      "fundingRate8hBps": -0.3592,
-      "fundingAprPct": -3.93
+      "fundingRate8hBps": -1.2408,
+      "fundingAprPct": -13.59
     },
     {
       "venue": "OKX",
       "symbol": "DOGE",
-      "markPrice": 0.057019,
-      "indexPrice": 0.057055,
+      "markPrice": 0.056117,
+      "indexPrice": 0.056154,
       "basisBps": 0,
-      "fundingRate8hBps": 0.3865,
-      "fundingAprPct": 4.23
+      "fundingRate8hBps": 0.2957,
+      "fundingAprPct": 3.24
     },
     {
       "venue": "OKX",
-      "symbol": "ETH",
-      "markPrice": 1631.3,
-      "indexPrice": 1632.24,
+      "symbol": "OP",
+      "markPrice": 0.0735,
+      "indexPrice": 0.07358,
       "basisBps": 0,
-      "fundingRate8hBps": 0.4415,
-      "fundingAprPct": 4.83
+      "fundingRate8hBps": 0.472,
+      "fundingAprPct": 5.17
     },
     {
       "venue": "OKX",
-      "symbol": "AVAX",
-      "markPrice": 6.2982,
-      "indexPrice": 6.3045,
+      "symbol": "SUI",
+      "markPrice": 0.64125,
+      "indexPrice": 0.64165,
       "basisBps": 0,
-      "fundingRate8hBps": -2.1778,
-      "fundingAprPct": -23.85
+      "fundingRate8hBps": 0.4658,
+      "fundingAprPct": 5.1
+    },
+    {
+      "venue": "OKX",
+      "symbol": "LINK",
+      "markPrice": 8.5939,
+      "indexPrice": 8.594,
+      "basisBps": 0,
+      "fundingRate8hBps": 1,
+      "fundingAprPct": 10.95
     },
     {
       "venue": "OKX",
       "symbol": "AAVE",
-      "markPrice": 94.003,
-      "indexPrice": 94.0723,
+      "markPrice": 90.926,
+      "indexPrice": 90.9513,
+      "basisBps": 0,
+      "fundingRate8hBps": 0.5291,
+      "fundingAprPct": 5.79
+    },
+    {
+      "venue": "OKX",
+      "symbol": "HYPE",
+      "markPrice": 64.006,
+      "indexPrice": 64.0755,
       "basisBps": 0,
       "fundingRate8hBps": 1,
       "fundingAprPct": 10.95
+    },
+    {
+      "venue": "OKX",
+      "symbol": "AVAX",
+      "markPrice": 6.2001,
+      "indexPrice": 6.2025,
+      "basisBps": 0,
+      "fundingRate8hBps": -0.6261,
+      "fundingAprPct": -6.86
     }
   ],
   "markets": [
@@ -1362,52 +1521,52 @@
       "unit": "USD",
       "durationSecs": 1000624,
       "targetExpiryUtc": "2026-12-14T18:00:01.000Z",
-      "hoursRemaining": 276.64,
+      "hoursRemaining": 267.06,
       "initialPriceBps": 2303,
       "depositUsdcHuman": 150,
       "pythOracleAccount": "7UVimffxr9ow1uXYxsr4LHAcV58mLzhmwaeKvJ1pjLiE",
       "marketPda": "GvYAwPQb9zLp4Av8rbQQqFjuukPmMJjNMAjEW7PZkCHt",
       "explorerMarketUrl": "https://explorer.solana.com/address/GvYAwPQb9zLp4Av8rbQQqFjuukPmMJjNMAjEW7PZkCHt?cluster=devnet",
       "resolutionRule": "YES if on-chain Solana Pyth PriceUpdateV2 SOL/USD >= $80.00 at Dec 14 18:00 UTC.",
-      "poolProbYes": 0.2609,
-      "fairProbYes": 0.1391,
-      "fairLeverageYes": 7.19,
-      "lEff": 193.74,
+      "poolProbYes": 0.2572,
+      "fairProbYes": 0.0733,
+      "fairLeverageYes": 13.64,
+      "lEff": 190.36,
       "onChainSynced": true,
       "onChainReserves": {
         "yesUsdc": 154.81,
         "noUsdc": 30.72,
-        "lEffUsdc": 193.74,
+        "lEffUsdc": 190.36,
         "resolved": false
       },
-      "modelNote": "Digital BS d2=-1.084 (vol=78%, T=277h, drift=-9.7%)",
+      "modelNote": "Digital BS d2=-1.452 (vol=78%, T=267h, drift=-7.9%)",
       "arb": {
         "recommendedSide": "NO",
-        "fairProbYes": 0.1391079639104309,
-        "poolProbYes": 0.2609,
-        "grossEdgeBps": 1217.9203608956911,
-        "netEdgeBps": 1067.0836262018136,
-        "halfKellyFraction": 0.21704897336608078,
-        "suggestedUsdcSize": 10.34,
-        "expectedValueUsdc": 1.29
+        "fairProbYes": 0.07330558876899984,
+        "poolProbYes": 0.2572,
+        "grossEdgeBps": 1838.9441123100014,
+        "netEdgeBps": 1687.3522755753079,
+        "halfKellyFraction": 0.25,
+        "suggestedUsdcSize": 16.06,
+        "expectedValueUsdc": 3.13
       },
       "sampleSwap": {
         "programId": "GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y",
         "collateralMint": "3WQ8hCqTNwjrh8WzE2XyoZoUrd1miPcwWfMkmFPUMEWZ",
         "marketPda": "GvYAwPQb9zLp4Av8rbQQqFjuukPmMJjNMAjEW7PZkCHt",
         "direction": "usdcToNo",
-        "amountInMicro": "10340000",
-        "minOutputMicro": "13405037",
+        "amountInMicro": "16060000",
+        "minOutputMicro": "20555726",
         "quote": {
           "direction": "usdcToNo",
-          "amountIn": 10.34,
-          "feeUsdc": 0.2068,
-          "amountOut": 13.506334240933699,
-          "minOutWithSlippage": 13.405036734126696,
-          "priceBefore": 0.2609,
-          "priceAfter": 0.23876309791516037,
-          "effectiveAvgPrice": 0.7655667196997482,
-          "priceImpactBps": 221.3690208483965
+          "amountIn": 16.06,
+          "feeUsdc": 0.3212,
+          "amountOut": 20.711058504534314,
+          "minOutWithSlippage": 20.555725565750308,
+          "priceBefore": 0.2572,
+          "priceAfter": 0.22338788752160577,
+          "effectiveAvgPrice": 0.7754311541577631,
+          "priceImpactBps": 338.1211247839422
         }
       },
       "settlement": null
@@ -1423,34 +1582,34 @@
       "unit": "BPS_8H",
       "durationSecs": 1087024,
       "targetExpiryUtc": "2026-12-15T18:00:05.000Z",
-      "hoursRemaining": 300.64,
+      "hoursRemaining": 291.06,
       "initialPriceBps": 4600,
       "depositUsdcHuman": 130,
       "pythOracleAccount": "7UVimffxr9ow1uXYxsr4LHAcV58mLzhmwaeKvJ1pjLiE",
       "marketPda": "2erP2h3T7nCPS43qnJiS4u1PyFNqENMqkq6TyxNveEnr",
       "explorerMarketUrl": "https://explorer.solana.com/address/2erP2h3T7nCPS43qnJiS4u1PyFNqENMqkq6TyxNveEnr?cluster=devnet",
       "resolutionRule": "YES if 4-venue mean SOL 8h perp funding (HL/BN/BB/OKX) > +0.50 bps at Dec 15 18:00 UTC.",
-      "poolProbYes": 0.4922,
-      "fairProbYes": 0.0954,
-      "fairLeverageYes": 10.49,
-      "lEff": 287.52,
+      "poolProbYes": 0.492,
+      "fairProbYes": 0.1253,
+      "fairLeverageYes": 7.98,
+      "lEff": 282.9,
       "onChainSynced": true,
       "onChainReserves": {
         "yesUsdc": 117.79,
         "noUsdc": 112.14,
-        "lEffUsdc": 287.52,
+        "lEffUsdc": 282.9,
         "resolved": false
       },
-      "modelNote": "OU funding model (SOL 8h=-0.886 bps, K=0.5 bps, z=-1.31)",
+      "modelNote": "OU funding model (SOL 8h=-0.717 bps, K=0.5 bps, z=-1.15)",
       "arb": {
         "recommendedSide": "NO",
-        "fairProbYes": 0.0953707880485758,
-        "poolProbYes": 0.4922,
-        "grossEdgeBps": 3968.292119514242,
-        "netEdgeBps": 3864.6594664530176,
+        "fairProbYes": 0.12525485282387339,
+        "poolProbYes": 0.492,
+        "grossEdgeBps": 3667.451471761266,
+        "netEdgeBps": 3563.778002373511,
         "halfKellyFraction": 0.25,
-        "suggestedUsdcSize": 55.56,
-        "expectedValueUsdc": 30.4
+        "suggestedUsdcSize": 50.41,
+        "expectedValueUsdc": 25.58
       },
       "sampleSwap": {
         "programId": "GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y",
@@ -1458,17 +1617,17 @@
         "marketPda": "2erP2h3T7nCPS43qnJiS4u1PyFNqENMqkq6TyxNveEnr",
         "direction": "usdcToNo",
         "amountInMicro": "50000000",
-        "minOutputMicro": "85746863",
+        "minOutputMicro": "85589830",
         "quote": {
           "direction": "usdcToNo",
           "amountIn": 50,
           "feeUsdc": 1,
-          "amountOut": 86.39482418305147,
-          "minOutWithSlippage": 85.74686300167859,
-          "priceBefore": 0.4922,
-          "priceAfter": 0.3744707104583752,
-          "effectiveAvgPrice": 0.5787383731930641,
-          "priceImpactBps": 1177.2928954162483
+          "amountOut": 86.2366043656258,
+          "minOutWithSlippage": 85.58982983288361,
+          "priceBefore": 0.492,
+          "priceAfter": 0.37263413625209413,
+          "effectiveAvgPrice": 0.5798001946831081,
+          "priceImpactBps": 1193.6586374790586
         }
       },
       "settlement": null
@@ -1484,52 +1643,52 @@
       "unit": "USD",
       "durationSecs": 1173424,
       "targetExpiryUtc": "2026-12-16T18:00:09.000Z",
-      "hoursRemaining": 324.64,
+      "hoursRemaining": 315.06,
       "initialPriceBps": 2359,
       "depositUsdcHuman": 150,
       "pythOracleAccount": "4cSM2e6rvbGQUFiJbqytoVMi5GgghSMr8LwVrT9VPSPo",
       "marketPda": "8nKscvqagJozbJTJ7oTVAeQeB9sLtuJNxHugkNeJmgTP",
       "explorerMarketUrl": "https://explorer.solana.com/address/8nKscvqagJozbJTJ7oTVAeQeB9sLtuJNxHugkNeJmgTP?cluster=devnet",
       "resolutionRule": "YES if on-chain Solana Pyth PriceUpdateV2 BTC/USD >= $65,000 at Dec 16 18:00 UTC.",
-      "poolProbYes": 0.2851,
-      "fairProbYes": 0.1419,
-      "fairLeverageYes": 7.05,
-      "lEff": 231.11,
+      "poolProbYes": 0.2822,
+      "fairProbYes": 0.0198,
+      "fairLeverageYes": 50.48,
+      "lEff": 227.67,
       "onChainSynced": true,
       "onChainReserves": {
         "yesUsdc": 172.27,
         "noUsdc": 41.07,
-        "lEffUsdc": 231.11,
+        "lEffUsdc": 227.67,
         "resolved": false
       },
-      "modelNote": "Digital BS d2=-1.072 (vol=56%, T=325h, drift=0.9%)",
+      "modelNote": "Digital BS d2=-2.058 (vol=56%, T=315h, drift=2.8%)",
       "arb": {
         "recommendedSide": "NO",
-        "fairProbYes": 0.1419155783845421,
-        "poolProbYes": 0.2851,
-        "grossEdgeBps": 1431.844216154579,
-        "netEdgeBps": 1285.9462569709058,
-        "halfKellyFraction": 0.23768904787466763,
-        "suggestedUsdcSize": 14.86,
-        "expectedValueUsdc": 2.27
+        "fairProbYes": 0.019810327690560514,
+        "poolProbYes": 0.2822,
+        "grossEdgeBps": 2623.896723094395,
+        "netEdgeBps": 2477.406927176027,
+        "halfKellyFraction": 0.25,
+        "suggestedUsdcSize": 28.2,
+        "expectedValueUsdc": 8.19
       },
       "sampleSwap": {
         "programId": "GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y",
         "collateralMint": "3WQ8hCqTNwjrh8WzE2XyoZoUrd1miPcwWfMkmFPUMEWZ",
         "marketPda": "8nKscvqagJozbJTJ7oTVAeQeB9sLtuJNxHugkNeJmgTP",
         "direction": "usdcToNo",
-        "amountInMicro": "14860000",
-        "minOutputMicro": "19817801",
+        "amountInMicro": "28200000",
+        "minOutputMicro": "36844404",
         "quote": {
           "direction": "usdcToNo",
-          "amountIn": 14.86,
-          "feeUsdc": 0.2972,
-          "amountOut": 19.96755771888969,
-          "minOutWithSlippage": 19.81780103599802,
-          "priceBefore": 0.2851,
-          "priceAfter": 0.25650579241118215,
-          "effectiveAvgPrice": 0.7442071889413975,
-          "priceImpactBps": 285.94207588817864
+          "amountIn": 28.2,
+          "feeUsdc": 0.564,
+          "amountOut": 37.12282498537887,
+          "minOutWithSlippage": 36.84440379798853,
+          "priceBefore": 0.2822,
+          "priceAfter": 0.22983999222339635,
+          "effectiveAvgPrice": 0.7596404640839376,
+          "priceImpactBps": 523.6000777660365
         }
       },
       "settlement": null
@@ -1545,52 +1704,52 @@
       "unit": "USD",
       "durationSecs": 1346224,
       "targetExpiryUtc": "2026-12-18T18:00:12.000Z",
-      "hoursRemaining": 372.65,
+      "hoursRemaining": 363.06,
       "initialPriceBps": 1607,
       "depositUsdcHuman": 140,
       "pythOracleAccount": "42amVS4KgzR9rA28tkVYqVXjq9Qa8dcZQMbH5EYFX6XC",
       "marketPda": "9QiytrVK5AWBBPWkRfUwQ9gDxqp5S3gYLuFuBPpzhtnu",
       "explorerMarketUrl": "https://explorer.solana.com/address/9QiytrVK5AWBBPWkRfUwQ9gDxqp5S3gYLuFuBPpzhtnu?cluster=devnet",
       "resolutionRule": "YES if on-chain Solana Pyth PriceUpdateV2 ETH/USD >= $1,850 at Dec 18 18:00 UTC.",
-      "poolProbYes": 0.3049,
-      "fairProbYes": 0.1734,
-      "fairLeverageYes": 5.77,
-      "lEff": 181.05,
+      "poolProbYes": 0.3026,
+      "fairProbYes": 0.1108,
+      "fairLeverageYes": 9.02,
+      "lEff": 178.7,
       "onChainSynced": true,
       "onChainReserves": {
         "yesUsdc": 127.62,
         "noUsdc": 35.24,
-        "lEffUsdc": 181.05,
+        "lEffUsdc": 178.7,
         "resolved": false
       },
-      "modelNote": "Digital BS d2=-0.941 (vol=68%, T=373h, drift=7.4%)",
+      "modelNote": "Digital BS d2=-1.222 (vol=68%, T=363h, drift=3.6%)",
       "arb": {
         "recommendedSide": "NO",
-        "fairProbYes": 0.173398853190192,
-        "poolProbYes": 0.3049,
-        "grossEdgeBps": 1315.01146809808,
-        "netEdgeBps": 1173.1543252409372,
-        "halfKellyFraction": 0.20177101416920296,
-        "suggestedUsdcSize": 10.62,
-        "expectedValueUsdc": 1.51
+        "fairProbYes": 0.11083316073334015,
+        "poolProbYes": 0.3026,
+        "grossEdgeBps": 1917.6683926665983,
+        "netEdgeBps": 1775.3418620543537,
+        "halfKellyFraction": 0.25,
+        "suggestedUsdcSize": 15.86,
+        "expectedValueUsdc": 3.39
       },
       "sampleSwap": {
         "programId": "GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y",
         "collateralMint": "3WQ8hCqTNwjrh8WzE2XyoZoUrd1miPcwWfMkmFPUMEWZ",
         "marketPda": "9QiytrVK5AWBBPWkRfUwQ9gDxqp5S3gYLuFuBPpzhtnu",
         "direction": "usdcToNo",
-        "amountInMicro": "10620000",
-        "minOutputMicro": "14567220",
+        "amountInMicro": "15860000",
+        "minOutputMicro": "21482604",
         "quote": {
           "direction": "usdcToNo",
-          "amountIn": 10.62,
-          "feeUsdc": 0.21239999999999998,
-          "amountOut": 14.677300020735526,
-          "minOutWithSlippage": 14.56722027058001,
-          "priceBefore": 0.3049,
-          "priceAfter": 0.2771172642129785,
-          "effectiveAvgPrice": 0.7235663224841402,
-          "priceImpactBps": 277.82735787021505
+          "amountIn": 15.86,
+          "feeUsdc": 0.3172,
+          "amountOut": 21.644940577090996,
+          "minOutWithSlippage": 21.482603522762815,
+          "priceBefore": 0.3026,
+          "priceAfter": 0.2617167231908926,
+          "effectiveAvgPrice": 0.7327347443395721,
+          "priceImpactBps": 408.8327680910736
         }
       },
       "settlement": null
@@ -1606,52 +1765,52 @@
       "unit": "USD",
       "durationSecs": 1432624,
       "targetExpiryUtc": "2026-12-19T18:00:16.000Z",
-      "hoursRemaining": 396.65,
+      "hoursRemaining": 387.06,
       "initialPriceBps": 7227,
       "depositUsdcHuman": 140,
       "pythOracleAccount": "7UVimffxr9ow1uXYxsr4LHAcV58mLzhmwaeKvJ1pjLiE",
       "marketPda": "HFrPmVHpNkRQC5rFQq3L6N8V9mkng3XARhJtUENr8jW3",
       "explorerMarketUrl": "https://explorer.solana.com/address/HFrPmVHpNkRQC5rFQq3L6N8V9mkng3XARhJtUENr8jW3?cluster=devnet",
       "resolutionRule": "YES if Pyth V2 SOL/USD settles >= $62.00 at Dec 19 18:00 UTC (NO shields 5x LONG perps).",
-      "poolProbYes": 0.6774,
-      "fairProbYes": 0.7248,
-      "fairLeverageYes": 1.38,
-      "lEff": 200.22,
+      "poolProbYes": 0.6794,
+      "fairProbYes": 0.6243,
+      "fairLeverageYes": 1.6,
+      "lEff": 197.78,
       "onChainSynced": true,
       "onChainReserves": {
         "yesUsdc": 42.22,
         "noUsdc": 134.39,
-        "lEffUsdc": 200.22,
+        "lEffUsdc": 197.78,
         "resolved": false
       },
-      "modelNote": "Digital BS d2=0.597 (vol=78%, T=397h, drift=-9.7%)",
+      "modelNote": "Digital BS d2=0.317 (vol=78%, T=387h, drift=-7.9%)",
       "arb": {
-        "recommendedSide": "YES",
-        "fairProbYes": 0.7247591563508274,
-        "poolProbYes": 0.6774,
-        "grossEdgeBps": 473.59156350827436,
-        "netEdgeBps": 335.3466655490911,
-        "halfKellyFraction": 0.05430266560444634,
+        "recommendedSide": "NO",
+        "fairProbYes": 0.6243314645243351,
+        "poolProbYes": 0.6794,
+        "grossEdgeBps": 550.6853547566493,
+        "netEdgeBps": 485.256783328078,
+        "halfKellyFraction": 0.03605942126641769,
         "suggestedUsdcSize": 5,
-        "expectedValueUsdc": 0.19
+        "expectedValueUsdc": 0.51
       },
       "sampleSwap": {
         "programId": "GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y",
         "collateralMint": "3WQ8hCqTNwjrh8WzE2XyoZoUrd1miPcwWfMkmFPUMEWZ",
         "marketPda": "HFrPmVHpNkRQC5rFQq3L6N8V9mkng3XARhJtUENr8jW3",
-        "direction": "usdcToYes",
+        "direction": "usdcToNo",
         "amountInMicro": "10000000",
-        "minOutputMicro": "14096693",
+        "minOutputMicro": "28054007",
         "quote": {
-          "direction": "usdcToYes",
+          "direction": "usdcToNo",
           "amountIn": 10,
           "feeUsdc": 0.2,
-          "amountOut": 14.203217218014746,
-          "minOutWithSlippage": 14.096693088879636,
-          "priceBefore": 0.6774,
-          "priceAfter": 0.7024218311301123,
-          "effectiveAvgPrice": 0.7040658356837937,
-          "priceImpactBps": 250.2183113011225
+          "amountOut": 28.266002241863223,
+          "minOutWithSlippage": 28.05400722504925,
+          "priceBefore": 0.6794,
+          "priceAfter": 0.6266921903962134,
+          "effectiveAvgPrice": 0.3537819007595474,
+          "priceImpactBps": 527.0780960378663
         }
       },
       "settlement": null
@@ -1667,34 +1826,34 @@
       "unit": "USD",
       "durationSecs": 1605424,
       "targetExpiryUtc": "2026-12-21T18:00:20.000Z",
-      "hoursRemaining": 444.65,
+      "hoursRemaining": 435.06,
       "initialPriceBps": 5400,
       "depositUsdcHuman": 130,
       "pythOracleAccount": "4cSM2e6rvbGQUFiJbqytoVMi5GgghSMr8LwVrT9VPSPo",
       "marketPda": "8JzPjgtC7du97hT1SkVzDqLtow5XiQFzMfNH8xnBygxb",
       "explorerMarketUrl": "https://explorer.solana.com/address/8JzPjgtC7du97hT1SkVzDqLtow5XiQFzMfNH8xnBygxb?cluster=devnet",
       "resolutionRule": "YES if HL+Bybit BTC perp OI > $6.5B and mean 8h funding > 0 bps at Dec 21 18:00 UTC.",
-      "poolProbYes": 0.5524,
+      "poolProbYes": 0.553,
       "fairProbYes": 0.995,
       "fairLeverageYes": 1.01,
-      "lEff": 287.72,
+      "lEff": 284.6,
       "onChainSynced": true,
       "onChainReserves": {
         "yesUsdc": 96.98,
         "noUsdc": 134.89,
-        "lEffUsdc": 287.72,
+        "lEffUsdc": 284.6,
         "resolved": false
       },
-      "modelNote": "Digital BS d2=72.070 (vol=56%, T=445h, drift=0.9%)",
+      "modelNote": "Digital BS d2=72.036 (vol=56%, T=435h, drift=2.8%)",
       "arb": {
         "recommendedSide": "YES",
         "fairProbYes": 0.995,
-        "poolProbYes": 0.5524,
-        "grossEdgeBps": 4426,
-        "netEdgeBps": 4313.265306122449,
+        "poolProbYes": 0.553,
+        "grossEdgeBps": 4419.999999999999,
+        "netEdgeBps": 4307.142857142856,
         "halfKellyFraction": 0.25,
-        "suggestedUsdcSize": 62.05,
-        "expectedValueUsdc": 35.8
+        "suggestedUsdcSize": 61.29,
+        "expectedValueUsdc": 35.29
       },
       "sampleSwap": {
         "programId": "GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y",
@@ -1702,17 +1861,17 @@
         "marketPda": "8JzPjgtC7du97hT1SkVzDqLtow5XiQFzMfNH8xnBygxb",
         "direction": "usdcToYes",
         "amountInMicro": "50000000",
-        "minOutputMicro": "80137516",
+        "minOutputMicro": "79996631",
         "quote": {
           "direction": "usdcToYes",
           "amountIn": 50,
           "feeUsdc": 1,
-          "amountOut": 80.74308924383774,
-          "minOutWithSlippage": 80.13751607450897,
-          "priceBefore": 0.5524,
-          "priceAfter": 0.6599614308891656,
-          "effectiveAvgPrice": 0.6192480429997415,
-          "priceImpactBps": 1075.6143088916558
+          "amountOut": 80.60113933775625,
+          "minOutWithSlippage": 79.99663079272308,
+          "priceBefore": 0.553,
+          "priceAfter": 0.661460661052908,
+          "effectiveAvgPrice": 0.6203386256176449,
+          "priceImpactBps": 1084.6066105290797
         }
       },
       "settlement": null
@@ -1728,113 +1887,52 @@
       "unit": "USD",
       "durationSecs": 259200,
       "targetExpiryUtc": "2026-12-04T13:30:36.000Z",
-      "hoursRemaining": 32.15,
+      "hoursRemaining": 22.57,
       "initialPriceBps": 4100,
       "depositUsdcHuman": 200,
       "pythOracleAccount": "4cSM2e6rvbGQUFiJbqytoVMi5GgghSMr8LwVrT9VPSPo",
       "marketPda": "4mFJ7LTKeedQL29NWM5yEnaFbMdYaZnNdvkm1BvdNT9Q",
       "explorerMarketUrl": "https://explorer.solana.com/address/4mFJ7LTKeedQL29NWM5yEnaFbMdYaZnNdvkm1BvdNT9Q?cluster=devnet",
       "resolutionRule": "Resolves YES iff Solana Pyth BTC/USD PriceUpdateV2 >= $62,500 at T_expiry.",
-      "poolProbYes": 0.3256,
-      "fairProbYes": 0.0177,
-      "fairLeverageYes": 56.61,
-      "lEff": 255.55,
+      "poolProbYes": 0.2948,
+      "fairProbYes": 0.005,
+      "fairLeverageYes": 200,
+      "lEff": 214.09,
       "onChainSynced": true,
       "onChainReserves": {
         "yesUsdc": 169.95,
         "noUsdc": 54.44,
-        "lEffUsdc": 255.55,
+        "lEffUsdc": 214.09,
         "resolved": false
       },
-      "modelNote": "Digital BS d2=-2.105 (vol=56%, T=32h, drift=0.9%)",
+      "modelNote": "Digital BS d2=-6.157 (vol=56%, T=23h, drift=2.8%)",
       "arb": {
         "recommendedSide": "NO",
-        "fairProbYes": 0.017665019079969424,
-        "poolProbYes": 0.3256,
-        "grossEdgeBps": 3079.3498092003056,
-        "netEdgeBps": 2941.717156139081,
+        "fairProbYes": 0.005,
+        "poolProbYes": 0.2948,
+        "grossEdgeBps": 2898,
+        "netEdgeBps": 2754.0816326530603,
         "halfKellyFraction": 0.25,
-        "suggestedUsdcSize": 37.59,
-        "expectedValueUsdc": 13.39
+        "suggestedUsdcSize": 29.48,
+        "expectedValueUsdc": 9.59
       },
       "sampleSwap": {
         "programId": "GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y",
         "collateralMint": "3WQ8hCqTNwjrh8WzE2XyoZoUrd1miPcwWfMkmFPUMEWZ",
         "marketPda": "4mFJ7LTKeedQL29NWM5yEnaFbMdYaZnNdvkm1BvdNT9Q",
         "direction": "usdcToNo",
-        "amountInMicro": "37590000",
-        "minOutputMicro": "51512755",
+        "amountInMicro": "29480000",
+        "minOutputMicro": "38973077",
         "quote": {
           "direction": "usdcToNo",
-          "amountIn": 37.59,
-          "feeUsdc": 0.7518000000000001,
-          "amountOut": 51.90202014562991,
-          "minOutWithSlippage": 51.51275499453769,
-          "priceBefore": 0.3256,
-          "priceAfter": 0.2561710105564417,
-          "effectiveAvgPrice": 0.7242492661080946,
-          "priceImpactBps": 694.2898944355829
-        }
-      },
-      "settlement": null
-    },
-    {
-      "id": "sol-liq-shield-vault",
-      "wave": 1,
-      "status": "LIVE_DAY1",
-      "kind": "commitment_vault",
-      "name": "Crowd Vault: SOL Holds Above $69.00 (48h Perp Liq Shield)",
-      "asset": "SOL",
-      "strikeOrThreshold": 69,
-      "unit": "USD",
-      "durationSecs": 172800,
-      "targetExpiryUtc": "2026-12-03T13:30:40.000Z",
-      "hoursRemaining": 8.15,
-      "initialPriceBps": 7200,
-      "depositUsdcHuman": 250,
-      "pythOracleAccount": "7UVimffxr9ow1uXYxsr4LHAcV58mLzhmwaeKvJ1pjLiE",
-      "marketPda": "2zeVJPBKvHWKM588KzzNvAoWwPxSdmjDii99UKCuGa4W",
-      "explorerMarketUrl": "https://explorer.solana.com/address/2zeVJPBKvHWKM588KzzNvAoWwPxSdmjDii99UKCuGa4W?cluster=devnet",
-      "resolutionRule": "Commitment Vault at 250 mUSDC; NO tokens act as 1-tap liquidation insurance if SOL < $69.00.",
-      "poolProbYes": 0.8356,
-      "fairProbYes": 0.6616,
-      "fairLeverageYes": 1.51,
-      "lEff": 136.24,
-      "onChainSynced": true,
-      "onChainReserves": {
-        "yesUsdc": 14.4,
-        "noUsdc": 147.46,
-        "lEffUsdc": 136.24,
-        "resolved": false
-      },
-      "modelNote": "Digital BS d2=0.417 (vol=78%, T=8h, drift=-9.7%)",
-      "arb": {
-        "recommendedSide": "NO",
-        "fairProbYes": 0.6615658178350078,
-        "poolProbYes": 0.8356,
-        "grossEdgeBps": 1740.3418216499222,
-        "netEdgeBps": 1706.790801241759,
-        "halfKellyFraction": 0.10254137967244506,
-        "suggestedUsdcSize": 11.63,
-        "expectedValueUsdc": 6.08
-      },
-      "sampleSwap": {
-        "programId": "GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y",
-        "collateralMint": "3WQ8hCqTNwjrh8WzE2XyoZoUrd1miPcwWfMkmFPUMEWZ",
-        "marketPda": "2zeVJPBKvHWKM588KzzNvAoWwPxSdmjDii99UKCuGa4W",
-        "direction": "usdcToNo",
-        "amountInMicro": "11630000",
-        "minOutputMicro": "51939786",
-        "quote": {
-          "direction": "usdcToNo",
-          "amountIn": 11.63,
-          "feeUsdc": 0.23260000000000003,
-          "amountOut": 52.33227835973554,
-          "minOutWithSlippage": 51.93978627203752,
-          "priceBefore": 0.8356,
-          "priceAfter": 0.7232138530176868,
-          "effectiveAvgPrice": 0.22223377931407098,
-          "priceImpactBps": 1123.861469823132
+          "amountIn": 29.48,
+          "feeUsdc": 0.5896,
+          "amountOut": 39.267583561264345,
+          "minOutWithSlippage": 38.97307668455486,
+          "priceBefore": 0.2948,
+          "priceAfter": 0.23489149750403765,
+          "effectiveAvgPrice": 0.7507464765181185,
+          "priceImpactBps": 599.0850249596235
         }
       },
       "settlement": null
@@ -1939,6 +2037,57 @@
         "resolveTxUrl": "https://explorer.solana.com/tx/2vzHCoAfjts943gufkcefyMKWV7rpxoDhw73dxjotsRC7eavHog3mo4u2uv7itcyZoahnAeTjAKFKLzzWyJKj4X1?cluster=devnet",
         "claimLpTxUrl": "https://explorer.solana.com/tx/5YRFu9fy4fRiBC8eKGVduA4JpGvRKYcz3e8iRvbRHS9N7Udmeh9Kt63k88W8zsFCZcC7m7LmzcP6uHtoX4P5zAAJ?cluster=devnet",
         "claimWinTxUrl": "https://explorer.solana.com/tx/4YbL4QLQxGiFsombs7uLSd2iSFXHotezu2n52viU3fCx8ukyutrJDzaLzVh1qrhuCpttrGrU79aXxGnKU2ZrK6tc?cluster=devnet"
+      }
+    },
+    {
+      "id": "sol-liq-shield-vault",
+      "wave": 1,
+      "status": "SETTLED",
+      "kind": "commitment_vault",
+      "name": "Crowd Vault: SOL Holds Above $69.00 (48h Perp Liq Shield)",
+      "asset": "SOL",
+      "strikeOrThreshold": 69,
+      "unit": "USD",
+      "durationSecs": 172800,
+      "targetExpiryUtc": "2026-12-03T13:30:40.000Z",
+      "hoursRemaining": 0,
+      "initialPriceBps": 7200,
+      "depositUsdcHuman": 250,
+      "pythOracleAccount": "7UVimffxr9ow1uXYxsr4LHAcV58mLzhmwaeKvJ1pjLiE",
+      "marketPda": "2zeVJPBKvHWKM588KzzNvAoWwPxSdmjDii99UKCuGa4W",
+      "explorerMarketUrl": "https://explorer.solana.com/address/2zeVJPBKvHWKM588KzzNvAoWwPxSdmjDii99UKCuGa4W?cluster=devnet",
+      "resolutionRule": "Commitment Vault at 250 mUSDC; NO tokens act as 1-tap liquidation insurance if SOL < $69.00.",
+      "poolProbYes": 0,
+      "fairProbYes": 0,
+      "fairLeverageYes": 1,
+      "lEff": 576.22,
+      "onChainSynced": true,
+      "onChainReserves": {
+        "yesUsdc": 0,
+        "noUsdc": 0,
+        "lEffUsdc": 0.8,
+        "resolved": true
+      },
+      "modelNote": "Settled NO on Devnet (+306.64 mUSDC redeemed · Pyth V2 + SPL Memo v2)",
+      "arb": {
+        "fairProbYes": 0,
+        "poolProbYes": 0,
+        "grossEdgeBps": 0,
+        "netEdgeBps": 0,
+        "recommendedSide": "HOLD",
+        "kellyFraction": 0,
+        "suggestedUsdcSize": 0,
+        "expectedValueUsdc": 0
+      },
+      "sampleSwap": null,
+      "settlement": {
+        "outcome": "NO",
+        "mUsdcDelta": 306.644,
+        "residualsZero": true,
+        "memoReceipt": "PERPPULSE_RESOLVE:v1|mkt=sol-liq-shield-vault|out=NO|px=63.7393|K=69.0000|sha=67eb2a78c90ce3f6",
+        "resolveTxUrl": "https://explorer.solana.com/tx/5zFzZyUkjFS4UJozPgC3qkbZonbaLK14k82nfrdTQXQCbRLQdD7vQqdoq1sRxwR1gYGvo5d3jAfpj4mnE1PijdaU?cluster=devnet",
+        "claimLpTxUrl": "https://explorer.solana.com/tx/2xEBtSnRFSYupSSznDPUFqqtRAHcRQLKbso8sZQWBMp15ZCgFu8QFSskKtZQrPTshXn1R9PkywxQEKJXkHS3bKTA?cluster=devnet",
+        "claimWinTxUrl": "https://explorer.solana.com/tx/2WAayw4aswAJhWzbeXqo8XvH331NzHb9wrMz8pVQhdkwa6rPky6LNus5C7jRFkagXrbSH3ituM7VcX6tCwPyR8A7?cluster=devnet"
       }
     }
   ],
@@ -2075,8 +2224,8 @@
   "sampleHedge": {
     "marginUsdc": 1000,
     "targetPayoutUsdc": 500,
-    "hedgeCostUsdc": 164.59,
+    "hedgeCostUsdc": 163.57,
     "hedgeTokenSide": "NO",
-    "effectiveNetLeverage": 4.29
+    "effectiveNetLeverage": 4.3
   }
 }
