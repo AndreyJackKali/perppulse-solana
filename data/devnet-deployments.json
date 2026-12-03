@@ -547,6 +547,27 @@
       "marketPda": "9QiytrVK5AWBBPWkRfUwQ9gDxqp5S3gYLuFuBPpzhtnu",
       "signature": "5cDDJE1BtsU2zAqRXYTBS5BgmNjnQvPCztYFhs6FLPSA9iMQHnPx6ivqXHzWGsKYx9JG6sfEv3EfCoA1jZMDyp7C",
       "explorerTxUrl": "https://explorer.solana.com/tx/5cDDJE1BtsU2zAqRXYTBS5BgmNjnQvPCztYFhs6FLPSA9iMQHnPx6ivqXHzWGsKYx9JG6sfEv3EfCoA1jZMDyp7C?cluster=devnet"
+    },
+    {
+      "action": "resolveMarket_no_pythMemoV2",
+      "marketId": "sol-liq-shield-vault",
+      "marketPda": "2zeVJPBKvHWKM588KzzNvAoWwPxSdmjDii99UKCuGa4W",
+      "signature": "5zFzZyUkjFS4UJozPgC3qkbZonbaLK14k82nfrdTQXQCbRLQdD7vQqdoq1sRxwR1gYGvo5d3jAfpj4mnE1PijdaU",
+      "explorerTxUrl": "https://explorer.solana.com/tx/5zFzZyUkjFS4UJozPgC3qkbZonbaLK14k82nfrdTQXQCbRLQdD7vQqdoq1sRxwR1gYGvo5d3jAfpj4mnE1PijdaU?cluster=devnet"
+    },
+    {
+      "action": "claimLpResiduals",
+      "marketId": "sol-liq-shield-vault",
+      "marketPda": "2zeVJPBKvHWKM588KzzNvAoWwPxSdmjDii99UKCuGa4W",
+      "signature": "2xEBtSnRFSYupSSznDPUFqqtRAHcRQLKbso8sZQWBMp15ZCgFu8QFSskKtZQrPTshXn1R9PkywxQEKJXkHS3bKTA",
+      "explorerTxUrl": "https://explorer.solana.com/tx/2xEBtSnRFSYupSSznDPUFqqtRAHcRQLKbso8sZQWBMp15ZCgFu8QFSskKtZQrPTshXn1R9PkywxQEKJXkHS3bKTA?cluster=devnet"
+    },
+    {
+      "action": "claimWinnings",
+      "marketId": "sol-liq-shield-vault",
+      "marketPda": "2zeVJPBKvHWKM588KzzNvAoWwPxSdmjDii99UKCuGa4W",
+      "signature": "2WAayw4aswAJhWzbeXqo8XvH331NzHb9wrMz8pVQhdkwa6rPky6LNus5C7jRFkagXrbSH3ituM7VcX6tCwPyR8A7",
+      "explorerTxUrl": "https://explorer.solana.com/tx/2WAayw4aswAJhWzbeXqo8XvH331NzHb9wrMz8pVQhdkwa6rPky6LNus5C7jRFkagXrbSH3ituM7VcX6tCwPyR8A7?cluster=devnet"
     }
   ],
   "settlementTransactions": [
@@ -599,6 +620,32 @@
       "marketPda": "7nmrDNz46UWbhqj9EnBos9YUWGGy66cwKPzGP26H67oZ",
       "signature": "5WCmF7k7qurg69GrpKfsAzafPeTbHDtvNEQLWPM3hgFD3ETizBtpySpvd4ugjv1u1U8jePP2SWpfNuifiucnpedV",
       "explorerTxUrl": "https://explorer.solana.com/tx/5WCmF7k7qurg69GrpKfsAzafPeTbHDtvNEQLWPM3hgFD3ETizBtpySpvd4ugjv1u1U8jePP2SWpfNuifiucnpedV?cluster=devnet"
+    },
+    {
+      "executedAtUtc": "2026-12-03T13:31:06.340Z",
+      "action": "resolveMarket_no_pythMemoV2",
+      "marketId": "sol-liq-shield-vault",
+      "marketPda": "2zeVJPBKvHWKM588KzzNvAoWwPxSdmjDii99UKCuGa4W",
+      "signature": "5zFzZyUkjFS4UJozPgC3qkbZonbaLK14k82nfrdTQXQCbRLQdD7vQqdoq1sRxwR1gYGvo5d3jAfpj4mnE1PijdaU",
+      "explorerTxUrl": "https://explorer.solana.com/tx/5zFzZyUkjFS4UJozPgC3qkbZonbaLK14k82nfrdTQXQCbRLQdD7vQqdoq1sRxwR1gYGvo5d3jAfpj4mnE1PijdaU?cluster=devnet",
+      "memoReceipt": "PERPPULSE_RESOLVE:v1|mkt=sol-liq-shield-vault|out=NO|px=63.7393|K=69.0000|sha=67eb2a78c90ce3f6",
+      "attestationSha256Hex": "67eb2a78c90ce3f6799b4b608ecd0f111abe5f792eae79b9e4826b0edf2617b6"
+    },
+    {
+      "executedAtUtc": "2026-12-03T13:31:08.783Z",
+      "action": "claimLpResiduals",
+      "marketId": "sol-liq-shield-vault",
+      "marketPda": "2zeVJPBKvHWKM588KzzNvAoWwPxSdmjDii99UKCuGa4W",
+      "signature": "2xEBtSnRFSYupSSznDPUFqqtRAHcRQLKbso8sZQWBMp15ZCgFu8QFSskKtZQrPTshXn1R9PkywxQEKJXkHS3bKTA",
+      "explorerTxUrl": "https://explorer.solana.com/tx/2xEBtSnRFSYupSSznDPUFqqtRAHcRQLKbso8sZQWBMp15ZCgFu8QFSskKtZQrPTshXn1R9PkywxQEKJXkHS3bKTA?cluster=devnet"
+    },
+    {
+      "executedAtUtc": "2026-12-03T13:31:11.948Z",
+      "action": "claimWinnings",
+      "marketId": "sol-liq-shield-vault",
+      "marketPda": "2zeVJPBKvHWKM588KzzNvAoWwPxSdmjDii99UKCuGa4W",
+      "signature": "2WAayw4aswAJhWzbeXqo8XvH331NzHb9wrMz8pVQhdkwa6rPky6LNus5C7jRFkagXrbSH3ituM7VcX6tCwPyR8A7",
+      "explorerTxUrl": "https://explorer.solana.com/tx/2WAayw4aswAJhWzbeXqo8XvH331NzHb9wrMz8pVQhdkwa6rPky6LNus5C7jRFkagXrbSH3ituM7VcX6tCwPyR8A7?cluster=devnet"
     }
   ],
   "wave2LaunchedAtUtc": "2026-12-03T04:03:18.286Z"

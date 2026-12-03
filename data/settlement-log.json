@@ -192,6 +192,118 @@
         "mUsdcMicro": 505487995
       },
       "mUsdcDelta": 243.6
+    },
+    {
+      "mode": "LIVE_DEVNET",
+      "marketId": "sol-liq-shield-vault",
+      "marketPda": "2zeVJPBKvHWKM588KzzNvAoWwPxSdmjDii99UKCuGa4W",
+      "authority": "4VQCi9MJYgCpKM94AG83G2aVmh59dTG1gJ5BgrnwTdpV",
+      "signer": "4VQCi9MJYgCpKM94AG83G2aVmh59dTG1gJ5BgrnwTdpV",
+      "resolvedBefore": false,
+      "endTs": 1796304640,
+      "endIso": "2026-12-03T13:30:40.000Z",
+      "nowIso": "2026-12-03T13:31:02.000Z",
+      "secsUntilExpiry": -22,
+      "expired": true,
+      "lpSharesBefore": "70368744177664000000000",
+      "balancesBefore": {
+        "yesMicro": 61827370,
+        "noMicro": 0,
+        "mUsdcMicro": 170301603
+      },
+      "oracle": {
+        "kind": "pyth_v2_plus_expiry_candles",
+        "pythPrice": {
+          "symbol": "SOL_USD",
+          "account": "7UVimffxr9ow1uXYxsr4LHAcV58mLzhmwaeKvJ1pjLiE",
+          "feedIdHex": "0xef0d8b6fda2ceba41da15d4095d1da392a0d2f8ed0c6c7bc0f4cfac8c280b56d",
+          "price": 63.739333,
+          "confidence": 0.05612,
+          "confidenceBps": 8.8,
+          "exponent": -8,
+          "publishTime": 1796304632,
+          "publishIso": "2026-12-03T13:30:32.000Z",
+          "verificationLevel": "Full",
+          "rpcSource": "solana-devnet",
+          "ageSecs": 31
+        },
+        "expiryCandles": [
+          {
+            "venue": "Hyperliquid",
+            "windowStartIso": "2026-12-03T13:30:00.000Z",
+            "open": 63.835,
+            "close": 64.037,
+            "high": 64.087,
+            "low": 63.79
+          },
+          {
+            "venue": "OKX",
+            "windowStartIso": "2026-12-03T13:30:00.000Z",
+            "open": 63.83,
+            "high": 64.07,
+            "low": 63.76,
+            "close": 64
+          }
+        ],
+        "expiryRefPrice": 64.0185,
+        "pythAgreesWithExpiry": true,
+        "winningSide": "no",
+        "attestation": {
+          "schema": "perppulse.pyth-resolution-proof.v1",
+          "marketId": "sol-liq-shield-vault",
+          "marketPda": "2zeVJPBKvHWKM588KzzNvAoWwPxSdmjDii99UKCuGa4W",
+          "pythAccount": "7UVimffxr9ow1uXYxsr4LHAcV58mLzhmwaeKvJ1pjLiE",
+          "pythFeedIdHex": "0xef0d8b6fda2ceba41da15d4095d1da392a0d2f8ed0c6c7bc0f4cfac8c280b56d",
+          "symbol": "SOL_USD",
+          "strikePrice": 69,
+          "observedPrice": 63.739333,
+          "confidence": 0.05612,
+          "confidenceBps": 8.8,
+          "publishTime": 1796304632,
+          "publishIso": "2026-12-03T13:30:32.000Z",
+          "verificationLevel": "Full",
+          "rpcSource": "solana-devnet",
+          "outcome": "NO",
+          "attestationSha256Hex": "67eb2a78c90ce3f6799b4b608ecd0f111abe5f792eae79b9e4826b0edf2617b6",
+          "memoReceipt": "PERPPULSE_RESOLVE:v1|mkt=sol-liq-shield-vault|out=NO|px=63.7393|K=69.0000|sha=67eb2a78c90ce3f6"
+        }
+      },
+      "executedTxs": [
+        {
+          "executedAtUtc": "2026-12-03T13:31:06.340Z",
+          "action": "resolveMarket_no_pythMemoV2",
+          "marketId": "sol-liq-shield-vault",
+          "marketPda": "2zeVJPBKvHWKM588KzzNvAoWwPxSdmjDii99UKCuGa4W",
+          "signature": "5zFzZyUkjFS4UJozPgC3qkbZonbaLK14k82nfrdTQXQCbRLQdD7vQqdoq1sRxwR1gYGvo5d3jAfpj4mnE1PijdaU",
+          "explorerTxUrl": "https://explorer.solana.com/tx/5zFzZyUkjFS4UJozPgC3qkbZonbaLK14k82nfrdTQXQCbRLQdD7vQqdoq1sRxwR1gYGvo5d3jAfpj4mnE1PijdaU?cluster=devnet",
+          "memoReceipt": "PERPPULSE_RESOLVE:v1|mkt=sol-liq-shield-vault|out=NO|px=63.7393|K=69.0000|sha=67eb2a78c90ce3f6",
+          "attestationSha256Hex": "67eb2a78c90ce3f6799b4b608ecd0f111abe5f792eae79b9e4826b0edf2617b6"
+        },
+        {
+          "executedAtUtc": "2026-12-03T13:31:08.783Z",
+          "action": "claimLpResiduals",
+          "marketId": "sol-liq-shield-vault",
+          "marketPda": "2zeVJPBKvHWKM588KzzNvAoWwPxSdmjDii99UKCuGa4W",
+          "signature": "2xEBtSnRFSYupSSznDPUFqqtRAHcRQLKbso8sZQWBMp15ZCgFu8QFSskKtZQrPTshXn1R9PkywxQEKJXkHS3bKTA",
+          "explorerTxUrl": "https://explorer.solana.com/tx/2xEBtSnRFSYupSSznDPUFqqtRAHcRQLKbso8sZQWBMp15ZCgFu8QFSskKtZQrPTshXn1R9PkywxQEKJXkHS3bKTA?cluster=devnet"
+        },
+        {
+          "executedAtUtc": "2026-12-03T13:31:11.948Z",
+          "action": "claimWinnings",
+          "marketId": "sol-liq-shield-vault",
+          "marketPda": "2zeVJPBKvHWKM588KzzNvAoWwPxSdmjDii99UKCuGa4W",
+          "signature": "2WAayw4aswAJhWzbeXqo8XvH331NzHb9wrMz8pVQhdkwa6rPky6LNus5C7jRFkagXrbSH3ituM7VcX6tCwPyR8A7",
+          "explorerTxUrl": "https://explorer.solana.com/tx/2WAayw4aswAJhWzbeXqo8XvH331NzHb9wrMz8pVQhdkwa6rPky6LNus5C7jRFkagXrbSH3ituM7VcX6tCwPyR8A7?cluster=devnet"
+        }
+      ],
+      "resolvedAfter": true,
+      "winningSideAfter": 2,
+      "balancesAfter": {
+        "yesMicro": 0,
+        "noMicro": 0,
+        "mUsdcMicro": 476945602
+      },
+      "mUsdcDelta": 306.644
     }
   ]
 }
